@@ -20,7 +20,7 @@
       "base_url": "https://openrouter.ai/api/v1",
       "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
       "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
-      "spend_cap_usd": 63.0,
+      "spend_cap_usd": 64.5,
       "max_tokens": 1500,
       "modes": [
         "hybrid"
@@ -47,7 +47,7 @@
       "base_url": "https://openrouter.ai/api/v1",
       "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
       "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
-      "spend_cap_usd": 63.0,
+      "spend_cap_usd": 64.5,
       "max_tokens": 1500,
       "modes": [
         "hybrid"
@@ -76,7 +76,7 @@
       "base_url": "https://openrouter.ai/api/v1",
       "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
       "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
-      "spend_cap_usd": 63.0,
+      "spend_cap_usd": 64.5,
       "max_tokens": 1500,
       "modes": [
         "hybrid"
@@ -102,7 +102,7 @@
       "base_url": "https://openrouter.ai/api/v1",
       "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
       "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
-      "spend_cap_usd": 63.0,
+      "spend_cap_usd": 64.5,
       "max_tokens": 1500,
       "extra_body": {
         "reasoning": {
@@ -133,7 +133,7 @@
       "base_url": "https://openrouter.ai/api/v1",
       "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
       "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
-      "spend_cap_usd": 63.0,
+      "spend_cap_usd": 64.5,
       "max_tokens": 1500,
       "modes": [
         "hybrid"

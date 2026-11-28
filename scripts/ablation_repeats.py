@@ -37,8 +37,10 @@ T0 = {  # T=0 references for the prompt-only arm: (dir, label)
 }
 
 
-def runs(d, label, budget=40, mode="hybrid"):
-    """review -> repeat -> metrics (also counts rejected stops)."""
+def runs(d, label, budget=40, mode=None):
+    """review -> repeat -> metrics (also counts rejected stops). The no-loop (static) arm is stored as
+    keyword mode; LLM agents are compared in hybrid mode (r4 dirs also hold keyword/citation runs)."""
+    mode = mode or ("keyword" if "static" in label else "hybrid")
     out = defaultdict(dict)
     for p in sorted((RUNS / d).glob(f"*__{label}__{mode}__b{budget}__r*.json")):
         r = json.loads(p.read_text())

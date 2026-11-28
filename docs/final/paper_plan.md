@@ -129,3 +129,31 @@ technology-assisted review in a new form (Cormack & Grossman 2016; Callaghan & M
 
 Caveat for the paper: Sonnet results are eval-only (n=8); there is no Sonnet stopping ablation,
 because Sonnet barely stops early, so the ablation would not be informative.
+
+## Robustness + prompt-only + live-web no-stop (2026-11-28; `ablation_repeats.md`, `stopping_ablation.md`)
+Figures: `docs/figures/figS1_stopping_tradeoff.png` (recall vs F1 per arm), `figS2_gap_decomposition.png`.
+
+**T=0.7, 3 repeats, closed graph, Haiku B=40** (per-review mean over repeats; transfer = 16-17/24 reviews,
+the rest was stopped by the $63 cap; cap raised to $64.50, resubmission pending):
+
+| arm | transfer recall | transfer F1 | eval recall | eval F1 | spent |
+|---|---|---|---|---|---|
+| agent | .494 | .371 | .554 | .352 | ~27 |
+| no-stop | .567 | .395 | .600 | .336 | 39.8 |
+| prompt-only ("you must use your full budget") | .590 | .397 | .637 | .328 | 39.4 |
+| no-loop | .646 | .334 | .636 | .265 | 40 |
+
+- Stopping effect holds under sampling: no-stop - agent recall +.073 (15/1) transfer, +.046 (6/0) eval.
+  Repeat SD of mean recall .01-.03, so the single-run T=0 results were not seed luck.
+- **Prompt-only is as good as the harness fix:** recall +.102 over the agent (14/1), slightly above no-stop
+  (+.024, 11/1), F1 equal. The early STOP is promptable, not a capability limit. At T=0 on eval it costs F1
+  (-.055, 0/8) because it includes more; at T=0.7 the F1 differences are not significant.
+- Both fixes beat no-loop on F1 (no-stop +.069, 15/1); no-loop keeps the highest recall by including ~1.5x more.
+
+**Live web, Haiku B=40, no-stop (T=0):** transfer recall .098 -> .132 (+.034, 18/0); eval .171 -> .218
+(+.047, 5/0). That closes 41% (transfer) / 24% (eval) of the gap to no-loop; F1 ties no-loop. On the
+live web inclusion volume, not stopping, is most of the remaining gap.
+
+**Revised thesis:** agents lose recall to a fixed query list because they stop early and include too little,
+not because they pick worse queries (equal effort). Telling them to use the whole budget recovers 30-90%
+of the gap (setting-dependent) at no F1 cost.

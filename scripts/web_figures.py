@@ -209,7 +209,9 @@ def fig_cost(cells, out):
             if cost[(split, agent, mode)] == 0:
                 continue  # labelled once below
             short = label.replace(" (8 fixed queries)", "").replace(", search + citations", " hybrid").replace(", citations only", " citation").replace(" (include all)", "").replace(" (scripted)", "")
-            ax.annotate(f"{short} ({split})", (x, y), xytext=(5, 3), textcoords="offset points", fontsize=6.5, color=INK)
+            left = "no loop" in short and split == "transfer"  # would collide with Haiku hybrid (eval)
+            ax.annotate(f"{short} ({split})", (x, y), xytext=(-6, 3) if left else (5, 3), textcoords="offset points",
+                        fontsize=6.5, color=INK, ha="right" if left else "left")
     ax.annotate("non-LLM baselines: OpenAlex search, snowball\n(recall .007-.018, both splits)", (floor, 0.012),
                 xytext=(14, 18), textcoords="offset points", fontsize=6.5, color=INK,
                 arrowprops={"arrowstyle": "-", "color": MUTED, "linewidth": 0.8})
