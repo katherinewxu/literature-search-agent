@@ -155,5 +155,6 @@ the rest was stopped by the $63 cap; cap raised to $64.50, resubmission pending)
 live web inclusion volume, not stopping, is most of the remaining gap.
 
 **Revised thesis:** agents lose recall to a fixed query list because they stop early and include too little,
-not because they pick worse queries (equal effort). Telling them to use the whole budget recovers 30-90%
-of the gap (setting-dependent) at no F1 cost.
+not because they pick worse queries (equal effort). Rejecting STOP recovers 24-86% of the gap across six
+T=0 settings (closed/web, B=20/40) at no F1 cost; the one-line prompt does at least as well where tested
+(closed graph, T=0.7: 63% of the transfer gap, ~100% of the eval gap). Prompt-only is untested on the live web.
