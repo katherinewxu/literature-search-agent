@@ -22,8 +22,10 @@ SYSTEMS = {  # (split, model) -> {arm: (dir, agent, mode)}
                                   "no-stop": ("synergy-v3-nostop-qwen", "qwen3-1.7b-grpo-nostop", "hybrid"),
                                   "no-loop": ("synergy-v3-nostop-qwen", "qwen3-1.7b-grpo-static", "keyword")},
     ("web transfer", "Haiku"): {"agent": ("ext-transfer-web-r5", "haiku-5.5", "hybrid"), "no-stop": ("ext-transfer-web-nostop", "haiku-5.5-nostop", "hybrid"),
+                                "prompt-only": ("ext-transfer-web-prompt", "haiku-5.5-prompt", "hybrid"),
                                 "no-loop": ("ext-transfer-web-static", "haiku-5.5-static", "keyword")},
     ("web eval", "Haiku"): {"agent": ("synergy-v3-web-r5", "haiku-5.5", "hybrid"), "no-stop": ("synergy-v3-web-nostop", "haiku-5.5-nostop", "hybrid"),
+                            "prompt-only": ("synergy-v3-web-prompt", "haiku-5.5-prompt", "hybrid"),
                             "no-loop": ("synergy-v3-web-static", "haiku-5.5-static", "keyword")},
 }
 METRICS = ("recall", "precision", "f1", "included_count", "charged_cost")
@@ -47,6 +49,8 @@ def main(out):
     for (split, model), arms in SYSTEMS.items():
         for budget in (20, 40):
             cells = {arm: cell(spec, budget) for arm, spec in arms.items()}
+            if not cells.get("prompt-only", True):
+                del cells["prompt-only"]  # optional arm (web only), absent until run
             if not all(cells.values()):
                 continue
             L += [f"## {model}, {split}, B={budget}", "", "| arm | n | " + " | ".join(METRICS) + " | stops rejected | early stops honoured |",
@@ -58,7 +62,11 @@ def main(out):
                 hon = statistics.fmean(s.get("early_stops_honoured", 0) for s in summ) if arm == "no-stop" else float("nan")
                 L.append(f"| {arm} | {len(runs)} | " + " | ".join(f"{v:.3f}" if v < 2 else f"{v:.1f}" for v in vals) + f" | {rej:.2f} | {hon:.2f} |")
             L += ["", "| comparison (B - A) | metric | n | diff | 95% CI | up/down | sign p |", "|---|---|---|---|---|---|---|"]
-            for label, a, b in (("no-stop - agent", "agent", "no-stop"), ("no-stop - no-loop", "no-loop", "no-stop")):
+            pairs = [("no-stop - agent", "agent", "no-stop"), ("no-stop - no-loop", "no-loop", "no-stop")]
+            if "prompt-only" in cells:
+                pairs += [("prompt-only - agent", "agent", "prompt-only"), ("prompt-only - no-stop", "no-stop", "prompt-only"),
+                          ("prompt-only - no-loop", "no-loop", "prompt-only")]
+            for label, a, b in pairs:
                 for key in ("recall", "f1", "included_count"):
                     L.append(diff_row(label, cells[a], cells[b], key))
             L.append("")
