@@ -81,12 +81,15 @@ def main():
         probe = [{**arms(m, 0.0, 1)[0], "label": f"{m}-probe", "stop_probe": True} for m in ["haiku-5.5", *others]]
         cfgs[f"{split}_probe"] = config(split, probe, f"scale-{split}-probe",
                                         f"Stop probe (self-estimated recall at STOP) on {split}, T=0.")
-    for split in ("transfer", "eval"):  # live web, same arms as the Haiku web ablation
-        web = [a for m in ["deepseek-v4.1-flash", "gpt-6-luna"] for a in arms(m, 0.0, 1)]
-        cfgs[f"web_{split}_models"] = {**config(split, web, f"scale-web-{split}-models",
-                                               f"Live-web stopping ablation, DeepSeek + GPT-6 Luna, {split}, T=0."),
-                                       "universe": "openalex",
-                                       "openalex_cache": f"{S}/cache/openalex-web"}
+    # Live web, same arms as the Haiku web ablation. One config per model and split, so the daily
+    # OpenAlex request budget (~25 episodes/day) finishes one model before starting the next
+    # (farmshare/web_daily.sbatch runs them in order and resubmits itself after each UTC reset).
+    for m in ["deepseek-v4.1-flash", "gpt-6-luna"]:
+        for split in ("transfer", "eval"):
+            cfgs[f"web_{split}_{m}"] = {**config(split, arms(m, 0.0, 1), f"scale-web-{split}-models",
+                                                 f"Live-web stopping ablation, {m}, {split}, T=0."),
+                                        "universe": "openalex",
+                                        "openalex_cache": f"{S}/cache/openalex-web"}
     for a in cfgs["smoke_models"]["agents"]:
         a["budgets"] = [10]
     for name, c in cfgs.items():
