@@ -397,7 +397,7 @@ An LLM judge calibrated on the authors' excluded records estimates that about a 
 agents' non-gold web inclusions are abstract-level eligible, so web precision is underestimated.
 (ii) The evaluation split has 8 reviews; headline claims use the 24 transfer reviews, and
 cross-model claims use all 72 in the closed graph only; we did not rerun the other model
-families on the live web. Qwen3-32B and GPT-6 Luna returned at least one malformed reply in up
+families on the live web. \todo{Live-web DeepSeek/GPT-6 Luna replication running under the OpenAlex daily budget (job 2039153, resubmits daily; DeepSeek about Dec 4): add or drop.} Qwen3-32B and GPT-6 Luna returned at least one malformed reply in up
 to 18\% and 11\% of episodes (charged as a wasted call), which lowers their absolute recall.
 (iii) Sonnet results are eval-only and single runs, because of the spending cap.
 (iv) The no-loop baseline uses keyword search only, while the agent may also expand citations;
