@@ -168,9 +168,46 @@ def probe_section():
             "|---|---|---|---|---|---|---|---|---|", *rows, ""]
 
 
+POOLED = {  # model -> setting names whose reviews are disjoint (72 reviews in total)
+    "Haiku 5.5 (T=0.7x3)": ["Haiku closed transfer (T=0.7x3)", "Haiku closed eval (T=0.7x3)", "Haiku closed train40 (T=0.7x3)"],
+    **{m: [f"{m} closed {s} (T=0)" for s in ("transfer", "eval", "train40")]
+       for m in ("deepseek-v4.1-flash", "gpt-6-luna", "qwen3-32b")},
+}
+
+
+def pooled_section(cache):
+    """Per model over all 72 reviews: the stopping decomposition in one table."""
+    rows = []
+    for model, names in POOLED.items():
+        per = defaultdict(dict)  # quantity -> review -> value tuple
+        for n in names:
+            for k, v in cache.get(n, {}).items():
+                per[k].update(v)
+        if "agent" not in per:
+            continue
+        a = per["agent"]
+        mean = lambda d, i: statistics.fmean(v[i] for v in d.values())  # noqa: E731
+        cells = [model, str(len(a)), f"{mean(a, 0):.3f}", f"{mean(a, 2):.1f}"]
+        st = compare(per["at-stop"], per["final"], 0) if per.get("at-stop") else None
+        cells.append(f"{len(per.get('at-stop', {}))}" )
+        cells.append(fmt_cmp(st))
+        cells.append(fmt_cmp(compare(a, per["prompt-only"], 0)) if "prompt-only" in per else "n/a")
+        cells.append(fmt_cmp(compare(a, per["prompt-only"], 1)) if "prompt-only" in per else "n/a")
+        cells.append(fmt_cmp(compare(per["no-loop"], per["prompt-only"], 0)) if "no-loop" in per else "n/a")
+        cells.append(fmt_cmp(compare(per["no-loop"], per["prompt-only"], 1)) if "no-loop" in per else "n/a")
+        rows.append("| " + " | ".join(cells) + " |")
+    return ["## Pooled over all 72 reviews (closed graph, B=40)", "",
+            "Agent recall/spend; same-trajectory recall gain from continuing past the first early STOP (reviews where it "
+            "asked to stop early); prompt-only minus agent (recall, F1); prompt-only minus no-loop (recall, F1).", "",
+            "| model | reviews | agent recall | agent spend | reviews w/ early STOP | continue − at STOP (recall) | "
+            "prompt − agent (recall) | prompt − agent (F1) | prompt − no-loop (recall) | prompt − no-loop (F1) |",
+            "|---|---|---|---|---|---|---|---|---|---|", *rows, ""]
+
+
 def main():
     out = Path(sys.argv[1] if len(sys.argv) > 1 else "analysis/scale")
     out.mkdir(parents=True, exist_ok=True)
+    cache = {}
     md, curves = ["# Anytime recall and offline stopping rules", "",
                   "Closed graph, B=40. Rules use only observable signals (paid actions, own inclusions).", ""], {}
     for name, arms in SETTINGS.items():
@@ -180,6 +217,8 @@ def main():
             continue
         md += [f"## {name}", ""]
         curves[name] = {}
+        cache[name] = {arm: per_review(rb, lambda r: (r["metrics"]["recall"], r["metrics"]["f1"], r["metrics"]["charged_cost"]))
+                       for arm, rb in data.items()}
         own = per_review(data["agent"], lambda r: (r["metrics"]["recall"], r["metrics"]["f1"], r["metrics"]["charged_cost"]))
         md += ["| arm / rule | reviews | recall | F1 | spend | recall vs agent | F1 vs agent |", "|---|---|---|---|---|---|---|"]
         rows = [("agent (own stop)", own)]
@@ -204,6 +243,7 @@ def main():
                 if pts:
                     at_stop[rv] = tuple(statistics.fmean(x[0][i] for x in pts) for i in range(3))
                     final[rv] = tuple(statistics.fmean(x[1][i] for x in pts) for i in range(3))
+            cache[name]["at-stop"], cache[name]["final"] = at_stop, final
             if at_stop:
                 a = [statistics.fmean(v[i] for v in at_stop.values()) for i in range(3)]
                 b = [statistics.fmean(v[i] for v in final.values()) for i in range(3)]
@@ -223,7 +263,7 @@ def main():
             curves[name][arm] = cs
         md += ["Anytime recall (mean over episodes) at spend 10/20/30/40: " + "; ".join(
             f"{arm} " + "/".join(f"{curves[name][arm][c]:.3f}" for c in (10, 20, 30, 40)) for arm in curves[name]), ""]
-    md += probe_section()
+    md += pooled_section(cache) + probe_section()
     (out / "anytime_stopping.md").write_text("\n".join(md) + "\n")
     (out / "anytime.json").write_text(json.dumps(curves))
     print("\n".join(md))
