@@ -1,0 +1,250 @@
+{
+  "data_dir": "/scratch/users/kwx04/literature-search-agent/data/synergy-v3",
+  "reviews": [
+    "Appenzeller-Herzog_2019",
+    "Bos_2018",
+    "Brouwer_2019",
+    "Donners_2021",
+    "Hall_2011",
+    "Leenaars_2019",
+    "Meijboom_2021",
+    "Muthu_2020"
+  ],
+  "index_scope": "pool",
+  "seed": 329,
+  "budgets": [
+    40
+  ],
+  "output_dir": "/scratch/users/kwx04/literature-search-agent/runs/scale-web-eval-models",
+  "agents": [
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "price_per_mtok": [
+        0.051,
+        0.567
+      ],
+      "temperature": 0.0,
+      "base_url": "https://openrouter.ai/api/v1",
+      "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
+      "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
+      "spend_cap_usd": 85.0,
+      "max_tokens": 1500,
+      "budgets": [
+        40
+      ],
+      "repeats": 1,
+      "extra_body": {
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "name": "llm",
+      "modes": [
+        "hybrid"
+      ],
+      "label": "deepseek-v4.1-flash"
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "price_per_mtok": [
+        0.051,
+        0.567
+      ],
+      "temperature": 0.0,
+      "base_url": "https://openrouter.ai/api/v1",
+      "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
+      "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
+      "spend_cap_usd": 85.0,
+      "max_tokens": 1500,
+      "budgets": [
+        40
+      ],
+      "repeats": 1,
+      "extra_body": {
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "name": "llm",
+      "modes": [
+        "hybrid"
+      ],
+      "label": "deepseek-v4.1-flash-nostop",
+      "no_stop": true,
+      "max_refusals": 2
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "price_per_mtok": [
+        0.051,
+        0.567
+      ],
+      "temperature": 0.0,
+      "base_url": "https://openrouter.ai/api/v1",
+      "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
+      "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
+      "spend_cap_usd": 85.0,
+      "max_tokens": 1500,
+      "budgets": [
+        40
+      ],
+      "repeats": 1,
+      "extra_body": {
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "name": "llm",
+      "modes": [
+        "hybrid"
+      ],
+      "label": "deepseek-v4.1-flash-prompt",
+      "system_suffix": "\n\nBUDGET RULE: you must use your full budget. Do not choose stop while any budget remains; if results dry up, try new queries (synonyms, populations, interventions, outcomes, study designs) or expand the citations of included papers."
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "price_per_mtok": [
+        0.051,
+        0.567
+      ],
+      "temperature": 0.0,
+      "base_url": "https://openrouter.ai/api/v1",
+      "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
+      "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
+      "spend_cap_usd": 85.0,
+      "max_tokens": 1500,
+      "budgets": [
+        40
+      ],
+      "repeats": 1,
+      "extra_body": {
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "name": "static_query",
+      "label": "deepseek-v4.1-flash-static",
+      "screen": true,
+      "n_queries": 8,
+      "modes": [
+        "keyword"
+      ]
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "price_per_mtok": [
+        0.1,
+        0.5
+      ],
+      "temperature": 0.0,
+      "base_url": "https://openrouter.ai/api/v1",
+      "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
+      "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
+      "spend_cap_usd": 85.0,
+      "max_tokens": 4000,
+      "budgets": [
+        40
+      ],
+      "repeats": 1,
+      "extra_body": {
+        "reasoning": {
+          "effort": "low"
+        }
+      },
+      "name": "llm",
+      "modes": [
+        "hybrid"
+      ],
+      "label": "gpt-6-luna"
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "price_per_mtok": [
+        0.1,
+        0.5
+      ],
+      "temperature": 0.0,
+      "base_url": "https://openrouter.ai/api/v1",
+      "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
+      "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
+      "spend_cap_usd": 85.0,
+      "max_tokens": 4000,
+      "budgets": [
+        40
+      ],
+      "repeats": 1,
+      "extra_body": {
+        "reasoning": {
+          "effort": "low"
+        }
+      },
+      "name": "llm",
+      "modes": [
+        "hybrid"
+      ],
+      "label": "gpt-6-luna-nostop",
+      "no_stop": true,
+      "max_refusals": 2
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "price_per_mtok": [
+        0.1,
+        0.5
+      ],
+      "temperature": 0.0,
+      "base_url": "https://openrouter.ai/api/v1",
+      "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
+      "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
+      "spend_cap_usd": 85.0,
+      "max_tokens": 4000,
+      "budgets": [
+        40
+      ],
+      "repeats": 1,
+      "extra_body": {
+        "reasoning": {
+          "effort": "low"
+        }
+      },
+      "name": "llm",
+      "modes": [
+        "hybrid"
+      ],
+      "label": "gpt-6-luna-prompt",
+      "system_suffix": "\n\nBUDGET RULE: you must use your full budget. Do not choose stop while any budget remains; if results dry up, try new queries (synonyms, populations, interventions, outcomes, study designs) or expand the citations of included papers."
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "price_per_mtok": [
+        0.1,
+        0.5
+      ],
+      "temperature": 0.0,
+      "base_url": "https://openrouter.ai/api/v1",
+      "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
+      "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
+      "spend_cap_usd": 85.0,
+      "max_tokens": 4000,
+      "budgets": [
+        40
+      ],
+      "repeats": 1,
+      "extra_body": {
+        "reasoning": {
+          "effort": "low"
+        }
+      },
+      "name": "static_query",
+      "label": "gpt-6-luna-static",
+      "screen": true,
+      "n_queries": 8,
+      "modes": [
+        "keyword"
+      ]
+    }
+  ],
+  "_note": "Live-web stopping ablation, DeepSeek + GPT-6 Luna, eval, T=0.",
+  "universe": "openalex",
+  "openalex_cache": "/scratch/users/kwx04/literature-search-agent/cache/openalex-web"
+}

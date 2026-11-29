@@ -7,6 +7,8 @@ Two experiments, both closed graph, B=40, hybrid mode (no-loop arm in keyword mo
      so the Haiku stopping result can be pooled over all 72 reviews.
   2. Three more model families (DeepSeek V4.1 Flash, GPT-6 Luna, Qwen3-32B) on all 72 reviews,
      4 arms, T=0 x1, to test whether early stopping generalizes beyond Claude.
+  4. Live-web replication (original web environment, live OpenAlex) for DeepSeek and GPT-6 Luna on
+     the transfer and eval splits, 4 arms, T=0 x1 (Qwen3-32B skipped: weakest, most malformed replies).
   3. Stop probe: the T=0 agent arm of all four models with StopProbeAgent, which asks at STOP what
      fraction of the eligible studies the agent believes it has found (agent turns hit the cache).
 """
@@ -79,6 +81,12 @@ def main():
         probe = [{**arms(m, 0.0, 1)[0], "label": f"{m}-probe", "stop_probe": True} for m in ["haiku-5.5", *others]]
         cfgs[f"{split}_probe"] = config(split, probe, f"scale-{split}-probe",
                                         f"Stop probe (self-estimated recall at STOP) on {split}, T=0.")
+    for split in ("transfer", "eval"):  # live web, same arms as the Haiku web ablation
+        web = [a for m in ["deepseek-v4.1-flash", "gpt-6-luna"] for a in arms(m, 0.0, 1)]
+        cfgs[f"web_{split}_models"] = {**config(split, web, f"scale-web-{split}-models",
+                                               f"Live-web stopping ablation, DeepSeek + GPT-6 Luna, {split}, T=0."),
+                                       "universe": "openalex",
+                                       "openalex_cache": f"{S}/cache/openalex-web"}
     for a in cfgs["smoke_models"]["agents"]:
         a["budgets"] = [10]
     for name, c in cfgs.items():
