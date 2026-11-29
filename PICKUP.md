@@ -8,12 +8,12 @@ Final report due Fri 2026-12-11 (8 pages, ICLR format); Demo Day Wed 2026-12-09.
   Numbers and their sources: `docs/final/paper_plan.md` (latest sections at the bottom).
 - Draft report: `docs/final/report/main.tex` (compile: `tectonic -X compile main.tex`). Red `\todo`
   notes mark pending results and things Katherine must check (AI-use disclosure, voice).
-- Pending on FarmShare: jobs 2035704/2035705 (live-web prompt-only, Haiku B=40; 13/32 runs done,
+- Done: live-web prompt-only (jobs 2035704/5, 32/32). Previously pending: (live-web prompt-only;
   earlier attempts hit the OpenAlex daily budget) and GPU job 2017540 (Qwen3-1.7B no-stop / prompt
   / repeats; queued for days on priority). When done: export (`farmshare/web_refresh.sbatch`), rerun
   `scripts/stopping_ablation.py` and `scripts/ablation_repeats.py` into `analysis/webfp/`, then
   `scripts/stopping_figures.py`, and fill the report's red notes.
-- OpenRouter spend $64.14 of the $64.50 cap (user-approved).
+- OpenRouter spend $64.26 of the $64.50 cap (user-approved).
 - Shell quirk on the laptop: a hook breaks plain `grep` in some pipelines; use `/usr/bin/grep`.
 
 ## Status as of 2026-11-05 (superseded)

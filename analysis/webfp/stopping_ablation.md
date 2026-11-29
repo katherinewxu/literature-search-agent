@@ -74,6 +74,7 @@
 |---|---|---|---|---|---|---|---|---|
 | agent | 24 | 0.098 | 0.124 | 0.100 | 63.8 | 26.0 | nan | nan |
 | no-stop | 24 | 0.132 | 0.113 | 0.110 | 92.4 | 39.9 | 3.12 | 0.08 |
+| prompt-only | 24 | 0.143 | 0.105 | 0.106 | 102.0 | 39.4 | nan | nan |
 | no-loop | 24 | 0.181 | 0.090 | 0.104 | 154.9 | 40.0 | nan | nan |
 
 | comparison (B - A) | metric | n | diff | 95% CI | up/down | sign p |
@@ -84,6 +85,15 @@
 | no-stop - no-loop | recall | 24 | -0.049 | [-0.074, -0.028] | 3/16 | 0.004 |
 | no-stop - no-loop | f1 | 24 | +0.006 | [-0.010, +0.025] | 11/13 | 0.839 |
 | no-stop - no-loop | included_count | 24 | -62.500 | [-77.708, -46.333] | 2/22 | 0.000 |
+| prompt-only - agent | recall | 24 | +0.045 | [+0.018, +0.073] | 17/4 | 0.007 |
+| prompt-only - agent | f1 | 24 | +0.007 | [-0.013, +0.025] | 12/12 | 1.000 |
+| prompt-only - agent | included_count | 24 | +38.208 | [+26.000, +52.625] | 22/2 | 0.000 |
+| prompt-only - no-stop | recall | 24 | +0.011 | [-0.013, +0.035] | 10/9 | 1.000 |
+| prompt-only - no-stop | f1 | 24 | -0.003 | [-0.018, +0.009] | 11/13 | 0.839 |
+| prompt-only - no-stop | included_count | 24 | +9.625 | [+4.333, +14.958] | 18/6 | 0.023 |
+| prompt-only - no-loop | recall | 24 | -0.038 | [-0.067, -0.013] | 5/14 | 0.064 |
+| prompt-only - no-loop | f1 | 24 | +0.003 | [-0.014, +0.020] | 12/12 | 1.000 |
+| prompt-only - no-loop | included_count | 24 | -52.875 | [-68.125, -38.167] | 2/22 | 0.000 |
 
 ## Haiku, web eval, B=40
 
@@ -91,14 +101,24 @@
 |---|---|---|---|---|---|---|---|---|
 | agent | 8 | 0.171 | 0.148 | 0.137 | 28.2 | 21.2 | nan | nan |
 | no-stop | 8 | 0.218 | 0.144 | 0.149 | 41.6 | 39.8 | 3.88 | 0.25 |
+| prompt-only | 8 | 0.258 | 0.149 | 0.168 | 53.1 | 39.2 | nan | nan |
 | no-loop | 8 | 0.368 | 0.108 | 0.160 | 105.6 | 40.0 | nan | nan |
 
 | comparison (B - A) | metric | n | diff | 95% CI | up/down | sign p |
 |---|---|---|---|---|---|---|
-| no-stop - agent | recall | 8 | +0.047 | [+0.007, +0.098] | 5/0 | 0.062 |
+| no-stop - agent | recall | 8 | +0.047 | [+0.008, +0.099] | 5/0 | 0.062 |
 | no-stop - agent | f1 | 8 | +0.012 | [-0.006, +0.029] | 5/2 | 0.453 |
-| no-stop - agent | included_count | 8 | +13.375 | [+5.125, +23.500] | 8/0 | 0.008 |
-| no-stop - no-loop | recall | 8 | -0.151 | [-0.231, -0.079] | 0/8 | 0.008 |
-| no-stop - no-loop | f1 | 8 | -0.011 | [-0.074, +0.060] | 3/5 | 0.727 |
-| no-stop - no-loop | included_count | 8 | -64.000 | [-90.125, -42.500] | 0/8 | 0.008 |
+| no-stop - agent | included_count | 8 | +13.375 | [+5.250, +23.625] | 8/0 | 0.008 |
+| no-stop - no-loop | recall | 8 | -0.151 | [-0.231, -0.078] | 0/8 | 0.008 |
+| no-stop - no-loop | f1 | 8 | -0.011 | [-0.076, +0.060] | 3/5 | 0.727 |
+| no-stop - no-loop | included_count | 8 | -64.000 | [-90.250, -42.500] | 0/8 | 0.008 |
+| prompt-only - agent | recall | 8 | +0.088 | [-0.004, +0.203] | 5/2 | 0.453 |
+| prompt-only - agent | f1 | 8 | +0.032 | [-0.040, +0.120] | 4/3 | 1.000 |
+| prompt-only - agent | included_count | 8 | +24.875 | [+16.000, +37.750] | 8/0 | 0.008 |
+| prompt-only - no-stop | recall | 8 | +0.040 | [-0.043, +0.127] | 5/2 | 0.453 |
+| prompt-only - no-stop | f1 | 8 | +0.019 | [-0.049, +0.101] | 5/2 | 0.453 |
+| prompt-only - no-stop | included_count | 8 | +11.500 | [+6.500, +16.750] | 8/0 | 0.008 |
+| prompt-only - no-loop | recall | 8 | -0.110 | [-0.175, -0.054] | 0/7 | 0.016 |
+| prompt-only - no-loop | f1 | 8 | +0.008 | [-0.062, +0.079] | 4/4 | 1.000 |
+| prompt-only - no-loop | included_count | 8 | -52.500 | [-74.500, -35.625] | 0/8 | 0.008 |
 

@@ -159,3 +159,7 @@ live web inclusion volume, not stopping, is most of the remaining gap.
 not because they pick worse queries (equal effort). Rejecting STOP recovers 24-86% of the gap across six
 T=0 settings (closed/web, B=20/40) at no F1 cost; the one-line prompt does at least as well where tested
 (closed graph, T=0.7: 56% of the transfer gap, ~100% of the eval gap). Prompt-only is untested on the live web.
+
+**Live web, prompt-only (2026-11-28, Haiku B=40, T=0):** transfer .098 -> .143 (+.045 [+.018, +.073], 17/4),
+F1 +.007 (ns); vs no-stop +.011 (ns); vs no-loop recall -.038, F1 +.003. Eval .171 -> .258 (+.088, 5/2, ns).
+Gap to no-loop closed: 54% transfer, 44% eval. Spend now $64.26.

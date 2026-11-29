@@ -44,8 +44,8 @@ reason is not query choice: truncated to the agent's own number of inclusions, t
 no better than the agent. The agent loses because it stops early, leaving 25--50\% of its
 budget unspent, and because it includes fewer papers. Rejecting the agent's early STOP
 recovers 24--86\% of the gap across six settings, and a single prompt sentence (``you must use
-your full budget'') recovers 56\% on held-out reviews at no cost in F1, with three repeats at
-temperature 0.7. A stronger model (Sonnet~5.5) already spends its budget, yet only ties its
+your full budget'') recovers about half of it on held-out reviews (56\% in the closed graph over
+three runs at temperature 0.7; 54\% on the live web) at no cost in F1. A stronger model (Sonnet~5.5) already spends its budget, yet only ties its
 own no-loop list. Separately, a 1.7B model trained on Haiku trajectories beats a prompted
 32B model by $.133$ recall. For agent design, the lesson is that \emph{when to stop} matters
 more than \emph{what to search}, which is the stopping problem of technology-assisted review
@@ -216,8 +216,7 @@ agent is better per included paper ($.056$ [$.037$, $.076$], 20/2). So the recal
 \includegraphics[width=\linewidth]{figures/figS1_stopping_tradeoff.png}
 \caption{Recall vs.\ F1 for each arm, Haiku~5.5, $B=40$. Closed-graph panels are means of three
 runs at temperature 0.7; live-web panels are single runs at temperature 0. Both fixes move the
-agent toward the no-loop baseline's recall without its loss of F1. Axis ranges differ by panel.
-\todo{live-web prompt-only arm pending}}
+agent toward the no-loop baseline's recall without its loss of F1. Axis ranges differ by panel.}
 \label{fig:tradeoff}
 \end{figure}
 
@@ -262,7 +261,9 @@ Figure~\ref{fig:decomp} splits the gap in six settings. Stopping accounts for 24
 most at small budget on the evaluation reviews, least on the live web, where the candidate space
 is largest and the agent's strict inclusion threshold costs more. On the live web, rejecting STOP
 raises recall from .098 to .132 on transfer (18/0) and from .171 to .218 on eval (5/0).
-\todo{Live-web prompt-only results go here when jobs 2035704/5 finish.}
+The one-line prompt works on the live web too: recall rises from .098 to .143 on transfer
+($+.045$ [$.018$, $.073$], 17/4) and from .171 to .258 on eval (5/2, n.s.), closing 54\% and
+44\% of the gap to the no-loop baseline with F1 unchanged and level with the baseline's.
 
 \subsection{A stronger model already spends its budget, and still only ties}
 
@@ -300,8 +301,9 @@ agents' non-gold web inclusions are abstract-level eligible, so web precision is
 (iv) The no-loop baseline uses keyword search only, while the agent may also expand citations;
 in earlier experiments, forcing citation expansion lowered recall, so this asymmetry favours the
 agent.
-(v) The prompt and the no-stop nudge were each tested in one wording.
-(vi) Total OpenRouter spend for the project was \$64.
+(v) The prompt and the no-stop nudge were each tested in one wording, and live-web arms are single
+runs at temperature 0.
+(vi) Total OpenRouter spend for the project was \$64.26.
 
 \section{Conclusion}
 
