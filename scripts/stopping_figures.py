@@ -144,12 +144,43 @@ def fig_decomposition(abl, out: Path):
     plt.close(fig)
 
 
+def fig_anytime(curves_path: Path, out: Path):
+    """Mean recall vs budget spent per arm (an early-stopped episode keeps its final recall)."""
+    import json
+    curves = json.loads(curves_path.read_text())
+    panels = [(t, curves[k]) for t, k in (("Closed graph, transfer (24 reviews)", "Haiku closed transfer (T=0.7x3)"),
+                                          ("Closed graph, eval (8 reviews)", "Haiku closed eval (T=0.7x3)"),
+                                          ("Closed graph, train split (40 reviews)", "Haiku closed train40 (T=0.7x3)"))
+              if k in curves]
+    fig, axes = plt.subplots(1, len(panels), figsize=(3.4 * len(panels), 2.8), facecolor=SURFACE, squeeze=False)
+    for ax, (title, arms) in zip(axes[0], panels):
+        style(ax)
+        for arm in ("no-loop", "prompt-only", "no-stop", "agent"):
+            if arm in arms:
+                label, color, _ = ARM_STYLE[arm]
+                ax.plot(range(len(arms[arm])), arms[arm], color=color, lw=2, label=label)
+        ax.set_title(title, color=INK, fontsize=8, loc="left")
+        ax.set_xlabel("budget spent (paid actions)", color=MUTED)
+        ax.set_xlim(0, 40)
+    axes[0][0].set_ylabel("mean recall", color=MUTED)
+    h, l = axes[0][0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.03))
+    fig.text(0.5, -0.03, "Haiku 5.5, B=40, T=0.7 x3. An episode that stopped early keeps its final recall. "
+             "The no-stop curve is the agent's own trajectory continued past its STOP.", ha="center", color=MUTED)
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
+    fig.savefig(out, dpi=220, bbox_inches="tight", facecolor=SURFACE)
+    plt.close(fig)
+
+
 def main():
     src = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO / "analysis/webfp"
     dst = Path(sys.argv[2]) if len(sys.argv) > 2 else REPO / "docs/figures"
     abl, rep = sections(src / "stopping_ablation.md"), sections(src / "ablation_repeats.md")
     fig_tradeoff(abl, rep, dst / "figS1_stopping_tradeoff.png")
     fig_decomposition(abl, dst / "figS2_gap_decomposition.png")
+    curves = REPO / "analysis/scale/anytime.json"
+    if curves.exists():
+        fig_anytime(curves, dst / "figA1_anytime.png")
     print("wrote", dst / "figS1_stopping_tradeoff.png", dst / "figS2_gap_decomposition.png")
 
 
