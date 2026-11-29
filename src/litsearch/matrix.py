@@ -41,6 +41,10 @@ def _make_agent(name: str, config: dict[str, Any], seed: int, backends: dict[str
             from .nostop import NoStopAgent
 
             agent = NoStopAgent(agent, max_refusals=int(config.get("max_refusals", 2)), name=config["label"])
+        if config.get("stop_probe"):
+            from .stopprobe import StopProbeAgent
+
+            agent = StopProbeAgent(agent, name=config["label"])
         return agent
     if name == "static_query":
         from .static_query import StaticQueryAgent

@@ -1,0 +1,121 @@
+{
+  "data_dir": "/scratch/users/kwx04/literature-search-agent/data/synergy-ext-train-v2",
+  "split": "train",
+  "index_scope": "pool",
+  "seed": 329,
+  "budgets": [
+    40
+  ],
+  "output_dir": "/scratch/users/kwx04/literature-search-agent/runs/scale-train40-probe",
+  "agents": [
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "price_per_mtok": [
+        0.1,
+        0.5
+      ],
+      "temperature": 0.0,
+      "base_url": "https://openrouter.ai/api/v1",
+      "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
+      "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
+      "spend_cap_usd": 85.0,
+      "max_tokens": 1500,
+      "budgets": [
+        40
+      ],
+      "repeats": 1,
+      "extra_body": {
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "name": "llm",
+      "modes": [
+        "hybrid"
+      ],
+      "label": "haiku-5.5-probe",
+      "stop_probe": true
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "price_per_mtok": [
+        0.051,
+        0.567
+      ],
+      "temperature": 0.0,
+      "base_url": "https://openrouter.ai/api/v1",
+      "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
+      "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
+      "spend_cap_usd": 85.0,
+      "max_tokens": 1500,
+      "budgets": [
+        40
+      ],
+      "repeats": 1,
+      "extra_body": {
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "name": "llm",
+      "modes": [
+        "hybrid"
+      ],
+      "label": "deepseek-v4.1-flash-probe",
+      "stop_probe": true
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "price_per_mtok": [
+        0.1,
+        0.5
+      ],
+      "temperature": 0.0,
+      "base_url": "https://openrouter.ai/api/v1",
+      "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
+      "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
+      "spend_cap_usd": 85.0,
+      "max_tokens": 4000,
+      "budgets": [
+        40
+      ],
+      "repeats": 1,
+      "extra_body": {
+        "reasoning": {
+          "effort": "low"
+        }
+      },
+      "name": "llm",
+      "modes": [
+        "hybrid"
+      ],
+      "label": "gpt-6-luna-probe",
+      "stop_probe": true
+    },
+    {
+      "model": "qwen/qwen3-32b",
+      "price_per_mtok": [
+        0.08,
+        0.28
+      ],
+      "temperature": 0.0,
+      "base_url": "https://openrouter.ai/api/v1",
+      "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
+      "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
+      "spend_cap_usd": 85.0,
+      "max_tokens": 1500,
+      "budgets": [
+        40
+      ],
+      "repeats": 1,
+      "system_suffix": "\n/no_think",
+      "name": "llm",
+      "modes": [
+        "hybrid"
+      ],
+      "label": "qwen3-32b-probe",
+      "stop_probe": true
+    }
+  ],
+  "_note": "Stop probe (self-estimated recall at STOP) on train40, T=0."
+}

@@ -7,6 +7,8 @@ Two experiments, both closed graph, B=40, hybrid mode (no-loop arm in keyword mo
      so the Haiku stopping result can be pooled over all 72 reviews.
   2. Three more model families (DeepSeek V4.1 Flash, GPT-6 Luna, Qwen3-32B) on all 72 reviews,
      4 arms, T=0 x1, to test whether early stopping generalizes beyond Claude.
+  3. Stop probe: the T=0 agent arm of all four models with StopProbeAgent, which asks at STOP what
+     fraction of the eligible studies the agent believes it has found (agent turns hit the cache).
 """
 import json
 from pathlib import Path
@@ -73,6 +75,10 @@ def main():
         cfgs[f"{split}_models"] = config(split, [a for m in others for a in arms(m, 0.0, 1)],
                                          f"scale-{split}-models",
                                          f"Stopping ablation for 3 more model families on {split}, T=0 x1.")
+    for split in SPLITS:  # stop probe: T=0 agent arm replayed from cache + one probe call per episode
+        probe = [{**arms(m, 0.0, 1)[0], "label": f"{m}-probe", "stop_probe": True} for m in ["haiku-5.5", *others]]
+        cfgs[f"{split}_probe"] = config(split, probe, f"scale-{split}-probe",
+                                        f"Stop probe (self-estimated recall at STOP) on {split}, T=0.")
     for a in cfgs["smoke_models"]["agents"]:
         a["budgets"] = [10]
     for name, c in cfgs.items():
