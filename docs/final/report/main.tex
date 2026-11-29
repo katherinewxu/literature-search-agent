@@ -223,7 +223,7 @@ agent is better per included paper ($.056$ [$.037$, $.076$], 20/2). So the recal
 \emph{budget spent} instead of inclusions favours the baseline at every budget level
 (Figure~\ref{fig:anytime}), because it includes more papers per call at lower precision.
 
-\subsection{Early stopping explains much of the gap}
+\subsection{Error analysis: early stopping explains much of the gap}
 
 \begin{figure}[t]
 \centering
@@ -419,6 +419,28 @@ recall on held-out reviews for all four models. Before crediting the agent loop
 for search quality, compare it with the same LLM's fixed query list at the same budget, and check
 when it stops.
 
+\section*{Safety and Ethical Considerations}
+The agent can only read: it issues search and citation-expansion calls against OpenAlex (or a
+frozen snapshot) and returns a list of paper IDs. It cannot write, purchase or contact anyone, and
+every episode runs under a hard call and dollar budget enforced by the environment, not the model.
+The data are public bibliographic metadata (OpenAlex, CC0) and published systematic-review
+inclusion lists (SYNERGY, CC-BY); no personal data beyond author names in public metadata is
+processed, and gold labels are kept inside the evaluator. The main risk is over-trust: a
+literature-search agent that stops early silently misses studies, and a systematic review that
+relies on it could reach a biased conclusion. Our results show models cannot judge their own
+recall, so we recommend such agents be used only to assist human screeners, with an
+environment-enforced stopping rule and reported spend. We also respect OpenAlex's rate limits;
+total compute was modest (\$75 of API calls and a few GPU-hours on a shared university cluster).
+
+\section*{Acknowledgments}
+\todo{Thank your mentor and anyone else who helped, or delete this section.}
+
+\section*{Authorship Statement}
+Katherine Xu is the sole author. She designed the research questions, environment, evaluation
+protocol and pre-registered comparisons, directed the implementation and experiments, and wrote the
+report. \todo{State whether anyone outside the class contributed; if not, say so.} AI tool use is
+described in the AI-Use Disclosure Statement below.
+
 \bibliography{references}
 \bibliographystyle{iclr2025_conference}
 
@@ -437,6 +459,6 @@ pre-registered comparisons, the evaluation protocol and the spending limits, and
 results. Claude Code also searched for and verified related work.
 \textbf{Writing.} Claude Code drafted this report from the experiment logs. I revised it and am
 responsible for every claim in it. The LLMs studied in this project (Claude Sonnet~5.5, Claude
-Haiku~5.5, Qwen3) are the objects of study, not authors.
+Haiku~5.5, Qwen3, DeepSeek V4.1 Flash, GPT-6 Luna) are the objects of study, not authors.
 
 \end{document}
