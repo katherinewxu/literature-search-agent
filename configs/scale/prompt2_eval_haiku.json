@@ -1,0 +1,50 @@
+{
+  "data_dir": "/scratch/users/kwx04/literature-search-agent/data/synergy-v3",
+  "reviews": [
+    "Appenzeller-Herzog_2019",
+    "Bos_2018",
+    "Brouwer_2019",
+    "Donners_2021",
+    "Hall_2011",
+    "Leenaars_2019",
+    "Meijboom_2021",
+    "Muthu_2020"
+  ],
+  "index_scope": "pool",
+  "seed": 329,
+  "budgets": [
+    40
+  ],
+  "output_dir": "/scratch/users/kwx04/literature-search-agent/runs/scale-eval-prompt2",
+  "agents": [
+    {
+      "name": "llm",
+      "label": "haiku-5.5-prompt2",
+      "model": "anthropic/claude-haiku-5.5",
+      "price_per_mtok": [
+        0.1,
+        0.5
+      ],
+      "temperature": 0.0,
+      "base_url": "https://openrouter.ai/api/v1",
+      "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
+      "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
+      "spend_cap_usd": 85.0,
+      "max_tokens": 1500,
+      "modes": [
+        "hybrid"
+      ],
+      "extra_body": {
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "repeats": 1,
+      "budgets": [
+        40
+      ],
+      "system_suffix": "\n\nNOTE ON BUDGET: unused budget is wasted, and there is no credit for finishing early. Keep choosing search or citation actions until your remaining budget is 0; choose stop only once no budget is left."
+    }
+  ],
+  "_note": "Stopping ablation robustness, closed graph, B=40: agent / no-stop / prompt-only ('use your full budget') / no-loop at T=0.7 x3 repeats, plus prompt-only at T=0."
+}

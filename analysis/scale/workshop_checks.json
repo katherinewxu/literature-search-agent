@@ -1,0 +1,58 @@
+{
+ "online": {
+  "Haiku 5.5": {
+   "episodes": 96,
+   "exact_match": 1.0
+  },
+  "deepseek-v4.1-flash": {
+   "episodes": 32,
+   "exact_match": 1.0
+  },
+  "gpt-6-luna": {
+   "episodes": 32,
+   "exact_match": 1.0
+  },
+  "qwen3-32b": {
+   "episodes": 32,
+   "exact_match": 1.0
+  }
+ },
+ "prompt2": {
+  "Haiku 5.5": {
+   "reviews": 32,
+   "recall": 0.546242589130894,
+   "f1": 0.36821706073273164,
+   "spend": 39.3125,
+   "agent_recall": 0.4732036167548351,
+   "w1_recall": 0.5588216024911774,
+   "noloop_recall": 0.60363071874058
+  },
+  "deepseek-v4.1-flash": {
+   "reviews": 32,
+   "recall": 0.5276869300137246,
+   "f1": 0.4135034728574835,
+   "spend": 39.3125,
+   "agent_recall": 0.46850835848836286,
+   "w1_recall": 0.5023588897875443,
+   "noloop_recall": 0.5492160614568523
+  },
+  "gpt-6-luna": {
+   "reviews": 32,
+   "recall": 0.4915340175425306,
+   "f1": 0.409151121193532,
+   "spend": 40.0,
+   "agent_recall": 0.4534963710264894,
+   "w1_recall": 0.4874045708069003,
+   "noloop_recall": 0.5124683489892998
+  },
+  "qwen3-32b": {
+   "reviews": 32,
+   "recall": 0.43262466047173925,
+   "f1": 0.2675050840951811,
+   "spend": 35.34375,
+   "agent_recall": 0.3405582165597514,
+   "w1_recall": 0.4144592565345394,
+   "noloop_recall": 0.5165200382953378
+  }
+ }
+}

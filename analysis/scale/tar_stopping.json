@@ -1,0 +1,1449 @@
+{
+ "tuning": [
+  {
+   "family": "knee (canonical)",
+   "oracle": false,
+   "params": "rho>=156-min(rel,150), seen>=1000",
+   "retain": 1.0,
+   "worst": 1.0,
+   "spend": 39.21666666666667
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=2, seen>=0",
+   "retain": 0.5941055716988844,
+   "worst": 0.5796615606740982,
+   "spend": 17.297916666666666
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=2, seen>=50",
+   "retain": 0.7108184076177498,
+   "worst": 0.7000410699123365,
+   "spend": 20.883333333333333
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=2, seen>=100",
+   "retain": 0.8369763595778192,
+   "worst": 0.821486368121748,
+   "spend": 26.3875
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=2, seen>=150",
+   "retain": 0.9138256014275219,
+   "worst": 0.9017718227068712,
+   "spend": 30.64375
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=2, seen>=250",
+   "retain": 0.9769006381434663,
+   "worst": 0.9666000617034952,
+   "spend": 36.10625
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=3, seen>=0",
+   "retain": 0.8117770354266894,
+   "worst": 0.7421966042680712,
+   "spend": 28.2375
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=3, seen>=50",
+   "retain": 0.8817110530958477,
+   "worst": 0.8023760275302418,
+   "spend": 30.66041666666667
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=3, seen>=100",
+   "retain": 0.9536133207181925,
+   "worst": 0.910854556244726,
+   "spend": 34.25208333333333
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=3, seen>=150",
+   "retain": 0.9787055651327171,
+   "worst": 0.968246433802434,
+   "spend": 36.14375
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=3, seen>=250",
+   "retain": 0.9938769060605874,
+   "worst": 0.9812270817971105,
+   "spend": 37.733333333333334
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=4, seen>=0",
+   "retain": 0.8832631207295236,
+   "worst": 0.8462120278896086,
+   "spend": 32.61875
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=4, seen>=50",
+   "retain": 0.9297769338353314,
+   "worst": 0.888229247888119,
+   "spend": 33.9875
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=4, seen>=100",
+   "retain": 0.9741217912679926,
+   "worst": 0.9552180706796232,
+   "spend": 36.12083333333333
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=4, seen>=150",
+   "retain": 0.9880051372720722,
+   "worst": 0.974429493285998,
+   "spend": 37.145833333333336
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=4, seen>=250",
+   "retain": 0.9958872877500128,
+   "worst": 0.9843825352934233,
+   "spend": 38.16458333333333
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=6, seen>=0",
+   "retain": 0.9579287845350182,
+   "worst": 0.9395029484782416,
+   "spend": 36.6
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=6, seen>=50",
+   "retain": 0.9742882120317873,
+   "worst": 0.9415129946892394,
+   "spend": 37.0125
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=6, seen>=100",
+   "retain": 0.9885525824955681,
+   "worst": 0.9828069697376678,
+   "spend": 37.74583333333334
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=6, seen>=150",
+   "retain": 0.9935783120390467,
+   "worst": 0.9828069697376678,
+   "spend": 38.135416666666664
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=6, seen>=250",
+   "retain": 0.9990609315357993,
+   "worst": 0.9962437261431975,
+   "spend": 38.72083333333333
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=8, seen>=0",
+   "retain": 0.9795476294145404,
+   "worst": 0.9638032336394516,
+   "spend": 37.8625
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=8, seen>=50",
+   "retain": 0.9885968210046775,
+   "worst": 0.9759139126065782,
+   "spend": 38.09375
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=8, seen>=100",
+   "retain": 0.9934866449602784,
+   "worst": 0.9828069697376678,
+   "spend": 38.3375
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=8, seen>=150",
+   "retain": 0.9953405622558782,
+   "worst": 0.9828069697376678,
+   "spend": 38.52291666666667
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=8, seen>=250",
+   "retain": 0.9996388198214613,
+   "worst": 0.9985552792858451,
+   "spend": 38.975
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=12, seen>=0",
+   "retain": 0.9943396583301833,
+   "worst": 0.9773586333207331,
+   "spend": 38.47708333333333
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=12, seen>=50",
+   "retain": 0.9943396583301833,
+   "worst": 0.9773586333207331,
+   "spend": 38.47708333333333
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=12, seen>=100",
+   "retain": 0.9992294822857841,
+   "worst": 0.9969179291431364,
+   "spend": 38.69583333333333
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=12, seen>=150",
+   "retain": 1.0,
+   "worst": 1.0,
+   "spend": 38.78958333333333
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": false,
+   "params": "rho>=12, seen>=250",
+   "retain": 1.0,
+   "worst": 1.0,
+   "spend": 39.114583333333336
+  },
+  {
+   "family": "hypergeom (canonical)",
+   "oracle": false,
+   "params": "tau=.95, alpha=.05",
+   "retain": 0.9995025272475316,
+   "worst": 0.998916600418616,
+   "spend": 38.58125
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": false,
+   "params": "tau=0.5, alpha=0.05",
+   "retain": 0.9763344734881318,
+   "worst": 0.9674735328526678,
+   "spend": 36.49166666666667
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": false,
+   "params": "tau=0.5, alpha=0.2",
+   "retain": 0.9660377221899799,
+   "worst": 0.9576493548582884,
+   "spend": 35.5125
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": false,
+   "params": "tau=0.5, alpha=0.5",
+   "retain": 0.9280343346886608,
+   "worst": 0.9012087020954046,
+   "spend": 33.10208333333333
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": false,
+   "params": "tau=0.7, alpha=0.05",
+   "retain": 0.9918168882278188,
+   "worst": 0.9875733142032703,
+   "spend": 37.60625
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": false,
+   "params": "tau=0.7, alpha=0.2",
+   "retain": 0.9884741213484831,
+   "worst": 0.9823582396075572,
+   "spend": 37.19791666666667
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": false,
+   "params": "tau=0.7, alpha=0.5",
+   "retain": 0.9736110958280871,
+   "worst": 0.9624148143331739,
+   "spend": 35.74375
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": false,
+   "params": "tau=0.8, alpha=0.05",
+   "retain": 0.9954346677231897,
+   "worst": 0.9939718536112733,
+   "spend": 37.89375
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": false,
+   "params": "tau=0.8, alpha=0.2",
+   "retain": 0.9937002039822082,
+   "worst": 0.9884787193615019,
+   "spend": 37.66458333333333
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": false,
+   "params": "tau=0.8, alpha=0.5",
+   "retain": 0.9888476730418042,
+   "worst": 0.9855345371282949,
+   "spend": 36.95
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": false,
+   "params": "tau=0.9, alpha=0.05",
+   "retain": 0.9983768497795227,
+   "worst": 0.9961958351163397,
+   "spend": 38.26875
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": false,
+   "params": "tau=0.9, alpha=0.2",
+   "retain": 0.9974421838834471,
+   "worst": 0.9961958351163397,
+   "spend": 38.0
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": false,
+   "params": "tau=0.9, alpha=0.5",
+   "retain": 0.994524184337288,
+   "worst": 0.9891073586247742,
+   "spend": 37.66666666666667
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": false,
+   "params": "tau=0.95, alpha=0.05",
+   "retain": 0.9995025272475316,
+   "worst": 0.998916600418616,
+   "spend": 38.58125
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": false,
+   "params": "tau=0.95, alpha=0.2",
+   "retain": 0.9989386682110479,
+   "worst": 0.9978465761407057,
+   "spend": 38.30625
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": false,
+   "params": "tau=0.95, alpha=0.5",
+   "retain": 0.9974421838834471,
+   "worst": 0.9961958351163397,
+   "spend": 37.98125
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": false,
+   "params": "tau=0.5, min steps=3",
+   "retain": 0.5191152862304496,
+   "worst": 0.48483205248967987,
+   "spend": 15.641666666666666
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": false,
+   "params": "tau=0.5, min steps=5",
+   "retain": 0.6384367769594899,
+   "worst": 0.578519922512449,
+   "spend": 18.939583333333335
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": false,
+   "params": "tau=0.5, min steps=10",
+   "retain": 0.7740887468750186,
+   "worst": 0.7346585428283815,
+   "spend": 23.691666666666666
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": false,
+   "params": "tau=0.7, min steps=3",
+   "retain": 0.7081075286320224,
+   "worst": 0.565479386029331,
+   "spend": 23.885416666666668
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": false,
+   "params": "tau=0.7, min steps=5",
+   "retain": 0.785103844544655,
+   "worst": 0.7471101472911028,
+   "spend": 26.07708333333333
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": false,
+   "params": "tau=0.7, min steps=10",
+   "retain": 0.8817031805696147,
+   "worst": 0.8511904318640517,
+   "spend": 29.6625
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": false,
+   "params": "tau=0.8, min steps=3",
+   "retain": 0.8250288667977862,
+   "worst": 0.7778042311784118,
+   "spend": 28.58125
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": false,
+   "params": "tau=0.8, min steps=5",
+   "retain": 0.8731993639673474,
+   "worst": 0.7850435844505215,
+   "spend": 30.15833333333333
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": false,
+   "params": "tau=0.8, min steps=10",
+   "retain": 0.9434037014682447,
+   "worst": 0.9105759880661102,
+   "spend": 32.96458333333333
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": false,
+   "params": "tau=0.9, min steps=3",
+   "retain": 0.9163872963156099,
+   "worst": 0.8881487793434594,
+   "spend": 32.90208333333333
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": false,
+   "params": "tau=0.9, min steps=5",
+   "retain": 0.9482380023778959,
+   "worst": 0.8881487793434594,
+   "spend": 34.208333333333336
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": false,
+   "params": "tau=0.9, min steps=10",
+   "retain": 0.9815893717464552,
+   "worst": 0.9749750121478612,
+   "spend": 35.47916666666667
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": false,
+   "params": "tau=0.95, min steps=3",
+   "retain": 0.9614401836293325,
+   "worst": 0.9289830996165518,
+   "spend": 35.77708333333334
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": false,
+   "params": "tau=0.95, min steps=5",
+   "retain": 0.9699087590596435,
+   "worst": 0.9289830996165518,
+   "spend": 36.10625
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": false,
+   "params": "tau=0.95, min steps=10",
+   "retain": 0.9932750744986957,
+   "worst": 0.982047130532444,
+   "spend": 36.922916666666666
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": false,
+   "params": "tau=0.99, min steps=3",
+   "retain": 0.9949296094475018,
+   "worst": 0.9804407041775965,
+   "spend": 38.04375
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": false,
+   "params": "tau=0.99, min steps=5",
+   "retain": 0.9949296094475018,
+   "worst": 0.9804407041775965,
+   "spend": 38.04375
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": false,
+   "params": "tau=0.99, min steps=10",
+   "retain": 0.9998194334031026,
+   "worst": 0.9992777336124107,
+   "spend": 38.28125
+  },
+  {
+   "family": "no-rel-h (tuned)",
+   "oracle": false,
+   "params": "h=20",
+   "retain": 0.9360370233663569,
+   "worst": 0.8625216355223153,
+   "spend": 32.6375
+  },
+  {
+   "family": "no-rel-h (tuned)",
+   "oracle": false,
+   "params": "h=40",
+   "retain": 0.9865674483220146,
+   "worst": 0.967023323596395,
+   "spend": 37.166666666666664
+  },
+  {
+   "family": "no-rel-h (tuned)",
+   "oracle": false,
+   "params": "h=60",
+   "retain": 0.9936821251846385,
+   "worst": 0.9747285007385539,
+   "spend": 37.979166666666664
+  },
+  {
+   "family": "no-rel-h (tuned)",
+   "oracle": false,
+   "params": "h=80",
+   "retain": 1.0,
+   "worst": 1.0,
+   "spend": 38.74166666666667
+  },
+  {
+   "family": "no-rel-h (tuned)",
+   "oracle": false,
+   "params": "h=120",
+   "retain": 1.0,
+   "worst": 1.0,
+   "spend": 39.16666666666667
+  },
+  {
+   "family": "no-rel-h (tuned)",
+   "oracle": false,
+   "params": "h=160",
+   "retain": 1.0,
+   "worst": 1.0,
+   "spend": 39.204166666666666
+  },
+  {
+   "family": "no-rel-h (tuned)",
+   "oracle": false,
+   "params": "h=240",
+   "retain": 1.0,
+   "worst": 1.0,
+   "spend": 39.21666666666667
+  },
+  {
+   "family": "ours: floor+patience",
+   "oracle": false,
+   "params": "f=0.5, k=3",
+   "retain": 0.9782591091842565,
+   "worst": 0.966413010929088,
+   "spend": 35.62083333333333
+  },
+  {
+   "family": "knee (canonical)",
+   "oracle": true,
+   "params": "rho>=156-min(rel,150), seen>=1000",
+   "retain": 1.0,
+   "worst": 1.0,
+   "spend": 39.21666666666667
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=2, seen>=0",
+   "retain": 0.46952233752976014,
+   "worst": 0.4413678030050351,
+   "spend": 12.889583333333334
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=2, seen>=50",
+   "retain": 0.5807485494650099,
+   "worst": 0.5544600356544452,
+   "spend": 15.158333333333333
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=2, seen>=100",
+   "retain": 0.692682182816134,
+   "worst": 0.6796009397278968,
+   "spend": 19.358333333333334
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=2, seen>=150",
+   "retain": 0.798402649168207,
+   "worst": 0.7723517880592543,
+   "spend": 24.504166666666666
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=2, seen>=250",
+   "retain": 0.9332453652756212,
+   "worst": 0.90614442727471,
+   "spend": 33.225
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=3, seen>=0",
+   "retain": 0.6838746360095463,
+   "worst": 0.6555309007950884,
+   "spend": 21.354166666666664
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=3, seen>=50",
+   "retain": 0.7242894554638606,
+   "worst": 0.6887612296657031,
+   "spend": 22.4
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=3, seen>=100",
+   "retain": 0.7916745346936267,
+   "worst": 0.7857545055608489,
+   "spend": 25.304166666666667
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=3, seen>=150",
+   "retain": 0.86355979195326,
+   "worst": 0.8322139621065945,
+   "spend": 29.1875
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=3, seen>=250",
+   "retain": 0.9623377297803347,
+   "worst": 0.9439685467018164,
+   "spend": 35.18541666666667
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=4, seen>=0",
+   "retain": 0.7937744708647201,
+   "worst": 0.7391573762066039,
+   "spend": 27.18125
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=4, seen>=50",
+   "retain": 0.8273403079479693,
+   "worst": 0.7617457616434127,
+   "spend": 28.21875
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=4, seen>=100",
+   "retain": 0.8831951672326499,
+   "worst": 0.8494148558650753,
+   "spend": 30.297916666666666
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=4, seen>=150",
+   "retain": 0.9164649439509946,
+   "worst": 0.8943543673654556,
+   "spend": 32.44791666666667
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=4, seen>=250",
+   "retain": 0.9784692133171369,
+   "worst": 0.9635278288487206,
+   "spend": 36.50625
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=6, seen>=0",
+   "retain": 0.9215921001378437,
+   "worst": 0.904428765743997,
+   "spend": 33.537499999999994
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=6, seen>=50",
+   "retain": 0.930811721617597,
+   "worst": 0.904428765743997,
+   "spend": 33.95625
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=6, seen>=100",
+   "retain": 0.9492021345191419,
+   "worst": 0.9358362091837397,
+   "spend": 34.69583333333333
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=6, seen>=150",
+   "retain": 0.9604751832644737,
+   "worst": 0.941957969958964,
+   "spend": 35.44375
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=6, seen>=250",
+   "retain": 0.9907051929413515,
+   "worst": 0.9884136262811204,
+   "spend": 37.91458333333333
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=8, seen>=0",
+   "retain": 0.9578983205603586,
+   "worst": 0.9366660474049634,
+   "spend": 35.577083333333334
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=8, seen>=50",
+   "retain": 0.9603320442576707,
+   "worst": 0.9366660474049634,
+   "spend": 35.71666666666667
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=8, seen>=100",
+   "retain": 0.9707841074446838,
+   "worst": 0.9535304499138552,
+   "spend": 36.2125
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=8, seen>=150",
+   "retain": 0.9853127445889216,
+   "worst": 0.9761418893889229,
+   "spend": 37.075
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=8, seen>=250",
+   "retain": 0.9965120687333444,
+   "worst": 0.9955976905777711,
+   "spend": 38.485416666666666
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=12, seen>=0",
+   "retain": 0.9860670955679315,
+   "worst": 0.9760179043920919,
+   "spend": 37.56666666666667
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=12, seen>=50",
+   "retain": 0.9885008192652435,
+   "worst": 0.9840463316664526,
+   "spend": 37.70625
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=12, seen>=100",
+   "retain": 0.9885008192652435,
+   "worst": 0.9840463316664526,
+   "spend": 37.7125
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=12, seen>=150",
+   "retain": 0.9945357755670023,
+   "worst": 0.9901666493277194,
+   "spend": 38.1875
+  },
+  {
+   "family": "knee (tuned)",
+   "oracle": true,
+   "params": "rho>=12, seen>=250",
+   "retain": 0.9982291698645012,
+   "worst": 0.9966448495038756,
+   "spend": 38.89375
+  },
+  {
+   "family": "hypergeom (canonical)",
+   "oracle": true,
+   "params": "tau=.95, alpha=.05",
+   "retain": 0.9998194334031026,
+   "worst": 0.9992777336124107,
+   "spend": 38.677083333333336
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": true,
+   "params": "tau=0.5, alpha=0.05",
+   "retain": 0.9780102716904899,
+   "worst": 0.9638200139219222,
+   "spend": 36.59166666666667
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": true,
+   "params": "tau=0.5, alpha=0.2",
+   "retain": 0.9706405623518449,
+   "worst": 0.9638200139219222,
+   "spend": 35.52291666666667
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": true,
+   "params": "tau=0.5, alpha=0.5",
+   "retain": 0.9207758940904311,
+   "worst": 0.893004616602159,
+   "spend": 32.766666666666666
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": true,
+   "params": "tau=0.7, alpha=0.05",
+   "retain": 0.9935197995650665,
+   "worst": 0.9909881320671007,
+   "spend": 37.62291666666667
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": true,
+   "params": "tau=0.7, alpha=0.2",
+   "retain": 0.9891396512481474,
+   "worst": 0.984848644105309,
+   "spend": 37.170833333333334
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": true,
+   "params": "tau=0.7, alpha=0.5",
+   "retain": 0.9734070857404471,
+   "worst": 0.9638200139219222,
+   "spend": 35.66458333333333
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": true,
+   "params": "tau=0.8, alpha=0.05",
+   "retain": 0.9968930905903208,
+   "worst": 0.9942208400297871,
+   "spend": 37.90625
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": true,
+   "params": "tau=0.8, alpha=0.2",
+   "retain": 0.9938580883549504,
+   "worst": 0.9909881320671007,
+   "spend": 37.63541666666667
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": true,
+   "params": "tau=0.8, alpha=0.5",
+   "retain": 0.9835748707048224,
+   "worst": 0.9693002923180405,
+   "spend": 36.8125
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": true,
+   "params": "tau=0.9, alpha=0.05",
+   "retain": 0.9994616440351765,
+   "worst": 0.9978465761407057,
+   "spend": 38.329166666666666
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": true,
+   "params": "tau=0.9, alpha=0.2",
+   "retain": 0.9980571429332119,
+   "worst": 0.9951262451880188,
+   "spend": 38.07083333333333
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": true,
+   "params": "tau=0.9, alpha=0.5",
+   "retain": 0.9957930692155995,
+   "worst": 0.9933154348715554,
+   "spend": 37.65625
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": true,
+   "params": "tau=0.95, alpha=0.05",
+   "retain": 0.9998194334031026,
+   "worst": 0.9992777336124107,
+   "spend": 38.677083333333336
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": true,
+   "params": "tau=0.95, alpha=0.2",
+   "retain": 0.9997525568857333,
+   "worst": 0.9990102275429331,
+   "spend": 38.43125
+  },
+  {
+   "family": "hypergeom (tuned)",
+   "oracle": true,
+   "params": "tau=0.95, alpha=0.5",
+   "retain": 0.9985340624971154,
+   "worst": 0.9958485115756082,
+   "spend": 38.0875
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": true,
+   "params": "tau=0.5, min steps=3",
+   "retain": 0.44908073059867226,
+   "worst": 0.38293059067311414,
+   "spend": 12.325
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": true,
+   "params": "tau=0.5, min steps=5",
+   "retain": 0.530362195524845,
+   "worst": 0.4779479648652837,
+   "spend": 13.910416666666666
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": true,
+   "params": "tau=0.5, min steps=10",
+   "retain": 0.6441929787835523,
+   "worst": 0.5732586859053459,
+   "spend": 17.597916666666666
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": true,
+   "params": "tau=0.7, min steps=3",
+   "retain": 0.5740152660600077,
+   "worst": 0.4894283766354809,
+   "spend": 17.797916666666666
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": true,
+   "params": "tau=0.7, min steps=5",
+   "retain": 0.6403324607358502,
+   "worst": 0.5960850918914603,
+   "spend": 18.933333333333334
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": true,
+   "params": "tau=0.7, min steps=10",
+   "retain": 0.7419464320193595,
+   "worst": 0.6545650272868243,
+   "spend": 22.883333333333333
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": true,
+   "params": "tau=0.8, min steps=3",
+   "retain": 0.673131229474419,
+   "worst": 0.6384172412836275,
+   "spend": 21.41875
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": true,
+   "params": "tau=0.8, min steps=5",
+   "retain": 0.7317209021582509,
+   "worst": 0.6859111681852456,
+   "spend": 22.622916666666665
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": true,
+   "params": "tau=0.8, min steps=10",
+   "retain": 0.7951464962372933,
+   "worst": 0.728242072275706,
+   "spend": 25.59375
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": true,
+   "params": "tau=0.9, min steps=3",
+   "retain": 0.7530120417403001,
+   "worst": 0.7297128341628945,
+   "spend": 25.40625
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": true,
+   "params": "tau=0.9, min steps=5",
+   "retain": 0.8075280328322476,
+   "worst": 0.750269053318287,
+   "spend": 26.804166666666667
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": true,
+   "params": "tau=0.9, min steps=10",
+   "retain": 0.8542777475264194,
+   "worst": 0.7858293155695042,
+   "spend": 29.31458333333333
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": true,
+   "params": "tau=0.95, min steps=3",
+   "retain": 0.8365340804236943,
+   "worst": 0.8189858518749675,
+   "spend": 29.5125
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": true,
+   "params": "tau=0.95, min steps=5",
+   "retain": 0.8698473112907383,
+   "worst": 0.8237981929051655,
+   "spend": 30.625
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": true,
+   "params": "tau=0.95, min steps=10",
+   "retain": 0.9000808729263106,
+   "worst": 0.8389519731298012,
+   "spend": 32.141666666666666
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": true,
+   "params": "tau=0.99, min steps=3",
+   "retain": 0.9475282253103445,
+   "worst": 0.9059089539912439,
+   "spend": 35.39791666666667
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": true,
+   "params": "tau=0.99, min steps=5",
+   "retain": 0.9475282253103445,
+   "worst": 0.9059089539912439,
+   "spend": 35.39791666666667
+  },
+  {
+   "family": "rate (tuned)",
+   "oracle": true,
+   "params": "tau=0.99, min steps=10",
+   "retain": 0.9661891667379466,
+   "worst": 0.9270609056955604,
+   "spend": 36.30208333333333
+  },
+  {
+   "family": "no-rel-h (tuned)",
+   "oracle": true,
+   "params": "h=20",
+   "retain": 0.6358690549983388,
+   "worst": 0.5951933191880056,
+   "spend": 17.272916666666667
+  },
+  {
+   "family": "no-rel-h (tuned)",
+   "oracle": true,
+   "params": "h=40",
+   "retain": 0.8669190578168968,
+   "worst": 0.7913885264594329,
+   "spend": 29.522916666666667
+  },
+  {
+   "family": "no-rel-h (tuned)",
+   "oracle": true,
+   "params": "h=60",
+   "retain": 0.9327030274304605,
+   "worst": 0.857220655435994,
+   "spend": 33.74791666666667
+  },
+  {
+   "family": "no-rel-h (tuned)",
+   "oracle": true,
+   "params": "h=80",
+   "retain": 0.966463584198262,
+   "worst": 0.9194007993982958,
+   "spend": 36.25
+  },
+  {
+   "family": "no-rel-h (tuned)",
+   "oracle": true,
+   "params": "h=120",
+   "retain": 0.9914174698616878,
+   "worst": 0.9757539198232339,
+   "spend": 38.19375
+  },
+  {
+   "family": "no-rel-h (tuned)",
+   "oracle": true,
+   "params": "h=160",
+   "retain": 0.9997592445374702,
+   "worst": 0.9990369781498809,
+   "spend": 39.02916666666667
+  },
+  {
+   "family": "no-rel-h (tuned)",
+   "oracle": true,
+   "params": "h=240",
+   "retain": 1.0,
+   "worst": 1.0,
+   "spend": 39.20625
+  }
+ ],
+ "chosen": {
+  "knee (canonical)|agent": "rho>=156-min(rel,150), seen>=1000",
+  "knee (tuned)|agent": "rho>=2, seen>=250",
+  "hypergeom (canonical)|agent": "tau=.95, alpha=.05",
+  "hypergeom (tuned)|agent": "tau=0.7, alpha=0.5",
+  "rate (tuned)|agent": "tau=0.9, min steps=10",
+  "no-rel-h (tuned)|agent": "h=40",
+  "ours: floor+patience|agent": "f=0.5, k=3",
+  "knee (canonical)|oracle": "rho>=156-min(rel,150), seen>=1000",
+  "knee (tuned)|oracle": "rho>=8, seen>=100",
+  "hypergeom (canonical)|oracle": "tau=.95, alpha=.05",
+  "hypergeom (tuned)|oracle": "tau=0.5, alpha=0.2",
+  "rate (tuned)|oracle": "tau=0.99, min steps=10",
+  "no-rel-h (tuned)|oracle": "h=120"
+ },
+ "test": {
+  "Haiku 5.5": {
+   "knee (canonical)|agent": [
+    0.5558341320658243,
+    0.35715984247737703,
+    39.447916666666664
+   ],
+   "knee (tuned)|agent": [
+    0.5354552784066996,
+    0.361144827728329,
+    34.1875
+   ],
+   "hypergeom (canonical)|agent": [
+    0.5558341320658243,
+    0.35731461913531826,
+    39.177083333333336
+   ],
+   "hypergeom (tuned)|agent": [
+    0.5374576856182571,
+    0.36312822421237323,
+    35.375
+   ],
+   "rate (tuned)|agent": [
+    0.5450511232045109,
+    0.3624646538007147,
+    35.333333333333336
+   ],
+   "no-rel-h (tuned)|agent": [
+    0.5525215522446238,
+    0.35802182870485866,
+    38.395833333333336
+   ],
+   "ours: floor+patience|agent": [
+    0.5494602945096935,
+    0.3606665643487663,
+    36.666666666666664
+   ],
+   "knee (canonical)|oracle": [
+    0.5558341320658243,
+    0.35715984247737703,
+    39.447916666666664
+   ],
+   "knee (tuned)|oracle": [
+    0.5383636810190463,
+    0.3625126139743954,
+    35.322916666666664
+   ],
+   "hypergeom (canonical)|oracle": [
+    0.5558341320658243,
+    0.35715984247737703,
+    39.447916666666664
+   ],
+   "hypergeom (tuned)|oracle": [
+    0.5185715154980362,
+    0.363686284253985,
+    33.78125
+   ],
+   "rate (tuned)|oracle": [
+    0.5401458715484159,
+    0.36382125035675966,
+    35.8125
+   ],
+   "no-rel-h (tuned)|oracle": [
+    0.5534159773039196,
+    0.35819708890426694,
+    38.291666666666664
+   ]
+  },
+  "deepseek-v4.1-flash": {
+   "knee (canonical)|agent": [
+    0.5023588897875443,
+    0.4016418505120908,
+    39.625
+   ],
+   "knee (tuned)|agent": [
+    0.47261239020117657,
+    0.3916963716226733,
+    30.4375
+   ],
+   "hypergeom (canonical)|agent": [
+    0.5023588897875443,
+    0.4016418505120908,
+    39.625
+   ],
+   "hypergeom (tuned)|agent": [
+    0.47554824751895713,
+    0.39364613013212496,
+    33.625
+   ],
+   "rate (tuned)|agent": [
+    0.4602443072726279,
+    0.3860391794782912,
+    29.75
+   ],
+   "no-rel-h (tuned)|agent": [
+    0.46226890877951404,
+    0.3831731993960319,
+    30.0
+   ],
+   "ours: floor+patience|agent": [
+    0.47786590161881337,
+    0.3973611247377013,
+    29.6875
+   ],
+   "knee (canonical)|oracle": [
+    0.5023588897875443,
+    0.4016418505120908,
+    39.625
+   ],
+   "knee (tuned)|oracle": [
+    0.48599748142626004,
+    0.40008880725441787,
+    34.34375
+   ],
+   "hypergeom (canonical)|oracle": [
+    0.5023588897875443,
+    0.4016418505120908,
+    39.625
+   ],
+   "hypergeom (tuned)|oracle": [
+    0.47500384150580116,
+    0.3987470702518426,
+    33.9375
+   ],
+   "rate (tuned)|oracle": [
+    0.4946065159744508,
+    0.40244120309300063,
+    36.21875
+   ],
+   "no-rel-h (tuned)|oracle": [
+    0.5010001941353703,
+    0.4020531270481185,
+    38.34375
+   ]
+  },
+  "gpt-6-luna": {
+   "knee (canonical)|agent": [
+    0.4874045708069003,
+    0.4031043973172881,
+    40.0
+   ],
+   "knee (tuned)|agent": [
+    0.4871040900376696,
+    0.4036805725345433,
+    38.9375
+   ],
+   "hypergeom (canonical)|agent": [
+    0.4874045708069003,
+    0.4031043973172881,
+    40.0
+   ],
+   "hypergeom (tuned)|agent": [
+    0.4669243750168985,
+    0.3966133771451795,
+    37.0
+   ],
+   "rate (tuned)|agent": [
+    0.46043471300269023,
+    0.39312595357693025,
+    34.6875
+   ],
+   "no-rel-h (tuned)|agent": [
+    0.478382608878625,
+    0.40139047892855073,
+    36.9375
+   ],
+   "ours: floor+patience|agent": [
+    0.4641791825116444,
+    0.40012100491665087,
+    33.375
+   ],
+   "knee (canonical)|oracle": [
+    0.4874045708069003,
+    0.4031043973172881,
+    40.0
+   ],
+   "knee (tuned)|oracle": [
+    0.47657212086427786,
+    0.39888992630459513,
+    37.21875
+   ],
+   "hypergeom (canonical)|oracle": [
+    0.4874045708069003,
+    0.4031043973172881,
+    40.0
+   ],
+   "hypergeom (tuned)|oracle": [
+    0.46554403839949293,
+    0.39930273263302707,
+    37.09375
+   ],
+   "rate (tuned)|oracle": [
+    0.46841481942494845,
+    0.39308377356180446,
+    36.09375
+   ],
+   "no-rel-h (tuned)|oracle": [
+    0.4874045708069003,
+    0.4031043973172881,
+    40.0
+   ]
+  },
+  "qwen3-32b": {
+   "knee (canonical)|agent": [
+    0.4144592565345394,
+    0.2534246730390878,
+    38.40625
+   ],
+   "knee (tuned)|agent": [
+    0.41019120825364064,
+    0.2554596288416131,
+    35.96875
+   ],
+   "hypergeom (canonical)|agent": [
+    0.4144592565345394,
+    0.2534246730390878,
+    38.40625
+   ],
+   "hypergeom (tuned)|agent": [
+    0.39558929962110423,
+    0.26064893365358816,
+    35.5625
+   ],
+   "rate (tuned)|agent": [
+    0.39724911160700316,
+    0.2621615777075962,
+    36.90625
+   ],
+   "no-rel-h (tuned)|agent": [
+    0.4144592565345394,
+    0.2534246730390878,
+    38.40625
+   ],
+   "ours: floor+patience|agent": [
+    0.4104069899822729,
+    0.254775310515457,
+    37.46875
+   ],
+   "knee (canonical)|oracle": [
+    0.4144592565345394,
+    0.2534246730390878,
+    38.40625
+   ],
+   "knee (tuned)|oracle": [
+    0.40986780226167585,
+    0.25833676683671497,
+    37.21875
+   ],
+   "hypergeom (canonical)|oracle": [
+    0.4144592565345394,
+    0.2534246730390878,
+    38.40625
+   ],
+   "hypergeom (tuned)|oracle": [
+    0.3782995152246388,
+    0.2618807737083228,
+    34.09375
+   ],
+   "rate (tuned)|oracle": [
+    0.3957158662347398,
+    0.26276050035719706,
+    35.40625
+   ],
+   "no-rel-h (tuned)|oracle": [
+    0.40986780226167585,
+    0.25531935031780245,
+    37.53125
+   ]
+  }
+ }
+}

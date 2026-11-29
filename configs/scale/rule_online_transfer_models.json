@@ -1,0 +1,104 @@
+{
+  "data_dir": "/scratch/users/kwx04/literature-search-agent/data/synergy-ext-transfer-v2",
+  "split": "transfer",
+  "index_scope": "pool",
+  "seed": 329,
+  "budgets": [
+    40
+  ],
+  "output_dir": "/scratch/users/kwx04/literature-search-agent/runs/scale-transfer-rule",
+  "agents": [
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "price_per_mtok": [
+        0.051,
+        0.567
+      ],
+      "temperature": 0.0,
+      "base_url": "https://openrouter.ai/api/v1",
+      "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
+      "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
+      "spend_cap_usd": 85.0,
+      "max_tokens": 1500,
+      "budgets": [
+        40
+      ],
+      "repeats": 1,
+      "extra_body": {
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "name": "llm",
+      "modes": [
+        "hybrid"
+      ],
+      "label": "deepseek-v4.1-flash-prompt-rule",
+      "system_suffix": "\n\nBUDGET RULE: you must use your full budget. Do not choose stop while any budget remains; if results dry up, try new queries (synonyms, populations, interventions, outcomes, study designs) or expand the citations of included papers.",
+      "stop_rule": {
+        "floor": 0.5,
+        "patience": 3
+      }
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "price_per_mtok": [
+        0.1,
+        0.5
+      ],
+      "temperature": 0.0,
+      "base_url": "https://openrouter.ai/api/v1",
+      "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
+      "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
+      "spend_cap_usd": 85.0,
+      "max_tokens": 4000,
+      "budgets": [
+        40
+      ],
+      "repeats": 1,
+      "extra_body": {
+        "reasoning": {
+          "effort": "low"
+        }
+      },
+      "name": "llm",
+      "modes": [
+        "hybrid"
+      ],
+      "label": "gpt-6-luna-prompt-rule",
+      "system_suffix": "\n\nBUDGET RULE: you must use your full budget. Do not choose stop while any budget remains; if results dry up, try new queries (synonyms, populations, interventions, outcomes, study designs) or expand the citations of included papers.",
+      "stop_rule": {
+        "floor": 0.5,
+        "patience": 3
+      }
+    },
+    {
+      "model": "qwen/qwen3-32b",
+      "price_per_mtok": [
+        0.08,
+        0.28
+      ],
+      "temperature": 0.0,
+      "base_url": "https://openrouter.ai/api/v1",
+      "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
+      "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
+      "spend_cap_usd": 85.0,
+      "max_tokens": 1500,
+      "budgets": [
+        40
+      ],
+      "repeats": 1,
+      "system_suffix": "\n/no_think\n\nBUDGET RULE: you must use your full budget. Do not choose stop while any budget remains; if results dry up, try new queries (synonyms, populations, interventions, outcomes, study designs) or expand the citations of included papers.",
+      "name": "llm",
+      "modes": [
+        "hybrid"
+      ],
+      "label": "qwen3-32b-prompt-rule",
+      "stop_rule": {
+        "floor": 0.5,
+        "patience": 3
+      }
+    }
+  ],
+  "_note": "Stopping ablation for 3 more model families on transfer, T=0 x1."
+}

@@ -330,7 +330,11 @@ than suppress STOP; it also pushes the agent to keep searching broadly. F1 does 
 model. With the prompt, the Haiku, DeepSeek and GPT-6 Luna agents tie their own no-loop lists on
 recall, and Haiku and DeepSeek beat them on F1 by $.06$ (66/6 and 56/16). Only Qwen3-32B, the
 weakest agent, still trails its list by $.10$. So once stopping is fixed, the loop is no longer a
-recall cost and is a precision gain.
+recall cost and is a precision gain. A second wording with no search tips (``unused budget is wasted\dots{} keep
+choosing search or citation actions until your remaining budget is 0'') replicates this on the 32
+held-out reviews: recall rises over the agent for all four models ($+.038$ to $+.092$, each
+$p<.01$) and stays within $.025$ of the first wording (no difference significant), so the gain
+depends neither on one phrasing nor on the strategy hints.
 
 \textbf{Models cannot tell how much they missed.} The stop probe shows why self-stopping fails.
 Across the 72 reviews, the correlation between a model's estimated and true recall ranges from
@@ -351,9 +355,22 @@ over the four models: $f=0.5$, $k=3$. Frozen and applied to the 32 held-out revi
 DeepSeek .478 vs.\ .502, GPT-6 Luna .464 vs.\ .487) while spending 0.9--9.9 fewer calls, and it
 is never worse than the model's own stop (Haiku $+.076$ [$+.051$, $+.103$], 26/3; Qwen3-32B
 $+.070$, 23/6; DeepSeek and GPT-6 Luna $+.009$ and $+.011$, n.s.). The floor matters: plain
-patience ($f=0$, $k=4$) stops DeepSeek too early ($-.040$ vs.\ full budget). Taking the stop
-decision away from the model therefore costs little recall, and the budget saved can be
-traded back for recall by raising the threshold.
+patience ($f=0$, $k=4$) stops DeepSeek too early ($-.040$ vs.\ full budget). Because the rule
+depends only on the past, enforcing it online must reproduce the offline truncation; we checked
+this by running the rule inside the environment on all held-out episodes, and all 192 matched
+exactly in spend and recall.
+
+\textbf{TAR stopping rules do no better.} We mapped each trace onto a TAR gain curve (papers
+shown vs.\ papers included) and applied the knee method \citep{cormack2016engineering}, the
+hypergeometric test \citep{callaghan2020stopping}, a fitted-rate rule in the spirit of
+\citet{stevenson2023pointprocess}, and a run of $h$ papers without an inclusion, each tuned on
+train40 the same way. With their published parameters the knee and hypergeometric rules never
+fire within a 40-call budget (a few hundred papers seen), so they equal the full budget. Tuned,
+they tie our rule on held-out reviews: averaged over models, the knee rule keeps 97.3\% of
+full-budget recall at 34.9 calls, ours 97.1\% at 34.3, and the others 95.0--97.4\% at 34.2--35.9.
+Feeding the rules gold labels for the papers shown, as a perfect human screener would, changes
+little (93.7--99.5\%). The choice among simple rules matters much less than taking the decision
+from the model.
 
 \subsection{A stronger model already spends its budget, and still only ties}
 
@@ -403,7 +420,7 @@ to 18\% and 11\% of episodes (charged as a wasted call), which lowers their abso
 (iv) The no-loop baseline uses keyword search only, while the agent may also expand citations;
 in earlier experiments, forcing citation expansion lowered recall, so this asymmetry favours the
 agent.
-(v) The prompt and the no-stop nudge were each tested in one wording, and live-web arms are single
+(v) The no-stop nudge was tested in one wording (the prompt in two), and live-web arms are single
 runs at temperature 0.
 (vi) Total OpenRouter spend for the project was \$75.03.
 

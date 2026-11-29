@@ -45,6 +45,12 @@ def _make_agent(name: str, config: dict[str, Any], seed: int, backends: dict[str
             from .stopprobe import StopProbeAgent
 
             agent = StopProbeAgent(agent, name=config["label"])
+        if config.get("stop_rule"):
+            from .stoprule import StopRuleAgent
+
+            rule = config["stop_rule"]
+            agent = StopRuleAgent(agent, floor=float(rule.get("floor", 0.5)), patience=int(rule.get("patience", 3)),
+                                  name=config["label"])
         return agent
     if name == "static_query":
         from .static_query import StaticQueryAgent
@@ -180,7 +186,10 @@ def run_matrix(
             env = WebLiteratureSearchEnv(web_store, spec, seed_fallback=bool(config.get("seed_fallback", False)))
         else:
             env = LiteratureSearchEnv(store, retrievers.get(agent_config.get("retriever", "bm25"), review), spec)
-        run = run_episode(env, _make_agent(agent_config["name"], agent_config, seed, backends))
+        agent = _make_agent(agent_config["name"], agent_config, seed, backends)
+        if hasattr(agent, "fired_at"):  # StopRuleAgent needs the episode budget for its floor
+            agent.budget = cell["budget"]
+        run = run_episode(env, agent)
         run["matrix"] = {
             "config": str(config_path),
             "label": agent_config.get("label", agent_config["name"]),

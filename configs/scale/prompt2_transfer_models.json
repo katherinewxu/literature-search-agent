@@ -1,0 +1,92 @@
+{
+  "data_dir": "/scratch/users/kwx04/literature-search-agent/data/synergy-ext-transfer-v2",
+  "split": "transfer",
+  "index_scope": "pool",
+  "seed": 329,
+  "budgets": [
+    40
+  ],
+  "output_dir": "/scratch/users/kwx04/literature-search-agent/runs/scale-transfer-prompt2",
+  "agents": [
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "price_per_mtok": [
+        0.051,
+        0.567
+      ],
+      "temperature": 0.0,
+      "base_url": "https://openrouter.ai/api/v1",
+      "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
+      "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
+      "spend_cap_usd": 85.0,
+      "max_tokens": 1500,
+      "budgets": [
+        40
+      ],
+      "repeats": 1,
+      "extra_body": {
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "name": "llm",
+      "modes": [
+        "hybrid"
+      ],
+      "label": "deepseek-v4.1-flash-prompt2",
+      "system_suffix": "\n\nNOTE ON BUDGET: unused budget is wasted, and there is no credit for finishing early. Keep choosing search or citation actions until your remaining budget is 0; choose stop only once no budget is left."
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "price_per_mtok": [
+        0.1,
+        0.5
+      ],
+      "temperature": 0.0,
+      "base_url": "https://openrouter.ai/api/v1",
+      "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
+      "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
+      "spend_cap_usd": 85.0,
+      "max_tokens": 4000,
+      "budgets": [
+        40
+      ],
+      "repeats": 1,
+      "extra_body": {
+        "reasoning": {
+          "effort": "low"
+        }
+      },
+      "name": "llm",
+      "modes": [
+        "hybrid"
+      ],
+      "label": "gpt-6-luna-prompt2",
+      "system_suffix": "\n\nNOTE ON BUDGET: unused budget is wasted, and there is no credit for finishing early. Keep choosing search or citation actions until your remaining budget is 0; choose stop only once no budget is left."
+    },
+    {
+      "model": "qwen/qwen3-32b",
+      "price_per_mtok": [
+        0.08,
+        0.28
+      ],
+      "temperature": 0.0,
+      "base_url": "https://openrouter.ai/api/v1",
+      "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
+      "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
+      "spend_cap_usd": 85.0,
+      "max_tokens": 1500,
+      "budgets": [
+        40
+      ],
+      "repeats": 1,
+      "system_suffix": "\n/no_think\n\nNOTE ON BUDGET: unused budget is wasted, and there is no credit for finishing early. Keep choosing search or citation actions until your remaining budget is 0; choose stop only once no budget is left.",
+      "name": "llm",
+      "modes": [
+        "hybrid"
+      ],
+      "label": "qwen3-32b-prompt2"
+    }
+  ],
+  "_note": "Stopping ablation for 3 more model families on transfer, T=0 x1."
+}

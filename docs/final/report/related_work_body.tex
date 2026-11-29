@@ -37,10 +37,11 @@ stopping is decoupled from their own evidence judgments \citep{zhang2026judged}.
 instead of terminating improves reasoning \citep[budget forcing;][]{muennighoff2025s1} and web agents
 \citep{shen2025thinking}. Separately, simple fixed pipelines often match agentic systems once cost is
 controlled \citep{xia2024agentless,kapoor2024agents}, and LLM-written Boolean queries trade recall for
-precision \citep{wang2025reassessing}. We bring these threads together for systematic-review search. We compare an
-adaptive agent with a fixed LLM query list at matched budget, separate the recall gap into stopping and
-inclusion, and test whether rejecting STOP (budget forcing applied to an agent) or prompting for full budget
-use closes it.
+precision \citep{wang2025reassessing}. Those reports observe early stopping; we isolate and measure it. What is new
+here is (i) a budget-matched no-loop control written by the same LLM, (ii) a same-trajectory counterfactual
+that continues the agent's own run past its STOP, so the recall it gives up is measured rather than inferred,
+(iii) a probe showing that a model's estimate of its own recall at STOP carries little signal, and (iv)
+evidence that simple environment-enforced rules, TAR's or ours, recover what the model leaves behind.
 
 \textbf{Incomplete relevance judgments.}
 Pooled test collections miss relevant documents \citep{zobel1998reliable}, motivating measures robust to

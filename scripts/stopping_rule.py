@@ -21,7 +21,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
-from anytime_stopping import SETTINGS, compare, f1, fmt_cmp, load, per_review  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from anytime_stopping import SETTINGS, compare, fmt_cmp, load, per_review  # noqa: E402
+from litsearch.stoprule import rule_point  # noqa: E402
 
 RETAIN = 0.97
 FLOORS = [0.0, 0.25, 0.5, 0.6, 0.75]
@@ -29,31 +31,6 @@ PATIENCE = [2, 3, 4, 5, 6, 8, 10]
 MODELS = {"Haiku 5.5": ("Haiku closed {s} (T=0.7x3)"), **{m: f"{m} closed {{s}} (T=0)"
           for m in ("deepseek-v4.1-flash", "gpt-6-luna", "qwen3-32b")}}
 TRAIN, TEST = ["train40"], ["transfer", "eval"]
-
-
-def rule_point(run, floor, k):
-    """(recall, f1, spend) where floor-f + patience-k first fires, else the run's final metrics."""
-    budget = run["episode"]["budget"]
-    segs, cur = [], None
-    for s in run["trace"]:
-        if s["charged_cost"] > 0 or cur is None:
-            if cur is not None:
-                segs.append(cur)
-            cur = {"start_inc": segs[-1]["end_inc"] if segs else 0, "end": s}
-        else:
-            cur["end"] = s
-        cur["end_inc"] = len(s["included_ids"])
-    if cur is not None:
-        segs.append(cur)
-    dry = 0
-    for g in segs:
-        dry = dry + 1 if g["end_inc"] <= g["start_inc"] else 0
-        e = g["end"]
-        spent = budget - e["budget_after"]
-        if dry >= k and spent >= floor * budget:
-            return e["recall_after"], f1(e["precision_after"], e["recall_after"]), spent
-    m = run["metrics"]
-    return m["recall"], m["f1"], m["charged_cost"]
 
 
 def metrics(r):
