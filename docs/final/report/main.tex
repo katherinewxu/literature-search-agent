@@ -341,12 +341,19 @@ and GPT-6 Luna overestimate by $.09$--$.30$. Haiku is the exception: it \emph{un
 ten searches returned no clearly new eligible-looking titles''). Its stop is a yield heuristic,
 not a belief that the search is complete.
 
-\textbf{A simple rule does better than the agent's judgment, for Haiku.} Applied offline to the
-STOP-rejected traces, a rule that stops after three or four paid actions in a row add no
-inclusion keeps most of the recall gain (transfer: .497--.503 vs.\ .508 for the full budget and
-.446 for the agent's own stop) while spending 1.6--3.2 fewer calls. The same rule stops too early
-for DeepSeek and GPT-6 Luna, whose searches keep paying off after dry spells, so a fixed patience
-threshold is not a general stopping rule; a calibrated one is future work.
+\textbf{A rule the environment enforces beats the model's own stop.} We searched a family of
+rules that use only what the agent sees: stop at the first paid action after which at least a
+fraction $f$ of the budget is spent \emph{and} the last $k$ paid actions added no inclusion. We
+applied each rule offline to the prompt-only arm's full-budget traces and chose, on the 40
+training reviews only, the cheapest rule that keeps at least 97\% of full-budget recall averaged
+over the four models: $f=0.5$, $k=3$. Frozen and applied to the 32 held-out reviews, it keeps
+95--99\% of full-budget recall for every model (Haiku .549 vs.\ .556, Qwen3-32B .410 vs.\ .414,
+DeepSeek .478 vs.\ .502, GPT-6 Luna .464 vs.\ .487) while spending 0.9--9.9 fewer calls, and it
+is never worse than the model's own stop (Haiku $+.076$ [$+.051$, $+.103$], 26/3; Qwen3-32B
+$+.070$, 23/6; DeepSeek and GPT-6 Luna $+.009$ and $+.011$, n.s.). The floor matters: plain
+patience ($f=0$, $k=4$) stops DeepSeek too early ($-.040$ vs.\ full budget). Taking the stop
+decision away from the model therefore costs little recall, and the budget saved can be
+traded back for recall by raising the threshold.
 
 \subsection{A stronger model already spends its budget, and still only ties}
 
@@ -375,8 +382,14 @@ studied for a decade \citep{cormack2016engineering,callaghan2020stopping}, now h
 policy, where a single prompt sentence moves it. Agent evaluations should report budget spent and
 inclusion counts next to recall, and should include a fixed, budget-matched query list. Because
 models' own recall estimates carry no signal, stopping should not be left to the model's
-judgment; stopping rules from technology-assisted review, which estimate recall from sampling,
-are the natural replacement.
+judgment. Even the simple floor-plus-patience rule above does better than the model. Stopping
+rules from technology-assisted review, which estimate recall from sampling, are the principled
+replacement, but they need a reliable screener. In a post-hoc test on 95 finished episodes, a
+sampling estimator \citep{callaghan2020stopping} with gold-label screening gave lower bounds
+that always held but were loose (mean about .15 against .53 true recall). With Haiku as the
+screener, its point estimate fell to .25. Correcting for the screener's error rates, measured
+on the training reviews, raised the estimate to about the right level (.56 against .48 true)
+but left it noisy (mean absolute error .30).
 
 \textbf{Limitations.}
 (i) Live-web recall is low in absolute terms (.10--.35), so the web results describe a hard regime.
@@ -401,7 +414,8 @@ agent stops early and includes too little, not because it searches badly. Tellin
 whole budget recovers most of the difference without hurting F1, and the same holds across four
 model families: after the fix, the loop matches the fixed list on recall and beats it on
 precision. Models cannot estimate their own recall, so the decision to stop should be taken out
-of their hands. Before crediting the agent loop
+of their hands: a two-parameter rule tuned on training reviews keeps 95--99\% of full-budget
+recall on held-out reviews for all four models. Before crediting the agent loop
 for search quality, compare it with the same LLM's fixed query list at the same budget, and check
 when it stops.
 
