@@ -79,6 +79,22 @@ python scripts/reproduce_web.py results/web
 The live-web figures and main table (`docs/figures/figW*.png`, `docs/figures/tables/web_main.tex`)
 rebuild from the same records (needs matplotlib): `python scripts/web_figures.py`.
 
+### Reproduce the stopping analysis (final report)
+
+The final report (`docs/final/report/main.tex`) rests on these analysis tables, each produced by
+one script from the run JSONs under the scratch root (`runs/`):
+
+| table | script | what it holds |
+|---|---|---|
+| `analysis/webfp/primary_tests.md` | `scripts/primary_tests.py` | P1-P4, paired bootstrap + sign test, Holm |
+| `analysis/webfp/equal_effort.md` | `scripts/equal_effort.py` | no-loop truncated to the agent's inclusion count |
+| `analysis/webfp/stopping_ablation.md` | `scripts/stopping_ablation.py` | agent / no-stop / (prompt-only) / no-loop, T=0, closed + web |
+| `analysis/webfp/ablation_repeats.md` | `scripts/ablation_repeats.py` | same arms, T=0.7 x 3 repeats, closed graph |
+
+Configs: `configs/llm/{v3,transfer}_{nostop,ablation}.json`, `configs/web/{v3,transfer}_web_{nostop,prompt,static}.json`.
+The stopping intervention is `src/litsearch/nostop.py`; the prompt-only arm is the `system_suffix`
+field in those configs. Figures: `python scripts/stopping_figures.py` (reads the committed tables).
+
 Run the test suite without installing pytest:
 
 ```bash

@@ -1,0 +1,334 @@
+\documentclass{article} % For LaTeX2e
+\usepackage{iclr2025_conference,times}
+
+\input{math_commands.tex}
+
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+
+% Red notes are for Katherine; remove them all before submitting.
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+
+\title{Agents That Quit Early: \\
+Stopping, Not Query Choice, Limits LLM Literature-Search Agents}
+
+\author{Katherine Xu \\
+Stanford University \\
+\texttt{kwx04@stanford.edu} \\
+\url{https://github.com/katherinewxu/literature-search-agent}}
+
+\iclrfinalcopy
+\begin{document}
+
+\maketitle
+\lhead{CS329Z Final Report, Stanford University}
+\thispagestyle{fancy}
+
+\todo{DRAFT written by Claude Code from the experiment logs. Every number is from
+analysis/webfp/*.md and docs/final/paper\_plan.md. Rewrite in your own voice, check each claim,
+and delete all red notes.}
+
+\begin{abstract}
+Systematic reviews need searches that find every eligible study. LLM agents are increasingly
+proposed for this, but whether the agent loop helps has rarely been tested against a fair
+baseline. We cast literature search as a budgeted sequential decision problem over 32 SYNERGY+
+reviews, in a frozen citation graph and on the live OpenAlex index, and compare a tool-using
+LLM agent with a no-loop baseline in which the same LLM writes eight queries once and screens
+their results. In a pre-registered test on 24 held-out reviews, the no-loop baseline beats the
+Claude Haiku~5.5 agent on recall by $.083$ $[.054, .115]$ (21 of 21 non-tied reviews). The
+reason is not query choice: truncated to the agent's own number of inclusions, the baseline is
+no better than the agent. The agent loses because it stops early, leaving 25--50\% of its
+budget unspent, and because it includes fewer papers. Rejecting the agent's early STOP
+recovers 24--86\% of the gap across six settings, and a single prompt sentence (``you must use
+your full budget'') recovers 56\% on held-out reviews at no cost in F1, with three repeats at
+temperature 0.7. A stronger model (Sonnet~5.5) already spends its budget, yet only ties its
+own no-loop list. Separately, a 1.7B model trained on Haiku trajectories beats a prompted
+32B model by $.133$ recall. For agent design, the lesson is that \emph{when to stop} matters
+more than \emph{what to search}, which is the stopping problem of technology-assisted review
+in a new form.
+\end{abstract}
+
+\section{Introduction}
+
+A systematic review stands on its search: a missed eligible study can change its conclusion.
+Building the search takes expert librarians weeks, so LLM agents that search, read and chase
+citations are an attractive replacement \citep{he2025pasa,wang2025trialmind,cao2025ottosr}.
+Most evaluations compare such agents with retrieval models or with other agents. Few ask the
+simpler question: does the \emph{loop}, choosing each next action from what has been seen, add
+anything over having the same LLM write its queries up front? In software engineering, a fixed
+pipeline matched agentic systems once cost was controlled \citep{xia2024agentless,kapoor2024agents}.
+
+We study this under a hard budget. An episode gives the agent a review's question and
+eligibility criteria and a budget of paid tool calls (search, citation expansion, reading); it
+is scored on the recall of the review's included studies. We fixed four primary comparisons in advance (Section~\ref{sec:protocol}); the central one,
+agent versus no-loop baseline, was specified before that baseline was run. It came out against
+the agent, and the rest of the paper explains why.
+
+\textbf{Contributions.}
+(1) A budgeted, leakage-controlled search environment over 72 SYNERGY+ reviews
+\citep{westerbeek2026synergyplus} in two settings: a frozen citation graph and the live
+OpenAlex index ($\sim$250M works).
+(2) A pre-registered finding that a fixed LLM query list beats the agent loop on recall at
+equal budget on held-out reviews.
+(3) A decomposition of that gap: equal-effort truncation shows the agent's queries are not
+worse; a stopping ablation and a prompt-only fix show the gap is mostly early stopping plus a
+stricter inclusion threshold, and that a one-sentence prompt closes much of it.
+(4) A 1.7B model trained with SFT and GRPO that beats a prompted 32B model.
+
+\input{related_work_body.tex}
+
+\section{Task and Environment}
+\label{sec:env}
+
+\textbf{Data.} Gold sets come from SYNERGY+ \citep{westerbeek2026synergyplus}: published
+systematic reviews, each with the records its authors screened and the subset they included
+(the gold set $R$). We use 72 reviews, split by review: 40 life-science reviews for training,
+8 life-science reviews for evaluation, and 24 \emph{transfer} reviews from fields absent from
+training (software engineering, education, psychology, and others). All headline claims use
+the 24 transfer reviews, which were never used to design any system or fix.
+
+\textbf{Episodes.} The agent observes the review question, the eligibility criteria, its
+remaining budget, the latest tool result, recently seen papers, and its include/exclude sets.
+Each turn it may screen any seen paper (free) and take one paid action:
+\texttt{search(query)} returns the next 10 unseen results (cost 1; repeating a query pages
+deeper); \texttt{expand\_refs}/\texttt{expand\_citers} return a paper's references or citers
+(cost 1 per 10); \texttt{read} returns an abstract (cost 1); or \texttt{stop}. Episodes start
+from seed papers retrieved for the question. We report $B\in\{20,40\}$, with both search and
+citation tools available (\emph{hybrid}).
+
+\textbf{Two settings.} The \emph{closed graph} contains only the records the review authors
+screened, frozen from OpenAlex \citep{priem2022openalex}, so episodes are offline and
+reproducible. The \emph{live web} serves search, references and citers from the full OpenAlex
+API, filtered to papers published before the review's search date; responses are cached for
+replay and compact records of every episode are released.
+
+\textbf{Leakage control.} The review paper, every paper citing it, and every paper published
+after its search are hidden. Gold labels are used only by the scorer. A closed-book probe found
+that removing every gold paper any model could name from memory changes no system's recall by
+more than .02.
+
+\textbf{Metrics.} Recall $|S\cap R|/|R|$ of the included set $S$ is primary; we also report
+precision and F1, the number of inclusions, and budget spent. Averages are macro over reviews.
+
+\section{Systems}
+\label{sec:systems}
+
+\textbf{Agent.} One prompt and tool protocol for all models. Each turn the model returns JSON
+with screening decisions and exactly one action. Models are Claude Haiku~5.5 and Sonnet~5.5
+and Qwen3-32B \citep{yang2025qwen3} via OpenRouter, at temperature 0 unless stated, under a
+hard spending cap enforced in code.
+
+\textbf{No-loop baseline.} The same LLM writes eight diverse keyword queries in a single call,
+from the question and criteria only, before seeing any result. The budget is spent issuing
+them round-robin (repeats page deeper), and each batch of results is screened by title in one
+LLM call. There is no citation expansion and no feedback from results into the queries. Its
+include-all variant (no screening) gives the recall ceiling of its queries.
+
+\textbf{Stopping interventions.} \emph{No-stop} wraps the agent: when it emits \texttt{stop}
+with budget left, the environment rejects it, appends ``stop rejected: $N$ budget left; keep
+searching\ldots'' to the history, and asks again on the same state. After two consecutive
+refusals within one decision the stop is honoured, so a model with nothing left to try is not
+trapped (on average 0.2 stops per episode were honoured this way). Screening is unchanged.
+\emph{Prompt-only} instead appends one rule to the system prompt: ``you must use your full
+budget. Do not choose stop while any budget remains; if results dry up, try new queries
+\ldots or expand the citations of included papers.''
+
+\textbf{Non-LLM baselines.} BM25 \citep{robertson2009bm25} and SPECTER2
+\citep{singh2023scirepeval} rankings that include everything the budget pays for, and a
+scripted snowballing agent \citep{wohlin2014snowballing}.
+
+\textbf{Trained model.} Qwen3-1.7B with LoRA \citep{hu2022lora}. SFT on the better half of
+Haiku trajectories on the 40 training reviews (2{,}702 turns), then GRPO
+\citep{shao2024deepseekmath} from the SFT adapter with groups of 8 rollouts and reward
+$r=\mathrm{recall}-0.1\cdot(1-\mathrm{precision})$, served with vLLM \citep{kwon2023vllm}.
+
+\section{Evaluation Protocol}
+\label{sec:protocol}
+
+We fixed four primary comparisons, all recall at $B=40$ on the 24 transfer reviews,
+Holm-corrected as one family, in a plan committed to the repository
+(\texttt{docs/final/paper\_plan.md}) before the no-loop baseline and the trained model's live-web
+runs existed. P2--P4 had already been run when the family was fixed, so only P1 is pre-registered
+in the strict sense; we keep all four in the family so the correction is conservative:
+\textbf{P1} live-web Haiku agent vs.\ no-loop Haiku;
+\textbf{P2} closed-graph trained Qwen3-1.7B vs.\ prompted Qwen3-32B;
+\textbf{P3} closed-graph Haiku agent vs.\ BM25;
+\textbf{P4} live-web environment v2 vs.\ original (Section~\ref{sec:results}).
+Every other comparison is exploratory. Comparisons are paired over reviews: we report the mean
+difference with a 95\% bootstrap CI over reviews and an exact sign test, with the count of
+reviews that went up and down.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Pre-registered comparisons}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+& comparison ($B-A$) & $A$ & $B$ & diff [95\% CI] & up/down & Holm $p$ \\
+\midrule
+P1 & web: Haiku agent $-$ no-loop & .181 & .098 & $-.083$ [$-.115$, $-.054$] & 0/21 & $<.001$ \\
+P2 & closed: trained 1.7B $-$ prompted 32B & .351 & .483 & $+.133$ [$+.078$, $+.193$] & 18/3 & .005 \\
+P3 & closed: Haiku agent $-$ BM25 & .474 & .477 & $+.003$ [$-.082$, $+.080$] & 14/10 & .54 \\
+P4 & web: env v2 $-$ original (Haiku) & .098 & .134 & $+.037$ [$+.007$, $+.070$] & 13/7 & .53 \\
+\bottomrule
+\end{tabular}
+\caption{Pre-registered primary comparisons: recall at $B=40$, 24 held-out transfer reviews,
+paired over reviews.}
+\label{tab:primary}
+\end{table}
+
+Table~\ref{tab:primary} gives the four primary results. \textbf{P1 went against the agent}:
+the no-loop query list beat it on every non-tied review. The no-loop baseline spends the whole
+budget on search and includes far more papers (155 vs.\ 64 on transfer); the agent leaves
+budget unspent and screens more strictly. F1 is equal (.104 vs.\ .100), so the two sit at
+different points of one trade-off. The same holds on the 8 evaluation reviews ($-.198$, 0/8)
+and in the closed graph, where the no-loop baseline gains $+.112$ recall (22/2) but loses
+$.081$ F1 (3/21).
+\textbf{P2} holds: training a 1.7B model on Haiku trajectories beats a prompted 32B model by
+$.133$ recall. \textbf{P3} is null: in the closed graph the Haiku agent does not beat
+include-all BM25 on recall, although its precision is far higher. \textbf{P4} (an
+environment fix that retries seed search with shorter queries when the question finds no
+seeds, and lists screened papers as expandable) has a CI that excludes zero but does not
+survive correction, so we treat it as suggestive.
+
+\subsection{The agent's queries are not worse}
+
+If the agent loses because it picks worse queries, the no-loop baseline should still win when
+both include the same number of papers. We truncate the no-loop baseline's inclusions, in the
+order it made them, to the agent's count on each review. At equal effort the gap vanishes on
+the live web ($-.001$ [$-.026$, $+.022$], 11/9) and reverses in the closed graph, where the
+agent is better per included paper ($.056$ [$.037$, $.076$], 20/2). So the recall gap is about
+\emph{how many} papers each system includes, not \emph{which} queries it chooses.
+
+\subsection{Early stopping explains much of the gap}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/figS1_stopping_tradeoff.png}
+\caption{Recall vs.\ F1 for each arm, Haiku~5.5, $B=40$. Closed-graph panels are means of three
+runs at temperature 0.7; live-web panels are single runs at temperature 0. Both fixes move the
+agent toward the no-loop baseline's recall without its loss of F1. Axis ranges differ by panel.
+\todo{live-web prompt-only arm pending}}
+\label{fig:tradeoff}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+arm & recall & precision & F1 & budget spent \\
+\midrule
+agent & .446 & .378 & .355 & 28.8 \\
+agent, STOP rejected & .508 & .344 & .373 & 39.9 \\
+agent, ``use full budget'' prompt & .529 & .329 & .367 & 39.4 \\
+no-loop query list & .593 & .252 & .316 & 40.0 \\
+\bottomrule
+\end{tabular}
+\caption{Stopping ablation, closed graph, 24 transfer reviews, Haiku~5.5, $B=40$; per-review
+mean of three runs at temperature 0.7. Run-to-run SD of mean recall is .003--.02.}
+\label{tab:stopping}
+\end{table}
+
+Haiku's agent leaves 25--50\% of its budget unspent (28\% in the closed graph, 35\% on live-web
+transfer, 47\% on live-web eval).
+Table~\ref{tab:stopping} and Figure~\ref{fig:tradeoff} show what happens when it is made to spend
+it. Rejecting STOP raises recall by $.062$ [$.042$, $.084$] (21/2) and the ``use full budget''
+prompt by $.082$ [$.056$, $.110$] (21/2), with F1 unchanged (+.017 and +.012, both n.s.). The
+prompt is at least as effective as the harness intervention ($+.021$ recall over no-stop, 15/5):
+the early stop is a default that the model drops when asked, not a limit on what it can do.
+Both fixed agents beat the no-loop baseline on F1 (no-stop $+.057$ [$.029$, $.090$], 22/2),
+while the no-loop baseline keeps the highest recall by including about 1.5 times as many papers.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/figS2_gap_decomposition.png}
+\caption{The no-loop baseline's recall advantage over the agent, split into the part recovered by
+rejecting STOP and the remainder, which comes from the agent including fewer papers.
+Haiku~5.5, single runs at temperature 0.}
+\label{fig:decomp}
+\end{figure}
+
+Figure~\ref{fig:decomp} splits the gap in six settings. Stopping accounts for 24--86\% of it:
+most at small budget on the evaluation reviews, least on the live web, where the candidate space
+is largest and the agent's strict inclusion threshold costs more. On the live web, rejecting STOP
+raises recall from .098 to .132 on transfer (18/0) and from .171 to .218 on eval (5/0).
+\todo{Live-web prompt-only results go here when jobs 2035704/5 finish.}
+
+\subsection{A stronger model already spends its budget, and still only ties}
+
+Stopping explains Haiku's gap, not every model's. Sonnet~5.5 leaves only 8\% of its budget unused
+on the live web, yet its agent ties its own no-loop list (.324 vs.\ .351, $-.027$ [$-.090$,
+$+.049$], 2/6, eval only), and at equal inclusion count it is no better ($-.051$ [$-.113$,
+$+.009$]). So once the budget is spent, choosing each query from earlier results brings no
+measurable recall gain over writing queries up front. Sonnet's loop costs 1.6$\times$ more per
+episode than its no-loop list (\$.23 vs.\ \$.15).
+
+\subsection{A small trained model}
+
+SFT on Haiku trajectories followed by GRPO yields a 1.7B model that beats prompted Qwen3-32B
+(P2). Without any live-web training it ties the Haiku agent on live-web transfer (.097 vs.\ .098,
+9/10) but trails it on the evaluation reviews ($-.088$ [$-.164$, $-.015$]). GRPO's gain over SFT
+is small and within seed noise (+.009 [$-.005$, $+.022$] on the web). \todo{Qwen stopping ablation
+(GPU job 2017540) pending: does the trained model also stop early?}
+
+\section{Discussion and Limitations}
+
+\textbf{What the agent loop is for.} In our setting the loop buys a precision/stopping policy,
+not coverage. Adaptive query choice was never the bottleneck: per included paper, the agent's
+queries were as good as or better than a fixed list. What limits recall is the decision to stop
+and the threshold for including a paper. This is the problem technology-assisted review has
+studied for a decade \citep{cormack2016engineering,callaghan2020stopping}, now hidden inside the
+policy, where a single prompt sentence moves it. Agent evaluations should report budget spent and
+inclusion counts next to recall, and should include a fixed, budget-matched query list.
+
+\textbf{Limitations.}
+(i) Live-web recall is low in absolute terms (.10--.35), so the web results describe a hard regime.
+An LLM judge calibrated on the authors' excluded records estimates that about a third of the
+agents' non-gold web inclusions are abstract-level eligible, so web precision is underestimated.
+(ii) The evaluation split has 8 reviews; headline claims use the 24 transfer reviews.
+(iii) Sonnet results are eval-only and single runs, because of the spending cap.
+(iv) The no-loop baseline uses keyword search only, while the agent may also expand citations;
+in earlier experiments, forcing citation expansion lowered recall, so this asymmetry favours the
+agent.
+(v) The prompt and the no-stop nudge were each tested in one wording.
+(vi) Total OpenRouter spend for the project was \$64.
+
+\section{Conclusion}
+
+A budget-matched, no-loop query list beats a Haiku literature-search agent on recall because the
+agent stops early and includes too little, not because it searches badly. Telling it to use its
+whole budget recovers most of the difference without hurting F1. Before crediting the agent loop
+for search quality, compare it with the same LLM's fixed query list at the same budget, and check
+when it stops.
+
+\bibliography{references}
+\bibliographystyle{iclr2025_conference}
+
+\appendix
+\section{AI-Use Disclosure Statement}
+
+\textcolor{red}{[DRAFT: Katherine, check this against what you actually did and edit before
+submitting.]}
+\textbf{Ideation.} The research questions and formulation come from my proposal. The stopping
+analysis was added after the pre-registered P1 result.
+\textbf{Code and experiments.} I used Claude Code (Anthropic), an AI coding agent, extensively.
+Under my direction it wrote most of the implementation (environment, baselines, LLM agent,
+stopping interventions, training and analysis scripts, tests), ran the experiments on Stanford
+FarmShare, and produced the analyses and figures. I set the research questions, the
+pre-registered comparisons, the evaluation protocol and the spending limits, and I reviewed the
+results. Claude Code also searched for and verified related work.
+\textbf{Writing.} Claude Code drafted this report from the experiment logs. I revised it and am
+responsible for every claim in it. The LLMs studied in this project (Claude Sonnet~5.5, Claude
+Haiku~5.5, Qwen3) are the objects of study, not authors.
+
+\end{document}
