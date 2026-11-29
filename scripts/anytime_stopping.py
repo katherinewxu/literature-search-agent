@@ -17,6 +17,7 @@ Writes OUT_DIR/anytime_stopping.md, anytime.json (curves), and figA1_anytime.png
 from __future__ import annotations
 
 import json
+import re
 import statistics
 import sys
 from collections import defaultdict
@@ -96,6 +97,26 @@ def patience_points(run, k):
     return m["recall"], m["f1"], m["charged_cost"]
 
 
+BUDGET_RE = re.compile(r"Budget remaining: (\d+)")
+
+
+def first_refused_stop(run):
+    """No-stop arm: (recall, f1, spend) at the agent's first STOP request with budget left, read from
+    the logged turns, or None if it never asked to stop early. The point is the last trace row at
+    that budget, so it includes the stop turn's own screening (and any made on the re-ask)."""
+    for t in run.get("agent_turns") or []:
+        kind = ((t.get("parsed") or {}).get("action") or {}).get("kind")
+        m = BUDGET_RE.search(t["messages"][-1]["content"]) if t.get("messages") else None
+        if kind == "stop" and m and int(m.group(1)) > 0:
+            left = int(m.group(1))
+            rows = [s for s in run["trace"] if s["budget_after"] == left]
+            if not rows:
+                return None
+            e = rows[-1]
+            return e["recall_after"], f1(e["precision_after"], e["recall_after"]), run["episode"]["budget"] - left
+    return None
+
+
 def per_review(runs_by_review, fn):
     return {rv: tuple(statistics.fmean(x) for x in zip(*[fn(r) for r in rs])) for rv, rs in runs_by_review.items()}
 
@@ -114,6 +135,37 @@ def fmt_cmp(c):
         return "n/a"
     m, lo, hi, up, dn, p, n = c
     return f"{m:+.3f} [{lo:+.3f}, {hi:+.3f}] {up}/{dn} p={p:.3g} (n={n})"
+
+
+def probe_section():
+    """Stop probe: the agent's own recall estimate at STOP vs its true recall (scale-*-probe dirs)."""
+    rows = []
+    for split in ("transfer", "eval", "train40"):
+        d = RUNS / f"scale-{split}-probe"
+        if not d.exists():
+            continue
+        by_label = defaultdict(list)
+        for p in sorted(d.glob(f"*__hybrid__b{B}__r0.json")):
+            r = json.loads(p.read_text())
+            pr = (r.get("agent_summary") or {}).get("stop_probe") or {}
+            if pr.get("estimated_recall_percent") is None:
+                continue
+            by_label[p.name.split("__")[1]].append((pr["estimated_recall_percent"] / 100, r["metrics"]["recall"],
+                                                    pr["budget_left"], pr.get("reason", "")))
+        for label, xs in sorted(by_label.items()):
+            est, true = [x[0] for x in xs], [x[1] for x in xs]
+            early = [x for x in xs if x[2] > 0]
+            corr = statistics.correlation(est, true) if len(xs) > 2 and len(set(est)) > 1 else float("nan")
+            diffs = [e - t for e, t in zip(est, true)]
+            lo, hi = boot_ci(diffs)
+            rows.append(f"| {split} | {label} | {len(xs)} | {len(early)} | {statistics.fmean(est):.3f} | "
+                        f"{statistics.fmean(true):.3f} | {statistics.fmean(diffs):+.3f} [{lo:+.3f}, {hi:+.3f}] | "
+                        f"{sum(d > 0 for d in diffs)}/{len(diffs)} | {corr:.2f} |")
+    if not rows:
+        return []
+    return ["## Stop probe: self-estimated recall at STOP vs true recall (T=0, B=40)", "",
+            "| split | model | episodes | stopped early | est. recall | true recall | est − true | overestimates | r |",
+            "|---|---|---|---|---|---|---|---|---|", *rows, ""]
 
 
 def main():
@@ -138,18 +190,40 @@ def main():
             if arm in data:
                 for k in RULES:
                     rows.append((f"{arm} + patience-{k}", per_review(data[arm], lambda r, k=k: patience_points(r, k))))
+        traj = []
+        if "no-stop" in data:  # same trajectory: where it asked to stop vs where it ended up
+            at_stop, final, asked, total = {}, {}, 0, 0
+            for rv, rs in data["no-stop"].items():
+                pts = []
+                for r in rs:
+                    total += 1
+                    p = first_refused_stop(r)
+                    if p is not None:
+                        asked += 1
+                        pts.append((p, (r["metrics"]["recall"], r["metrics"]["f1"], r["metrics"]["charged_cost"])))
+                if pts:
+                    at_stop[rv] = tuple(statistics.fmean(x[0][i] for x in pts) for i in range(3))
+                    final[rv] = tuple(statistics.fmean(x[1][i] for x in pts) for i in range(3))
+            if at_stop:
+                a = [statistics.fmean(v[i] for v in at_stop.values()) for i in range(3)]
+                b = [statistics.fmean(v[i] for v in final.values()) for i in range(3)]
+                traj = [f"Same trajectory (no-stop arm): asked to stop early in {asked}/{total} episodes. "
+                       f"At its first STOP request: recall {a[0]:.3f}, F1 {a[1]:.3f}, spend {a[2]:.1f}; "
+                       f"after continuing: recall {b[0]:.3f}, F1 {b[1]:.3f}, spend {b[2]:.1f}. "
+                       f"Recall gain {fmt_cmp(compare(at_stop, final, 0))}; F1 {fmt_cmp(compare(at_stop, final, 1))}.", ""]
         for label, pr in rows:
             vals = list(pr.values())
             m = [statistics.fmean(v[i] for v in vals) for i in range(3)]
             cr = "—" if label.startswith("agent") else fmt_cmp(compare(own, pr, 0))
             cf = "—" if label.startswith("agent") else fmt_cmp(compare(own, pr, 1))
             md.append(f"| {label} | {len(vals)} | {m[0]:.3f} | {m[1]:.3f} | {m[2]:.1f} | {cr} | {cf} |")
-        md.append("")
+        md += [""] + traj
         for arm, rb in data.items():
             cs = [statistics.fmean(c) for c in zip(*[spent_curve(r) for rs in rb.values() for r in rs])]
             curves[name][arm] = cs
         md += ["Anytime recall (mean over episodes) at spend 10/20/30/40: " + "; ".join(
             f"{arm} " + "/".join(f"{curves[name][arm][c]:.3f}" for c in (10, 20, 30, 40)) for arm in curves[name]), ""]
+    md += probe_section()
     (out / "anytime_stopping.md").write_text("\n".join(md) + "\n")
     (out / "anytime.json").write_text(json.dumps(curves))
     print("\n".join(md))
