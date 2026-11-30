@@ -1,6 +1,18 @@
 # Codex continuation handoff
 
-## Latest status (2026-11-29, evening): stopping rule, web replication queued, demo deck
+## Latest status (2026-11-30 00:40 UTC): workshop follow-ups
+
+Done (commit 791c221+): TAR stopping baselines (`scripts/tar_stopping.py`, `analysis/scale/tar_stopping.md`),
+online rule enforcement (`src/litsearch/stoprule.py`, 192/192 match offline), second prompt wording
+(`scripts/workshop_checks.py`), novelty sentence, report trimmed so Conclusion ends on page 8.
+Pending: CLEF TAR 2017 second benchmark. First build (2039473) ran out of the OpenAlex daily budget at
+85k/99k PMIDs (cached in /scratch/.../cache/openalex-clef). Resubmitted: build 2041190 (begin 2026-11-30
+16:00 PT), runs 2041191 (afterok, `configs/scale/clef_models.json`); web replication 2041188 moved to 16:40 PT
+so they do not share the budget. After runs: `SCRIPT=clef_models sbatch farmshare/analysis.sbatch`, copy
+`analysis/scale/clef_models.*`, add a CLEF paragraph (say the eligibility text is generic), re-trim, update
+spend in limitation (vi) and the Safety section.
+
+## Status (2026-11-29, evening): stopping rule, web replication queued, demo deck
 
 - Stopping rule (scripts/stopping_rule.py -> analysis/scale/stopping_rule.md): floor f + patience k, tuned on
   train40 (f=0.5, k=3), held-out 32 reviews: keeps 95-99% of full-budget recall for all 4 models, saves 0.9-9.9

@@ -44,16 +44,14 @@ reason is not query choice: truncated to the agent's own number of inclusions, t
 no better than the agent. The agent loses because it stops early, leaving 25--50\% of its
 budget unspent, and because it includes fewer papers. Rejecting the agent's early STOP
 recovers 24--86\% of the gap across six settings, and a single prompt sentence (``you must use
-your full budget'') recovers about half of it on held-out reviews (56\% in the closed graph over
-three runs at temperature 0.7; 54\% on the live web) at no cost in F1. A stronger model (Sonnet~5.5) already spends its budget, yet only ties its
-own no-loop list. The pattern holds across four model families on all 72 reviews: continuing
-an agent's own trajectory past its first STOP raises recall for every model that stops early
-(Haiku $+.051$, 60/0 reviews; Qwen3-32B $+.079$, 54/0; DeepSeek~V4.1 $+.016$, 34/0), and the
-prompt raises recall for all four ($+.035$ to $+.105$, each $p<.001$) without lowering F1. With
-the prompt, three of the four agents tie the no-loop list on recall and two beat it on F1 by
-$.06$. Asked at the moment they stop, models' estimates of their own recall barely track
-true recall, and three of four overestimate it. Separately, a 1.7B model trained on Haiku trajectories beats a prompted
-32B model by $.133$ recall. For agent design, the lesson is that \emph{when to stop} matters
+your full budget'') recovers about half of it on held-out reviews, closed graph and live web,
+at no cost in F1. The pattern holds across four model families on all 72 reviews: continuing
+an agent's own trajectory past its first STOP never lowers recall for any model that stops early
+(60/0, 54/0, 34/0 reviews), and the prompt, in either of two wordings, raises recall for all four
+($+.035$ to $+.105$) without lowering F1, after which three of four agents tie the no-loop list on
+recall. Models' estimates of their own recall barely track true recall, and a two-parameter
+stopping rule enforced by the environment keeps 95--99\% of full-budget recall for every model,
+matching tuned stopping rules from technology-assisted review (TAR). For agent design, the lesson is that \emph{when to stop} matters
 more than \emph{what to search}, which is the stopping problem of technology-assisted review
 in a new form.
 \end{abstract}
@@ -336,14 +334,11 @@ held-out reviews: recall rises over the agent for all four models ($+.038$ to $+
 $p<.01$) and stays within $.025$ of the first wording (no difference significant), so the gain
 depends neither on one phrasing nor on the strategy hints.
 
-\textbf{Models cannot tell how much they missed.} The stop probe shows why self-stopping fails.
-Across the 72 reviews, the correlation between a model's estimated and true recall ranges from
-$-.33$ to $.42$ across splits and models, with no consistent sign. Qwen3-32B claims about 82\%
-recall when it has 24--37\% (``the majority of eligible studies have been included''); DeepSeek
-and GPT-6 Luna overestimate by $.09$--$.30$. Haiku is the exception: it \emph{under}estimates
-(about 40\% claimed against 48--63\% true) and stops anyway, citing diminishing returns (``the last
-ten searches returned no clearly new eligible-looking titles''). Its stop is a yield heuristic,
-not a belief that the search is complete.
+\textbf{Models cannot tell how much they missed.} Asked at the moment they stop, models'
+estimated and true recall correlate between $-.33$ and $.42$, with no consistent sign. Qwen3-32B
+claims about 82\% recall when it has 24--37\%; DeepSeek and GPT-6 Luna overestimate by
+$.09$--$.30$. Haiku \emph{under}estimates (about 40\% against 48--63\%) and stops anyway, citing
+diminishing returns: its stop is a yield heuristic, not a belief that the search is complete.
 
 \textbf{A rule the environment enforces beats the model's own stop.} We searched a family of
 rules that use only what the agent sees: stop at the first paid action after which at least a
@@ -372,9 +367,7 @@ Feeding the rules gold labels for the papers shown, as a perfect human screener 
 little (93.7--99.5\%). The choice among simple rules matters much less than taking the decision
 from the model.
 
-\subsection{A stronger model already spends its budget, and still only ties}
-
-Stopping explains Haiku's gap, not every model's. Sonnet~5.5 leaves only 8\% of its budget unused
+\textbf{A stronger model already spends its budget, and still only ties.} Sonnet~5.5 leaves only 8\% of its budget unused
 on the live web, yet its agent ties its own no-loop list (.324 vs.\ .351, $-.027$ [$-.090$,
 $+.049$], 2/6, eval only), and at equal inclusion count it is no better ($-.051$ [$-.113$,
 $+.009$]). So once the budget is spent, choosing each query from earlier results brings no
@@ -399,14 +392,11 @@ studied for a decade \citep{cormack2016engineering,callaghan2020stopping}, now h
 policy, where a single prompt sentence moves it. Agent evaluations should report budget spent and
 inclusion counts next to recall, and should include a fixed, budget-matched query list. Because
 models' own recall estimates carry no signal, stopping should not be left to the model's
-judgment. Even the simple floor-plus-patience rule above does better than the model. Stopping
-rules from technology-assisted review, which estimate recall from sampling, are the principled
-replacement, but they need a reliable screener. In a post-hoc test on 95 finished episodes, a
-sampling estimator \citep{callaghan2020stopping} with gold-label screening gave lower bounds
-that always held but were loose (mean about .15 against .53 true recall). With Haiku as the
-screener, its point estimate fell to .25. Correcting for the screener's error rates, measured
-on the training reviews, raised the estimate to about the right level (.56 against .48 true)
-but left it noisy (mean absolute error .30).
+judgment; a simple rule does better. Sampling-based recall estimators from TAR are the
+principled next step but need a reliable screener: in a post-hoc test on 95 episodes
+\citep{callaghan2020stopping}, gold-label screening gave valid but loose lower bounds (about .15
+against .53 true), and with Haiku as screener the estimate was noisy (mean absolute error .30)
+even after correcting for its error rates.
 
 \textbf{Limitations.}
 (i) Live-web recall is low in absolute terms (.10--.35), so the web results describe a hard regime.
