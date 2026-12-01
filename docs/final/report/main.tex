@@ -51,7 +51,9 @@ an agent's own trajectory past its first STOP never lowers recall for any model 
 ($+.035$ to $+.105$) without lowering F1, after which three of four agents tie the no-loop list on
 recall. Models' estimates of their own recall barely track true recall, and a two-parameter
 stopping rule enforced by the environment keeps 95--99\% of full-budget recall for every model,
-matching tuned stopping rules from technology-assisted review (TAR). For agent design, the lesson is that \emph{when to stop} matters
+matching tuned stopping rules from technology-assisted review (TAR). On CLEF TAR 2017, where
+candidates are pre-filtered by a Boolean query, the agent already ties the list, but the stopping
+effects replicate. For agent design, the lesson is that \emph{when to stop} matters
 more than \emph{what to search}, which is the stopping problem of technology-assisted review
 in a new form.
 \end{abstract}
@@ -263,17 +265,7 @@ prompt is at least as effective as the harness intervention ($+.021$ recall over
 the early stop is a default that the model drops when asked, not a limit on what it can do.
 Both fixed agents beat the no-loop baseline on F1 (no-stop $+.057$ [$.029$, $.090$], 22/2),
 while the no-loop baseline keeps the highest recall by including about 1.5 times as many papers.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.62\linewidth]{figures/figS2_gap_decomposition.png}
-\caption{The no-loop baseline's recall advantage over the agent, split into the part recovered by
-rejecting STOP and the remainder, which comes from the agent including fewer papers.
-Haiku~5.5, single runs at temperature 0.}
-\label{fig:decomp}
-\end{figure}
-
-Figure~\ref{fig:decomp} splits the gap in six settings. Stopping accounts for 24--86\% of it:
+Across six settings (Haiku, single runs at temperature 0), rejecting STOP recovers 24--86\% of the gap:
 most at small budget on the evaluation reviews, least on the live web, where the candidate space
 is largest and the agent's strict inclusion threshold costs more. On the live web, rejecting STOP
 raises recall from .098 to .132 on transfer (18/0) and from .171 to .218 on eval (5/0).
@@ -382,6 +374,19 @@ full-budget recall at 34.9 calls, ours 97.1\% at 34.3, and the others 95.0--97.4
 Gold labels for the papers shown change little (93.7--99.5\%). Which simple rule is used matters
 much less than taking the decision from the model.
 
+\textbf{A second benchmark: CLEF TAR 2017.} We rebuilt the 30 diagnostic-test-accuracy topics of
+CLEF TAR 2017 \citep{kanoulas2017clef} as closed graphs in OpenAlex: each topic's Boolean-query
+results are its candidates and its content-level relevant studies its gold set. 26 topics keep at
+least three gold studies with abstracts (66\% of candidates and 71\% of gold studies have one);
+CLEF topics carry no eligibility criteria, so all use one generic DTA criterion. All four arms ran
+for all four models at temperature 0. Here the main result does \emph{not} replicate: the
+candidates are already a Boolean-query pool, recall is high (.63--.75), and Haiku, DeepSeek and
+GPT-6 Luna's agents tie their no-loop lists (list minus agent $-.030$ to $+.031$, n.s.). Only Qwen3-32B, which
+stops after 14 of 40 calls, trails by $.223$ (20/0). The stopping findings do replicate: the prompt
+raises recall for every model ($+.012$ to $+.212$; Haiku $+.054$ [$.012$, $.098$], Qwen3-32B
+20/1), after which Haiku beats its list ($+.059$ [$.013$, $.106$]), and the frozen rule keeps
+97--99\% of full-budget recall while saving 5--11 calls.
+
 \textbf{A stronger model already spends its budget, and still only ties.} Sonnet~5.5 leaves only 8\% of its budget unused
 on the live web, yet its agent ties its own no-loop list (.324 vs.\ .351, $-.027$ [$-.090$,
 $+.049$], 2/6, eval only), and at equal inclusion count it is no better ($-.051$ [$-.113$,
@@ -432,7 +437,7 @@ agent stops early and includes too little, not because it searches badly. Tellin
 whole budget recovers most of the difference without hurting F1, and across four model families
 the fixed loop matches the list on recall and beats it on precision. Models cannot estimate their own recall, so the decision to stop should be taken out
 of their hands: a two-parameter rule tuned on training reviews keeps 95--99\% of full-budget
-recall on held-out reviews for all four models. Before crediting the agent loop
+recall on held-out reviews for all four models, and transfers to CLEF TAR. Before crediting the agent loop
 for search quality, compare it with the same LLM's fixed query list at the same budget, and check
 when it stops.
 

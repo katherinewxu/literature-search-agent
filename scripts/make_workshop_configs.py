@@ -64,3 +64,21 @@ for a in haiku["agents"]:
 for a in agents:
     a["spend_cap_usd"] = 85.0
 write("clef_models", {**clef, "agents": agents})
+
+# Lenient inclusion: the prompt-only arm plus an "include when in doubt" rule, held-out reviews, T=0.
+# Tests whether the remaining recall gap to the no-loop list is the agent's inclusion threshold.
+LENIENT = ("\n\nINCLUSION RULE: when in doubt, include. A missed eligible study costs much more than an "
+           "ineligible one, which human screeners remove later. Include every paper whose title could "
+           "plausibly meet the criteria; exclude only papers that clearly do not.")
+for key, src in SRC.items():
+    base = json.loads(Path(src).read_text())
+    split = key.split("_")[0]
+    agents = []
+    for a in base["agents"]:
+        if a["label"].endswith("-prompt"):
+            b = copy.deepcopy(a)
+            b["system_suffix"] = a["system_suffix"] + LENIENT
+            b["label"] = a["label"] + "-lenient"
+            b["spend_cap_usd"] = 85.0
+            agents.append(b)
+    write(f"lenient_{key}", {**base, "agents": agents, "output_dir": f"{S}/runs/scale-{split}-lenient"})
