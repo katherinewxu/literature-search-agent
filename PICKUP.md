@@ -6,7 +6,7 @@ Done (commit 791c221+): TAR stopping baselines (`scripts/tar_stopping.py`, `anal
 online rule enforcement (`src/litsearch/stoprule.py`, 192/192 match offline), second prompt wording
 (`scripts/workshop_checks.py`), novelty sentence, report trimmed so Conclusion ends on page 8.
 Free reviewer checks: `scripts/free_checks.py` -> `analysis/scale/free_checks.md` (equal spend, frozen rule at B=20/web/1.7B, LLM $ per episode, Holm over 61 exploratory tests); in report. 1.7B section moved to Appendix B.
-CLEF done (runs 2041191, `analysis/scale/clef_models.md`): agent ties no-loop except Qwen3-32B; prompt and frozen rule replicate; in report (Figure 2 decomposition removed for space). Lenient-inclusion arm (`configs/scale/lenient_*.json`, job 2048293, runs/scale-{split}-lenient) running; analyse vs prompt-only/no-loop, add to report, then update spend ($79.83 on 2026-12-01 before lenient) in the Safety section.
+CLEF done (runs 2041191, `analysis/scale/clef_models.md`): agent ties no-loop except Qwen3-32B; prompt and frozen rule replicate; in report (Figure 2 decomposition removed for space). Lenient-inclusion arm done (`analysis/scale/lenient_check.md`): +.057 to +.127 recall over prompt-only; Haiku/DeepSeek/Luna beat no-loop on recall (+.05 to +.08) at an F1 cost; in report. Spend $81.20 (2026-12-01).
 
 ## Status (2026-11-29, evening): stopping rule, web replication queued, demo deck
 

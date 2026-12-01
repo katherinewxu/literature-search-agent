@@ -273,8 +273,8 @@ The one-line prompt works on the live web too: recall rises from .098 to .143 on
 ($+.045$ [$.018$, $.073$], 17/4) and from .171 to .258 on eval (5/2, n.s.), closing 54\% and
 44\% of the gap to the no-loop baseline with F1 unchanged and level with the baseline's.
 
-\textbf{At equal spend.} The no-loop baseline screens each batch as it arrives and cycles through
-queries written up front, so its trace cut at $s$ calls is exactly the no-loop run at budget $s$.
+\textbf{At equal spend.} The no-loop list's trace cut at $s$ calls is exactly its run at budget $s$
+(queries are fixed up front and each batch is screened on arrival).
 Cut at the agent's own spend, the list still beats Haiku's agent on recall over all 72 reviews
 (.522 vs.\ .488, $-.034$ [$-.058$, $-.010$]), so spending accounts for about two thirds of the
 $.093$ gap and the stricter inclusion threshold for the rest, while the agent's F1 is higher
@@ -282,11 +282,17 @@ $.093$ gap and the stricter inclusion threshold for the rest, while the agent's 
 ($-.011$ to $+.007$, all n.s.); Qwen3-32B trails by $.097$. On the live web the agent trails even
 at equal spend ($-.051$ on transfer, $-.160$ on eval), so there the inclusion threshold dominates.
 
+\textbf{The inclusion threshold is the rest.} Adding ``when in doubt, include'' to the prompt
+(32 held-out reviews, temperature 0) raises recall over the prompt alone by $.057$--$.127$ for all
+four models, and Haiku, DeepSeek and GPT-6 Luna now beat their no-loop lists on recall ($+.050$ to
+$+.080$, each $p<.001$), including about as many papers as the lists, at an F1 cost of $.03$--$.09$
+against the prompt alone. Only Qwen3-32B still trails ($-.045$). Stopping and inclusion together explain the whole gap.
+
 \subsection{The finding holds across models and reviews}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.9\linewidth]{figures/figA1_anytime.png}
+\includegraphics[width=0.8\linewidth]{figures/figA1_anytime.png}
 \caption{Mean recall against budget spent, Haiku~5.5, closed graph, $B=40$, three runs at
 temperature 0.7. Runs are seeded identically, so the STOP-rejected run follows the agent's own
 trajectory until its first STOP; the gap between the blue and orange curves is what the agent
@@ -367,8 +373,7 @@ live web it gives up $.011$ (transfer) and $.043$ (eval) of full-budget recall.
 shown vs.\ papers included) and applied the knee method \citep{cormack2016engineering}, the
 hypergeometric test \citep{callaghan2020stopping}, a fitted-rate rule in the spirit of
 \citet{stevenson2023pointprocess}, and a run of $h$ papers without an inclusion, each tuned on
-train40 the same way. With their published parameters the knee and hypergeometric rules never
-fire within a 40-call budget (a few hundred papers seen), so they equal the full budget. Tuned,
+train40 the same way. With published parameters the knee and hypergeometric rules never fire within 40 calls. Tuned,
 they tie our rule on held-out reviews: averaged over models, the knee rule keeps 97.3\% of
 full-budget recall at 34.9 calls, ours 97.1\% at 34.3, and the others 95.0--97.4\% at 34.2--35.9.
 Gold labels for the papers shown change little (93.7--99.5\%). Which simple rule is used matters
@@ -425,19 +430,18 @@ families on the live web. \todo{Live-web DeepSeek/GPT-6 Luna replication running
 to 18\% and 11\% of episodes (charged as a wasted call), which lowers their absolute recall.
 (iii) Sonnet results are eval-only and single runs, because of the spending cap.
 (iv) The no-loop baseline uses keyword search only, while the agent may also expand citations;
-in earlier experiments, forcing citation expansion lowered recall, so this asymmetry favours the
-agent.
+forcing citation expansion lowered recall, so this favours the agent.
 (v) The no-stop nudge was tested in one wording (the prompt in two), and live-web arms are single
 runs at temperature 0.
 
 \section{Conclusion}
 
-A budget-matched, no-loop query list beats a Haiku literature-search agent on recall because the
-agent stops early and includes too little, not because it searches badly. Telling it to use its
+A budget-matched, no-loop query list beats a Haiku literature-search agent on recall because the agent stops early and includes too little, not because it searches badly; fixing both
+lets three of four agents beat the list. Telling it to use its
 whole budget recovers most of the difference without hurting F1, and across four model families
 the fixed loop matches the list on recall and beats it on precision. Models cannot estimate their own recall, so the decision to stop should be taken out
 of their hands: a two-parameter rule tuned on training reviews keeps 95--99\% of full-budget
-recall on held-out reviews for all four models, and transfers to CLEF TAR. Before crediting the agent loop
+recall on held-out reviews for all four models and on CLEF. Before crediting the agent loop
 for search quality, compare it with the same LLM's fixed query list at the same budget, and check
 when it stops.
 
@@ -452,7 +456,7 @@ literature-search agent that stops early silently misses studies, and a systemat
 relies on it could reach a biased conclusion. Our results show models cannot judge their own
 recall, so we recommend such agents be used only to assist human screeners, with an
 environment-enforced stopping rule and reported spend. We also respect OpenAlex's rate limits;
-total compute was modest (\$75 of API calls and a few GPU-hours on a shared university cluster).
+total compute was modest (\$81 of API calls and a few GPU-hours on a shared university cluster).
 
 \section*{Acknowledgments}
 \todo{Thank your mentor and anyone else who helped, or delete this section.}
