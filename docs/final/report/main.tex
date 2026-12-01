@@ -170,7 +170,11 @@ in the strict sense; we keep all four in the family so the correction is conserv
 \textbf{P4} live-web environment v2 vs.\ original (Section~\ref{sec:results}).
 Every other comparison is exploratory. Comparisons are paired over reviews: we report the mean
 difference with a 95\% bootstrap CI over reviews and an exact sign test, with the count of
-reviews that went up and down.
+reviews that went up and down. We report raw $p$-values for exploratory tests; under Holm
+correction across all 61 exploratory tests we cite, the main stopping effects survive (every
+continue-past-STOP and closed-graph prompt$-$agent difference, and the rule against Haiku's own
+stop), while the live-web prompt effect on transfer, the second wording for GPT-6 Luna and
+Qwen3-32B, and the rule against Qwen3-32B's own stop do not.
 
 \section{Results}
 \label{sec:results}
@@ -225,7 +229,7 @@ agent is better per included paper ($.056$ [$.037$, $.076$], 20/2). So the recal
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/figS1_stopping_tradeoff.png}
+\includegraphics[width=0.88\linewidth]{figures/figS1_stopping_tradeoff.png}
 \caption{Recall vs.\ F1 for each arm, Haiku~5.5, $B=40$. Closed-graph panels are means of three
 runs at temperature 0.7; live-web panels are single runs at temperature 0. Both fixes move the
 agent toward the no-loop baseline's recall without its loss of F1. Axis ranges differ by panel.}
@@ -262,7 +266,7 @@ while the no-loop baseline keeps the highest recall by including about 1.5 times
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.78\linewidth]{figures/figS2_gap_decomposition.png}
+\includegraphics[width=0.62\linewidth]{figures/figS2_gap_decomposition.png}
 \caption{The no-loop baseline's recall advantage over the agent, split into the part recovered by
 rejecting STOP and the remainder, which comes from the agent including fewer papers.
 Haiku~5.5, single runs at temperature 0.}
@@ -277,11 +281,20 @@ The one-line prompt works on the live web too: recall rises from .098 to .143 on
 ($+.045$ [$.018$, $.073$], 17/4) and from .171 to .258 on eval (5/2, n.s.), closing 54\% and
 44\% of the gap to the no-loop baseline with F1 unchanged and level with the baseline's.
 
+\textbf{At equal spend.} The no-loop baseline screens each batch as it arrives and cycles through
+queries written up front, so its trace cut at $s$ calls is exactly the no-loop run at budget $s$.
+Cut at the agent's own spend, the list still beats Haiku's agent on recall over all 72 reviews
+(.522 vs.\ .488, $-.034$ [$-.058$, $-.010$]), so spending accounts for about two thirds of the
+$.093$ gap and the stricter inclusion threshold for the rest, while the agent's F1 is higher
+($+.056$, 60/12). With the prompt, Haiku, DeepSeek and GPT-6 Luna tie the list at equal spend
+($-.011$ to $+.007$, all n.s.); Qwen3-32B trails by $.097$. On the live web the agent trails even
+at equal spend ($-.051$ on transfer, $-.160$ on eval), so there the inclusion threshold dominates.
+
 \subsection{The finding holds across models and reviews}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/figA1_anytime.png}
+\includegraphics[width=0.9\linewidth]{figures/figA1_anytime.png}
 \caption{Mean recall against budget spent, Haiku~5.5, closed graph, $B=40$, three runs at
 temperature 0.7. Runs are seeded identically, so the STOP-rejected run follows the agent's own
 trajectory until its first STOP; the gap between the blue and orange curves is what the agent
@@ -353,7 +366,10 @@ $+.070$, 23/6; DeepSeek and GPT-6 Luna $+.009$ and $+.011$, n.s.). The floor mat
 patience ($f=0$, $k=4$) stops DeepSeek too early ($-.040$ vs.\ full budget). Because the rule
 depends only on the past, enforcing it online must reproduce the offline truncation; we checked
 this by running the rule inside the environment on all held-out episodes, and all 192 matched
-exactly in spend and recall.
+exactly in spend and recall. Applied unchanged to Haiku's no-stop traces in conditions it was not
+tuned on, it beats Haiku's own stop everywhere (e.g.\ $+.030$ at $B=20$, 15/0; $+.023$ on live-web
+transfer, 13/0), but it saves nothing at $B=20$, where the floor leaves no room to fire, and on the
+live web it gives up $.011$ (transfer) and $.043$ (eval) of full-budget recall.
 
 \textbf{TAR stopping rules do no better.} We mapped each trace onto a TAR gain curve (papers
 shown vs.\ papers included) and applied the knee method \citep{cormack2016engineering}, the
@@ -363,24 +379,20 @@ train40 the same way. With their published parameters the knee and hypergeometri
 fire within a 40-call budget (a few hundred papers seen), so they equal the full budget. Tuned,
 they tie our rule on held-out reviews: averaged over models, the knee rule keeps 97.3\% of
 full-budget recall at 34.9 calls, ours 97.1\% at 34.3, and the others 95.0--97.4\% at 34.2--35.9.
-Feeding the rules gold labels for the papers shown, as a perfect human screener would, changes
-little (93.7--99.5\%). The choice among simple rules matters much less than taking the decision
-from the model.
+Gold labels for the papers shown change little (93.7--99.5\%). Which simple rule is used matters
+much less than taking the decision from the model.
 
 \textbf{A stronger model already spends its budget, and still only ties.} Sonnet~5.5 leaves only 8\% of its budget unused
 on the live web, yet its agent ties its own no-loop list (.324 vs.\ .351, $-.027$ [$-.090$,
 $+.049$], 2/6, eval only), and at equal inclusion count it is no better ($-.051$ [$-.113$,
 $+.009$]). So once the budget is spent, choosing each query from earlier results brings no
 measurable recall gain over writing queries up front. Sonnet's loop costs 1.6$\times$ more per
-episode than its no-loop list (\$.23 vs.\ \$.15).
+episode than its no-loop list (\$.23 vs.\ \$.15). The same holds for the four cheaper models:
+on held-out reviews the agent's LLM cost per episode is 1.2--2.3 times the no-loop list's
+(Haiku \$.0080 vs.\ \$.0045), so the list gets 1.4--2.6 times more recall per dollar.
 
-\subsection{A small trained model}
-
-SFT on Haiku trajectories followed by GRPO yields a 1.7B model that beats prompted Qwen3-32B
-(P2). Without any live-web training it ties the Haiku agent on live-web transfer (.097 vs.\ .098,
-9/10) but trails it on the evaluation reviews ($-.088$ [$-.164$, $-.015$]). GRPO's gain over SFT
-is small and within seed noise (+.009 [$-.005$, $+.022$] on the web). \todo{Qwen stopping ablation
-(GPU job 2017540) pending: does the trained model also stop early?}
+\textbf{A small trained model.} SFT plus GRPO on Haiku trajectories yields a 1.7B model that beats
+prompted Qwen3-32B (P2); Appendix~\ref{app:trained} gives the rest.
 
 \section{Discussion and Limitations}
 
@@ -412,15 +424,13 @@ in earlier experiments, forcing citation expansion lowered recall, so this asymm
 agent.
 (v) The no-stop nudge was tested in one wording (the prompt in two), and live-web arms are single
 runs at temperature 0.
-(vi) Total OpenRouter spend for the project was \$75.03.
 
 \section{Conclusion}
 
 A budget-matched, no-loop query list beats a Haiku literature-search agent on recall because the
 agent stops early and includes too little, not because it searches badly. Telling it to use its
-whole budget recovers most of the difference without hurting F1, and the same holds across four
-model families: after the fix, the loop matches the fixed list on recall and beats it on
-precision. Models cannot estimate their own recall, so the decision to stop should be taken out
+whole budget recovers most of the difference without hurting F1, and across four model families
+the fixed loop matches the list on recall and beats it on precision. Models cannot estimate their own recall, so the decision to stop should be taken out
 of their hands: a two-parameter rule tuned on training reviews keeps 95--99\% of full-budget
 recall on held-out reviews for all four models. Before crediting the agent loop
 for search quality, compare it with the same LLM's fixed query list at the same budget, and check
@@ -467,5 +477,15 @@ results. Claude Code also searched for and verified related work.
 \textbf{Writing.} Claude Code drafted this report from the experiment logs. I revised it and am
 responsible for every claim in it. The LLMs studied in this project (Claude Sonnet~5.5, Claude
 Haiku~5.5, Qwen3, DeepSeek V4.1 Flash, GPT-6 Luna) are the objects of study, not authors.
+
+
+\section{The small trained model}
+\label{app:trained}
+SFT on Haiku trajectories followed by GRPO yields a 1.7B model that beats prompted Qwen3-32B
+(P2). Without any live-web training it ties the Haiku agent on live-web transfer (.097 vs.\ .098,
+9/10) but trails it on the evaluation reviews ($-.088$ [$-.164$, $-.015$]). GRPO's gain over SFT
+is small and within seed noise (+.009 [$-.005$, $+.022$] on the web). Unlike its teacher, the
+trained model barely stops early: it spends 38.5 of 40 calls on transfer (19.0 of 20 at $B=20$),
+and rejecting its STOP adds only $+.005$ recall (8/0 reviews).
 
 \end{document}

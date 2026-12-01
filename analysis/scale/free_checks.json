@@ -1,0 +1,626 @@
+{
+ "equal_spend": {
+  "Haiku 5.5, closed, all 72|agent": {
+   "arm": 0.4883282698325929,
+   "spend": 29.98148148148148,
+   "noloop_at_spend": 0.5219338896359722,
+   "noloop_full": 0.5806138815965158,
+   "d_recall": -0.03360561980337935,
+   "d_f1": 0.05586422011972906
+  },
+  "Haiku 5.5, closed, all 72|prompt-only": {
+   "arm": 0.5675306137255792,
+   "spend": 39.43055555555556,
+   "noloop_at_spend": 0.5786488125820841,
+   "noloop_full": 0.5806138815965158,
+   "d_recall": -0.011118198856504807,
+   "d_f1": 0.06014798743582333
+  },
+  "deepseek-v4.1-flash, closed, all 72|agent": {
+   "arm": 0.4879835267459851,
+   "spend": 36.125,
+   "noloop_at_spend": 0.5001290261927807,
+   "noloop_full": 0.5181221188296733,
+   "d_recall": -0.01214549944679552,
+   "d_f1": 0.05495084951017869
+  },
+  "deepseek-v4.1-flash, closed, all 72|prompt-only": {
+   "arm": 0.52369392685678,
+   "spend": 39.541666666666664,
+   "noloop_at_spend": 0.5170330756709975,
+   "noloop_full": 0.5181221188296733,
+   "d_recall": 0.006660851185782312,
+   "d_f1": 0.058750735738397716
+  },
+  "gpt-6-luna, closed, all 72|agent": {
+   "arm": 0.4379157026885032,
+   "spend": 39.18055555555556,
+   "noloop_at_spend": 0.47647894753479975,
+   "noloop_full": 0.482746331519575,
+   "d_recall": -0.038563244846296585,
+   "d_f1": 0.01358282891100462
+  },
+  "gpt-6-luna, closed, all 72|prompt-only": {
+   "arm": 0.47242774638601975,
+   "spend": 40.0,
+   "noloop_at_spend": 0.482746331519575,
+   "noloop_full": 0.482746331519575,
+   "d_recall": -0.010318585133555285,
+   "d_f1": 0.008771349526956554
+  },
+  "qwen3-32b, closed, all 72|agent": {
+   "arm": 0.26941345319630244,
+   "spend": 26.125,
+   "noloop_at_spend": 0.37781503694301044,
+   "noloop_full": 0.4746134522245846,
+   "d_recall": -0.108401583746708,
+   "d_f1": -0.01715288153526205
+  },
+  "qwen3-32b, closed, all 72|prompt-only": {
+   "arm": 0.37427961591037684,
+   "spend": 38.166666666666664,
+   "noloop_at_spend": 0.4708841847951132,
+   "noloop_full": 0.4746134522245846,
+   "d_recall": -0.09660456888473631,
+   "d_f1": -0.001829625723812656
+  },
+  "Haiku, live web, transfer|agent": {
+   "arm": 0.09770292294987672,
+   "spend": 25.958333333333332,
+   "noloop_at_spend": 0.14918743136485296,
+   "noloop_full": 0.18114934699872373,
+   "d_recall": -0.05148450841497624,
+   "d_f1": -0.010804189526037908
+  },
+  "Haiku, live web, transfer|prompt-only": {
+   "arm": 0.14270889689301894,
+   "spend": 39.375,
+   "noloop_at_spend": 0.1807026192792687,
+   "noloop_full": 0.18114934699872373,
+   "d_recall": -0.0379937223862498,
+   "d_f1": 0.002521859273196753
+  },
+  "Haiku, live web, eval|agent": {
+   "arm": 0.17070712288335627,
+   "spend": 21.25,
+   "noloop_at_spend": 0.33070706922699333,
+   "noloop_full": 0.3684520944720186,
+   "d_recall": -0.15999994634363704,
+   "d_f1": -0.05311459227074628
+  },
+  "Haiku, live web, eval|prompt-only": {
+   "arm": 0.25835697853012846,
+   "spend": 39.25,
+   "noloop_at_spend": 0.3684520944720186,
+   "noloop_full": 0.3684520944720186,
+   "d_recall": -0.11009511594189014,
+   "d_f1": 0.00787351124559782
+  },
+  "Sonnet, live web, eval|agent": {
+   "arm": 0.32424687365389454,
+   "spend": 36.625,
+   "noloop_at_spend": 0.34335163555396003,
+   "noloop_full": 0.3513103153876399,
+   "d_recall": -0.01910476190006552,
+   "d_f1": 0.10456136790825782
+  }
+ },
+ "rule": {
+  "Haiku closed transfer B=20": {
+   "full": 0.3991264015381011,
+   "rule": 0.3991264015381011,
+   "kept": 1.0,
+   "full_spend": 19.875,
+   "rule_spend": 19.583333333333332,
+   "own": 0.36950464253254434,
+   "d_own": 0.029621759005556744
+  },
+  "Haiku closed eval B=20": {
+   "full": 0.5381211592845844,
+   "rule": 0.5381211592845844,
+   "kept": 1.0,
+   "full_spend": 20.0,
+   "rule_spend": 20.0,
+   "own": 0.43166511532854035,
+   "d_own": 0.10645604395604395
+  },
+  "Qwen3-1.7B GRPO transfer B=20": {
+   "full": 0.3835045547016014,
+   "rule": 0.3835045547016014,
+   "kept": 1.0,
+   "full_spend": 20.0,
+   "rule_spend": 20.0,
+   "own": 0.3780867054997623,
+   "d_own": 0.0054178492018390765
+  },
+  "Qwen3-1.7B GRPO eval B=20": {
+   "full": 0.4292380578077922,
+   "rule": 0.4292380578077922,
+   "kept": 1.0,
+   "full_spend": 20.0,
+   "rule_spend": 20.0,
+   "own": 0.4202377811663865,
+   "d_own": 0.009000276641405687
+  },
+  "Haiku closed transfer B=40": {
+   "full": 0.5271738584419988,
+   "rule": 0.518939351356917,
+   "kept": 0.9843799024681954,
+   "full_spend": 39.791666666666664,
+   "rule_spend": 37.208333333333336,
+   "own": 0.47651626396193386,
+   "d_own": 0.04242308739498312
+  },
+  "Haiku closed eval B=40": {
+   "full": 0.6392116673307375,
+   "rule": 0.6392116673307375,
+   "kept": 1.0,
+   "full_spend": 39.75,
+   "rule_spend": 34.5,
+   "own": 0.6261791326248157,
+   "d_own": 0.013032534705921799
+  },
+  "Qwen3-1.7B GRPO transfer B=40": {
+   "full": 0.48779712405282644,
+   "rule": 0.48779712405282644,
+   "kept": 1.0,
+   "full_spend": 40.0,
+   "rule_spend": 39.625,
+   "own": 0.483154054611647,
+   "d_own": 0.00464306944117947
+  },
+  "Qwen3-1.7B GRPO eval B=40": {
+   "full": 0.4757474759905974,
+   "rule": 0.4757474759905974,
+   "kept": 1.0,
+   "full_spend": 40.0,
+   "rule_spend": 37.5,
+   "own": 0.4667471993491918,
+   "d_own": 0.009000276641405666
+  },
+  "Haiku live web transfer B=40": {
+   "full": 0.13166235433110474,
+   "rule": 0.12109229167770874,
+   "kept": 0.9197184137630231,
+   "full_spend": 39.916666666666664,
+   "rule_spend": 33.5,
+   "own": 0.09770292294987672,
+   "d_own": 0.023389368727832014
+  },
+  "Haiku live web eval B=40": {
+   "full": 0.2179285533709158,
+   "rule": 0.1751270980694605,
+   "kept": 0.803598681130109,
+   "full_spend": 39.75,
+   "rule_spend": 28.5,
+   "own": 0.17070712288335627,
+   "d_own": 0.0044199751861042184
+  }
+ },
+ "cost": {
+  "Haiku 5.5": {
+   "agent": {
+    "usd": 0.008039660416666667,
+    "recall": 0.4732036167548351
+   },
+   "prompt-only": {
+    "usd": 0.012068817708333334,
+    "recall": 0.5558341320658243
+   },
+   "no-loop": {
+    "usd": 0.004478917708333333,
+    "recall": 0.60363071874058
+   }
+  },
+  "deepseek-v4.1-flash": {
+   "agent": {
+    "usd": 0.007986215806125,
+    "recall": 0.46850835848836286
+   },
+   "prompt-only": {
+    "usd": 0.00878942559375,
+    "recall": 0.5023588897875443
+   },
+   "no-loop": {
+    "usd": 0.003511230299,
+    "recall": 0.5492160614568523
+   }
+  },
+  "gpt-6-luna": {
+   "agent": {
+    "usd": 0.010069641562499999,
+    "recall": 0.4534963710264894
+   },
+   "prompt-only": {
+    "usd": 0.01064494453125,
+    "recall": 0.4874045708069003
+   },
+   "no-loop": {
+    "usd": 0.007910028125000001,
+    "recall": 0.5124683489892998
+   }
+  },
+  "qwen3-32b": {
+   "agent": {
+    "usd": 0.00478854625,
+    "recall": 0.3405582165597514
+   },
+   "prompt-only": {
+    "usd": 0.0088871346875,
+    "recall": 0.4144592565345394
+   },
+   "no-loop": {
+    "usd": 0.0038998015624999998,
+    "recall": 0.5165200382953378
+   }
+  }
+ },
+ "holm": [
+  {
+   "test": "equal spend: Haiku 5.5 agent \u2212 no-loop@spend, recall",
+   "diff": -0.03360561980337935,
+   "p": 0.008554538502693427,
+   "holm_p": 0.234375
+  },
+  {
+   "test": "equal spend: Haiku 5.5 agent \u2212 no-loop@spend, F1",
+   "diff": 0.05586422011972906,
+   "p": 8.055498526741105e-09,
+   "holm_p": 4.3499692044401966e-07
+  },
+  {
+   "test": "equal spend: Haiku 5.5 prompt-only \u2212 no-loop@spend, recall",
+   "diff": -0.011118198856504807,
+   "p": 0.4095793959270717,
+   "holm_p": 1.0
+  },
+  {
+   "test": "equal spend: Haiku 5.5 prompt-only \u2212 no-loop@spend, F1",
+   "diff": 0.06014798743582333,
+   "p": 7.255748219519502e-14,
+   "holm_p": 4.280891449516506e-12
+  },
+  {
+   "test": "equal spend: deepseek-v4.1-flash agent \u2212 no-loop@spend, recall",
+   "diff": -0.01214549944679552,
+   "p": 0.13603239487789212,
+   "holm_p": 1.0
+  },
+  {
+   "test": "equal spend: deepseek-v4.1-flash agent \u2212 no-loop@spend, F1",
+   "diff": 0.05495084951017869,
+   "p": 7.555811484431396e-05,
+   "holm_p": 0.0032489989383055005
+  },
+  {
+   "test": "equal spend: deepseek-v4.1-flash prompt-only \u2212 no-loop@spend, recall",
+   "diff": 0.006660851185782312,
+   "p": 0.5323087760278421,
+   "holm_p": 1.0
+  },
+  {
+   "test": "equal spend: deepseek-v4.1-flash prompt-only \u2212 no-loop@spend, F1",
+   "diff": 0.058750735738397716,
+   "p": 2.397319809534421e-06,
+   "holm_p": 0.00011986599047672106
+  },
+  {
+   "test": "equal spend: gpt-6-luna agent \u2212 no-loop@spend, recall",
+   "diff": -0.038563244846296585,
+   "p": 0.003065317669608741,
+   "holm_p": 0.1042208007666972
+  },
+  {
+   "test": "equal spend: gpt-6-luna agent \u2212 no-loop@spend, F1",
+   "diff": 0.01358282891100462,
+   "p": 0.07636915467183139,
+   "holm_p": 1.0
+  },
+  {
+   "test": "equal spend: gpt-6-luna prompt-only \u2212 no-loop@spend, recall",
+   "diff": -0.010318585133555285,
+   "p": 0.267811664846587,
+   "holm_p": 1.0
+  },
+  {
+   "test": "equal spend: gpt-6-luna prompt-only \u2212 no-loop@spend, F1",
+   "diff": 0.008771349526956554,
+   "p": 0.6353076420876662,
+   "holm_p": 1.0
+  },
+  {
+   "test": "equal spend: qwen3-32b agent \u2212 no-loop@spend, recall",
+   "diff": -0.108401583746708,
+   "p": 3.914123197106857e-10,
+   "holm_p": 2.1527677584087714e-08
+  },
+  {
+   "test": "equal spend: qwen3-32b agent \u2212 no-loop@spend, F1",
+   "diff": -0.01715288153526205,
+   "p": 0.23509756240834184,
+   "holm_p": 1.0
+  },
+  {
+   "test": "equal spend: qwen3-32b prompt-only \u2212 no-loop@spend, recall",
+   "diff": -0.09660456888473631,
+   "p": 2.7465771122682156e-07,
+   "holm_p": 1.40075432725679e-05
+  },
+  {
+   "test": "equal spend: qwen3-32b prompt-only \u2212 no-loop@spend, F1",
+   "diff": -0.001829625723812656,
+   "p": 0.9062943247030809,
+   "holm_p": 1.0
+  },
+  {
+   "test": "equal spend: Haiku, live web, transfer agent \u2212 no-loop@spend, recall",
+   "diff": -0.05148450841497624,
+   "p": 0.007537841796875,
+   "holm_p": 0.233673095703125
+  },
+  {
+   "test": "equal spend: Haiku, live web, transfer prompt-only \u2212 no-loop@spend, recall",
+   "diff": -0.0379937223862498,
+   "p": 0.09625244140625,
+   "holm_p": 1.0
+  },
+  {
+   "test": "equal spend: Haiku, live web, eval agent \u2212 no-loop@spend, recall",
+   "diff": -0.15999994634363704,
+   "p": 0.0078125,
+   "holm_p": 0.234375
+  },
+  {
+   "test": "equal spend: Haiku, live web, eval prompt-only \u2212 no-loop@spend, recall",
+   "diff": -0.11009511594189014,
+   "p": 0.015625,
+   "holm_p": 0.40625
+  },
+  {
+   "test": "equal spend: Sonnet, live web, eval agent \u2212 no-loop@spend, recall",
+   "diff": -0.01910476190006552,
+   "p": 0.7265625,
+   "holm_p": 1.0
+  },
+  {
+   "test": "rule \u2212 own stop: Haiku closed transfer B=20",
+   "diff": 0.029621759005556744,
+   "p": 6.103515625e-05,
+   "holm_p": 0.0028076171875
+  },
+  {
+   "test": "rule \u2212 own stop: Haiku closed eval B=20",
+   "diff": 0.10645604395604395,
+   "p": 0.125,
+   "holm_p": 1.0
+  },
+  {
+   "test": "rule \u2212 own stop: Qwen3-1.7B GRPO transfer B=20",
+   "diff": 0.0054178492018390765,
+   "p": 0.0078125,
+   "holm_p": 0.234375
+  },
+  {
+   "test": "rule \u2212 own stop: Qwen3-1.7B GRPO eval B=20",
+   "diff": 0.009000276641405687,
+   "p": 0.25,
+   "holm_p": 1.0
+  },
+  {
+   "test": "rule \u2212 own stop: Haiku closed transfer B=40",
+   "diff": 0.04242308739498312,
+   "p": 0.00014495849609375,
+   "holm_p": 0.0060882568359375
+  },
+  {
+   "test": "rule \u2212 own stop: Haiku closed eval B=40",
+   "diff": 0.013032534705921799,
+   "p": 0.25,
+   "holm_p": 1.0
+  },
+  {
+   "test": "rule \u2212 own stop: Qwen3-1.7B GRPO transfer B=40",
+   "diff": 0.00464306944117947,
+   "p": 0.0078125,
+   "holm_p": 0.234375
+  },
+  {
+   "test": "rule \u2212 own stop: Qwen3-1.7B GRPO eval B=40",
+   "diff": 0.009000276641405666,
+   "p": 0.25,
+   "holm_p": 1.0
+  },
+  {
+   "test": "rule \u2212 own stop: Haiku live web transfer B=40",
+   "diff": 0.023389368727832014,
+   "p": 0.000244140625,
+   "holm_p": 0.009765625
+  },
+  {
+   "test": "rule \u2212 own stop: Haiku live web eval B=40",
+   "diff": 0.0044199751861042184,
+   "p": 0.5,
+   "holm_p": 1.0
+  },
+  {
+   "test": "prompt \u2212 agent recall: Haiku 5.5 (72)",
+   "diff": 0.07920234389298636,
+   "p": 1.4944372779199244e-12,
+   "holm_p": 8.518292484143569e-11
+  },
+  {
+   "test": "prompt \u2212 no-loop recall: Haiku 5.5 (72)",
+   "diff": -0.0130832678709365,
+   "p": 0.3424709984198679,
+   "holm_p": 1.0
+  },
+  {
+   "test": "prompt \u2212 no-loop F1: Haiku 5.5 (72)",
+   "diff": 0.06035124547654179,
+   "p": 7.255748219519502e-14,
+   "holm_p": 4.280891449516506e-12
+  },
+  {
+   "test": "continue past STOP recall: Haiku 5.5 (72)",
+   "diff": 0.05146037147505422,
+   "p": 1.734723475976807e-18,
+   "holm_p": 1.0581813203458523e-16
+  },
+  {
+   "test": "rule \u2212 own stop (B=40 held-out): Haiku 5.5",
+   "diff": 0.07625667775485839,
+   "p": 1.5236437320709229e-05,
+   "holm_p": 0.000731348991394043
+  },
+  {
+   "test": "prompt \u2212 agent recall: deepseek-v4.1-flash (72)",
+   "diff": 0.035710400110794786,
+   "p": 0.0008980471786680215,
+   "holm_p": 0.033360591158270836
+  },
+  {
+   "test": "prompt \u2212 no-loop recall: deepseek-v4.1-flash (72)",
+   "diff": 0.0055718080271066565,
+   "p": 0.5323087760278421,
+   "holm_p": 1.0
+  },
+  {
+   "test": "prompt \u2212 no-loop F1: deepseek-v4.1-flash (72)",
+   "diff": 0.05882540152539422,
+   "p": 2.397319809534421e-06,
+   "holm_p": 0.00011986599047672106
+  },
+  {
+   "test": "continue past STOP recall: deepseek-v4.1-flash (72)",
+   "diff": 0.016359201379804858,
+   "p": 1.1641532182693481e-10,
+   "holm_p": 6.51925802230835e-09
+  },
+  {
+   "test": "rule \u2212 own stop (B=40 held-out): deepseek-v4.1-flash",
+   "diff": 0.009357543130450504,
+   "p": 0.5715881884098053,
+   "holm_p": 1.0
+  },
+  {
+   "test": "prompt \u2212 agent recall: gpt-6-luna (72)",
+   "diff": 0.034512043697516585,
+   "p": 0.00026427866182729843,
+   "holm_p": 0.01030686781126464
+  },
+  {
+   "test": "prompt \u2212 no-loop recall: gpt-6-luna (72)",
+   "diff": -0.010318585133555285,
+   "p": 0.267811664846587,
+   "holm_p": 1.0
+  },
+  {
+   "test": "prompt \u2212 no-loop F1: gpt-6-luna (72)",
+   "diff": 0.008771349526956554,
+   "p": 0.6353076420876662,
+   "holm_p": 1.0
+  },
+  {
+   "test": "continue past STOP recall: gpt-6-luna (72)",
+   "diff": 0.0037457912457912468,
+   "p": 0.5,
+   "holm_p": 1.0
+  },
+  {
+   "test": "rule \u2212 own stop (B=40 held-out): gpt-6-luna",
+   "diff": 0.010682811485155054,
+   "p": 0.361594608053565,
+   "holm_p": 1.0
+  },
+  {
+   "test": "prompt \u2212 agent recall: qwen3-32b (72)",
+   "diff": 0.1048661627140744,
+   "p": 1.2750032374450517e-08,
+   "holm_p": 6.757517158458774e-07
+  },
+  {
+   "test": "prompt \u2212 no-loop recall: qwen3-32b (72)",
+   "diff": -0.10033383631420775,
+   "p": 1.2750032374450517e-08,
+   "holm_p": 6.757517158458774e-07
+  },
+  {
+   "test": "prompt \u2212 no-loop F1: qwen3-32b (72)",
+   "diff": -0.00031638403203142033,
+   "p": 0.9062943247030809,
+   "holm_p": 1.0
+  },
+  {
+   "test": "continue past STOP recall: qwen3-32b (72)",
+   "diff": 0.0765516122509516,
+   "p": 1.1102230246251565e-16,
+   "holm_p": 6.661338147750939e-15
+  },
+  {
+   "test": "rule \u2212 own stop (B=40 held-out): qwen3-32b",
+   "diff": 0.06984877342252149,
+   "p": 0.002315700054168701,
+   "holm_p": 0.08336520195007324
+  },
+  {
+   "test": "wording 2 \u2212 agent recall: Haiku 5.5 (32)",
+   "diff": 0.07303897237605886,
+   "p": 0.0008779102936387062,
+   "holm_p": 0.033360591158270836
+  },
+  {
+   "test": "wording 2 \u2212 agent recall: deepseek-v4.1-flash (32)",
+   "diff": 0.05917857152536171,
+   "p": 0.00015652179718017578,
+   "holm_p": 0.006417393684387207
+  },
+  {
+   "test": "wording 2 \u2212 agent recall: gpt-6-luna (32)",
+   "diff": 0.03803764651604125,
+   "p": 0.002599477767944336,
+   "holm_p": 0.09098172187805176
+  },
+  {
+   "test": "wording 2 \u2212 agent recall: qwen3-32b (32)",
+   "diff": 0.0920664439119879,
+   "p": 0.004077315330505371,
+   "holm_p": 0.13455140590667725
+  },
+  {
+   "test": "Haiku transfer T07: no-stop \u2212 agent recall",
+   "diff": 0.0618224502868188,
+   "p": 6.604194641113281e-05,
+   "holm_p": 0.0029718875885009766
+  },
+  {
+   "test": "Haiku transfer T07: prompt \u2212 agent recall",
+   "diff": 0.08244854369724007,
+   "p": 6.604194641113281e-05,
+   "holm_p": 0.0029718875885009766
+  },
+  {
+   "test": "Haiku transfer T07: prompt \u2212 no-stop recall",
+   "diff": 0.020626093410421268,
+   "p": 0.04138946533203125,
+   "holm_p": 1.0
+  },
+  {
+   "test": "Haiku transfer T07: no-stop \u2212 no-loop F1",
+   "diff": 0.056865944183403155,
+   "p": 3.5881996154785156e-05,
+   "holm_p": 0.0016864538192749023
+  },
+  {
+   "test": "Haiku, live web, transfer: prompt \u2212 agent recall",
+   "diff": 0.0450059739431422,
+   "p": 0.007197380065917969,
+   "holm_p": 0.230316162109375
+  },
+  {
+   "test": "Haiku, live web, eval: prompt \u2212 agent recall",
+   "diff": 0.08764985564677216,
+   "p": 0.453125,
+   "holm_p": 1.0
+  }
+ ]
+}
