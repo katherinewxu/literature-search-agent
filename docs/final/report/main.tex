@@ -90,7 +90,7 @@ models cannot tell how much they have missed.
 
 \input{related_work_body.tex}
 
-\section{Task and Environment}
+\section{Environment and Data}
 \label{sec:env}
 
 \textbf{Data.} Gold sets come from SYNERGY+ \citep{westerbeek2026synergyplus}: published
@@ -123,13 +123,23 @@ more than .02.
 \textbf{Metrics.} Recall $|S\cap R|/|R|$ of the included set $S$ is primary; we also report
 precision and F1, the number of inclusions, and budget spent. Averages are macro over reviews.
 
-\section{Systems}
+\section{Methods}
 \label{sec:systems}
 
-\textbf{Agent.} One prompt and tool protocol for all models. Each turn the model returns JSON
-with screening decisions and exactly one action. Models are Claude Haiku~5.5 and Sonnet~5.5, Qwen3-32B \citep{yang2025qwen3},
+\textbf{Agent.} One prompt and tool protocol serves all models. Each turn, (1) the harness renders the
+state as text: question, criteria, remaining budget, the last 15 inclusions, the last 12 actions with
+their yields, and up to 40 unscreened papers; (2) the model replies with one JSON object holding its
+include/exclude decisions and exactly one action; (3) the environment executes the action, charges
+it, and returns new papers. Models are Claude Haiku~5.5 and Sonnet~5.5, Qwen3-32B \citep{yang2025qwen3},
 DeepSeek~V4.1 Flash and GPT-6 Luna (low reasoning effort) via OpenRouter, at temperature 0 unless stated, under a
 hard spending cap enforced in code.
+
+\textbf{Design decisions.} \emph{Screening is free and shares a call with the next action}, so the budget
+measures search effort, and an episode needs about one LLM call per unit of budget. \emph{The prompt is
+rebuilt from the state each turn} instead of growing a chat history, which keeps its length bounded and
+makes every turn replayable from a response cache. \emph{Malformed replies and invalid actions cost one
+call}, so a model cannot gain by failing. \emph{Stopping interventions are wrappers} around an unchanged
+agent, so arms differ only in who decides when to stop.
 
 \textbf{No-loop baseline.} The same LLM writes eight diverse keyword queries in a single call,
 from the question and criteria only, before seeing any result. The budget is spent issuing
@@ -181,7 +191,7 @@ Qwen3-32B, and the rule against Qwen3-32B's own stop do not.
 \section{Results}
 \label{sec:results}
 
-\subsection{Pre-registered comparisons}
+\subsection{Primary comparisons}
 
 \begin{table}[t]
 \centering
@@ -197,7 +207,7 @@ P3 & closed: Haiku agent $-$ BM25 & .474 & .477 & $+.003$ [$-.082$, $+.080$] & 1
 P4 & web: env v2 $-$ original (Haiku) & .098 & .134 & $+.037$ [$+.007$, $+.070$] & 13/7 & .53 \\
 \bottomrule
 \end{tabular}
-\caption{Pre-registered primary comparisons: recall at $B=40$, 24 held-out transfer reviews,
+\caption{Primary comparisons (P1 pre-registered, P2--P4 fixed after they were run): recall at $B=40$, 24 held-out transfer reviews,
 paired over reviews.}
 \label{tab:primary}
 \end{table}
@@ -267,7 +277,7 @@ Both fixed agents beat the no-loop baseline on F1 (no-stop $+.057$ [$.029$, $.09
 while the no-loop baseline keeps the highest recall by including about 1.5 times as many papers.
 Across six settings (Haiku, single runs at temperature 0), rejecting STOP recovers 24--86\% of the gap:
 most at small budget on the evaluation reviews, least on the live web, where the candidate space
-is largest and the agent's strict inclusion threshold costs more. On the live web, rejecting STOP
+is largest. On the live web, rejecting STOP
 raises recall from .098 to .132 on transfer (18/0) and from .171 to .218 on eval (5/0).
 The one-line prompt works on the live web too: recall rises from .098 to .143 on transfer
 ($+.045$ [$.018$, $.073$], 17/4) and from .171 to .258 on eval (5/2, n.s.), closing 54\% and
@@ -280,13 +290,13 @@ Cut at the agent's own spend, the list still beats Haiku's agent on recall over 
 $.093$ gap and the stricter inclusion threshold for the rest, while the agent's F1 is higher
 ($+.056$, 60/12). With the prompt, Haiku, DeepSeek and GPT-6 Luna tie the list at equal spend
 ($-.011$ to $+.007$, all n.s.); Qwen3-32B trails by $.097$. On the live web the agent trails even
-at equal spend ($-.051$ on transfer, $-.160$ on eval), so there the inclusion threshold dominates.
+at equal spend ($-.051$ on transfer, $-.160$ on eval), so spending alone does not explain the gap there.
 
 \textbf{The inclusion threshold is the rest.} Adding ``when in doubt, include'' to the prompt
 (32 held-out reviews, temperature 0) raises recall over the prompt alone by $.057$--$.127$ for all
 four models, and Haiku, DeepSeek and GPT-6 Luna now beat their no-loop lists on recall ($+.050$ to
 $+.080$, each $p<.001$), including about as many papers as the lists, at an F1 cost of $.03$--$.09$
-against the prompt alone. Only Qwen3-32B still trails ($-.045$). Stopping and inclusion together explain the whole gap.
+against the prompt alone. Only Qwen3-32B still trails ($-.045$). In the closed graph, stopping and inclusion together explain the gap for these three models.
 
 \subsection{The finding holds across models and reviews}
 
@@ -437,8 +447,7 @@ runs at temperature 0.
 \section{Conclusion}
 
 A budget-matched, no-loop query list beats a Haiku literature-search agent on recall because the agent stops early and includes too little, not because it searches badly; fixing both
-lets three of four agents beat the list. Telling it to use its
-whole budget recovers most of the difference without hurting F1, and across four model families
+lets three of four agents beat the list. Telling it to use its whole budget recovers about half of the difference on held-out reviews without hurting F1, and across four model families
 the fixed loop matches the list on recall and beats it on precision. Models cannot estimate their own recall, so the decision to stop should be taken out
 of their hands: a two-parameter rule tuned on training reviews keeps 95--99\% of full-budget
 recall on held-out reviews for all four models and on CLEF. Before crediting the agent loop
@@ -462,16 +471,12 @@ total compute was modest (\$81 of API calls and a few GPU-hours on a shared univ
 \todo{Thank your mentor and anyone else who helped, or delete this section.}
 
 \section*{Authorship Statement}
-Katherine Xu is the sole author. She designed the research questions, environment, evaluation
-protocol and pre-registered comparisons, directed the implementation and experiments, and wrote the
+Katherine Xu is the sole author. I designed the research questions, environment, evaluation
+protocol and primary comparisons, directed the implementation and experiments, and am responsible for the
 report. \todo{State whether anyone outside the class contributed; if not, say so.} AI tool use is
 described in the AI-Use Disclosure Statement below.
 
-\bibliography{references}
-\bibliographystyle{iclr2025_conference}
-
-\appendix
-\section{AI-Use Disclosure Statement}
+\section*{AI-Use Disclosure Statement}
 
 \textcolor{red}{[DRAFT: Katherine, check this against what you actually did and edit before
 submitting.]}
@@ -481,12 +486,16 @@ analysis was added after the pre-registered P1 result.
 Under my direction it wrote most of the implementation (environment, baselines, LLM agent,
 stopping interventions, training and analysis scripts, tests), ran the experiments on Stanford
 FarmShare, and produced the analyses and figures. I set the research questions, the
-pre-registered comparisons, the evaluation protocol and the spending limits, and I reviewed the
+primary comparisons, the evaluation protocol and the spending limits, and I reviewed the
 results. Claude Code also searched for and verified related work.
 \textbf{Writing.} Claude Code drafted this report from the experiment logs. I revised it and am
 responsible for every claim in it. The LLMs studied in this project (Claude Sonnet~5.5, Claude
 Haiku~5.5, Qwen3, DeepSeek V4.1 Flash, GPT-6 Luna) are the objects of study, not authors.
 
+\bibliography{references}
+\bibliographystyle{iclr2025_conference}
+
+\appendix
 
 \section{The small trained model}
 \label{app:trained}

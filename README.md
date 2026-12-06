@@ -1,9 +1,12 @@
-# Budgeted Literature Search
+# Agents That Quit Early: Budgeted Literature Search
 
-An offline, leakage-audited benchmark for testing whether an agent can recover the
-studies included in a systematic review under a fixed search budget. The same
-environment supports citation-only, keyword-only, and hybrid search so their
-recall/cost curves are directly comparable.
+Code, data tools and results for the CS329Z final report *Agents That Quit Early: Stopping, Not
+Query Choice, Limits LLM Literature-Search Agents* ([PDF](docs/final/report/main.pdf)).
+
+An LLM agent gets a systematic review's question, its eligibility criteria and a budget of paid
+tool calls (search, citation expansion, reading), and must find the studies the review included.
+The report compares the agent with a no-loop baseline, in which the same LLM writes its queries
+once, and shows that the agent loses recall mostly because it stops early and includes too little.
 
 The dependency-free core includes:
 
@@ -88,8 +91,17 @@ one script from the run JSONs under the scratch root (`runs/`):
 |---|---|---|
 | `analysis/webfp/primary_tests.md` | `scripts/primary_tests.py` | P1-P4, paired bootstrap + sign test, Holm |
 | `analysis/webfp/equal_effort.md` | `scripts/equal_effort.py` | no-loop truncated to the agent's inclusion count |
-| `analysis/webfp/stopping_ablation.md` | `scripts/stopping_ablation.py` | agent / no-stop / (prompt-only) / no-loop, T=0, closed + web |
+| `analysis/webfp/stopping_ablation.md` | `scripts/stopping_ablation.py` | agent / no-stop / prompt-only / no-loop, T=0, closed + web |
 | `analysis/webfp/ablation_repeats.md` | `scripts/ablation_repeats.py` | same arms, T=0.7 x 3 repeats, closed graph |
+| `analysis/scale/anytime_stopping.md` | `scripts/anytime_stopping.py` | four models, 72 reviews; recall vs. spend |
+| `analysis/scale/stopping_rule.md` | `scripts/stopping_rule.py` | the floor + patience stopping rule |
+| `analysis/scale/tar_stopping.md` | `scripts/tar_stopping.py` | stopping rules from technology-assisted review |
+| `analysis/scale/workshop_checks.md` | `scripts/workshop_checks.py` | rule enforced online; second prompt wording |
+| `analysis/scale/free_checks.md` | `scripts/free_checks.py` | equal spend, rule transfer, LLM cost, Holm over secondary tests |
+| `analysis/scale/lenient_check.md` | `scripts/lenient_check.py` | "when in doubt, include" |
+| `analysis/scale/clef_models.md` | `scripts/clef_models.py` | second benchmark: CLEF TAR 2017 |
+
+The tables are committed. Recomputing them needs the run JSONs, which are too large to ship.
 
 Configs: `configs/llm/{v3,transfer}_{nostop,ablation}.json`, `configs/web/{v3,transfer}_web_{nostop,prompt,static}.json`.
 The stopping intervention is `src/litsearch/nostop.py`; the prompt-only arm is the `system_suffix`

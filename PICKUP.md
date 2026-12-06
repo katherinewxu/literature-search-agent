@@ -1,5 +1,18 @@
 # Codex continuation handoff
 
+## 2026-12-06: rubric pass (Demo Day Dec 9, report due Dec 11)
+
+Waiting on a FarmShare login. In order, once connected:
+1. `bash farmshare/sync.sh`, then submit the final runs (none submitted yet): CONFIGS = clef_lenient, sonnet_eval,
+   t07_eval, t07_transfer, sonnet_transfer (all `configs/scale/`) via `farmshare/multi_matrix.sbatch`.
+2. In a job: `scripts/make_example.py` (exports one real eval review + its model replies to `examples/eval_review`),
+   copy it back, run `scripts/run_example.py` from a fresh clone, then add it to the README quick start.
+   Tested so far only on synthetic data with a mock model server.
+3. In a job: `scripts/failure_modes.py analysis/scale`, then add the missed-study breakdown to the error analysis.
+   It also decides why the live-web agent trails at equal spend; the report no longer blames the inclusion threshold,
+   because `analysis/webfp/web_miss_analysis.md` shows only 1-2% of gold was seen and rejected there.
+4. Live-web DeepSeek/Luna replication: check, then add or drop the red note.
+
 ## Latest status (2026-11-30 00:40 UTC): workshop follow-ups
 
 Done (commit 791c221+): TAR stopping baselines (`scripts/tar_stopping.py`, `analysis/scale/tar_stopping.md`),

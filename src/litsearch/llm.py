@@ -376,6 +376,9 @@ class OpenAIChatBackend:
         self.usage = {"calls": 0, "cache_hits": 0, "prompt_tokens": 0, "completion_tokens": 0, "usd": 0.0}
         self._lock = threading.Lock()
 
+    def cache_key(self, payload: dict[str, Any]) -> str:
+        return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+
     def complete(self, messages: list[dict[str, str]], *, temperature: float, seed: int | None) -> str:
         if self.system_suffix and messages and messages[0]["role"] == "system":
             messages = [{**messages[0], "content": messages[0]["content"] + self.system_suffix}, *messages[1:]]
@@ -388,7 +391,7 @@ class OpenAIChatBackend:
         }
         if seed is not None:
             payload["seed"] = seed
-        key = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+        key = self.cache_key(payload)
         cache_path = self.cache_dir / f"{key}.json" if self.cache_dir else None
         if cache_path and cache_path.exists():
             with self._lock:
