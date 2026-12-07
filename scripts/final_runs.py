@@ -8,6 +8,9 @@
 2. DeepSeek, GPT-6 Luna, Qwen3-32B, T=0.7, two runs per review: the same comparisons on two-run means, and
    the SD between the two runs' 32-review mean recall, next to the T=0 runs.
 3. CLEF TAR 2017, prompt + "when in doubt, include" against the prompt, agent and no-loop arms, and the frozen rule.
+4. Sonnet 5.5 on CLEF TAR 2017 and on the 40 training reviews. The training run hit the spend cap, so only reviews
+   with all five arms are used (the cap cut by queue order, not by outcome). Pooled with the held-out reviews, and
+   the API cost per episode.
 These analyses were added after the 61-test Holm family and are descriptive.
 """
 from __future__ import annotations
@@ -120,6 +123,20 @@ def gather(dirs, tag, t="", arms=ARMS):
     return raw
 
 
+def complete(raw):
+    """Keep only reviews present in every arm."""
+    keep = set.intersection(*(set(v) for v in raw.values()))
+    return {a: {rv: rs for rv, rs in v.items() if rv in keep} for a, v in raw.items()}
+
+
+def cost_rows(dirs, tag):
+    rows, stats = ["| arm | episodes | API cost per episode (USD) |", "|---|---|---|"], defaultdict(int)
+    for a, (suf, mode) in ARMS.items():
+        c = [fc.run_cost(r, d, tag + suf, stats) for d in dirs for rs in load(d, tag + suf, mode).values() for r in rs]
+        rows.append(f"| {a} | {len(c)} | {statistics.fmean(c):.3f} |")
+    return rows + ["", f"Turns priced from the cached usage record: {stats['hit']}; estimated from length: {stats['miss']}.", ""]
+
+
 def main():
     out = Path(sys.argv[1] if len(sys.argv) > 1 else "analysis/scale")
     md = ["# Final runs: Sonnet 5.5 held-out, T=0.7 repeats, CLEF lenient (B=40)", ""]
@@ -151,6 +168,20 @@ def main():
         md += [f"## CLEF TAR 2017, {tag}, T=0, 26 topics", "", *table(arms),
                f"Frozen rule on lenient: keeps {mean(rule) / mean(arms['lenient']):.1%} of full-budget recall, spend {mean(rule, 2):.1f} vs "
                f"{mean(arms['lenient'], 2):.1f}.", ""]
+    raw = gather(["clef-sonnet"], "sonnet-5.5")
+    md += ["## CLEF TAR 2017, Sonnet 5.5, T=0, 26 topics", "", *table({a: per_review(v, m) for a, v in raw.items()}), *extras(raw)]
+    tr = gather(["scale-train40-sonnet"], "sonnet-5.5")
+    n_any, tr = len(set().union(*tr.values())), complete(tr)
+    n = len(tr["agent"])
+    md += [f"## Sonnet 5.5, closed graph, T=0, training split, {n} reviews with all five arms ({n_any} started, 40 planned)", "",
+           *table({a: per_review(v, m) for a, v in tr.items()}), *extras(tr)]
+    held = gather(S["pooled, 32 held-out reviews"], "sonnet-5.5")
+    pool = {a: {**held[a], **tr[a]} for a in ARMS}
+    assert all(len(v) == n + 32 for v in pool.values())
+    md += [f"## Sonnet 5.5, closed graph, T=0, held-out + training, {n + 32} reviews", "",
+           *table({a: per_review(v, m) for a, v in pool.items()}), *extras(pool)]
+    for name, dirs in (("closed graph", ["scale-transfer-sonnet", "scale-eval-sonnet", "scale-train40-sonnet"]), ("CLEF", ["clef-sonnet"])):
+        md += [f"## Sonnet 5.5 API cost per episode, {name}", "", *cost_rows(dirs, "sonnet-5.5")]
     (out / "final_runs.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
 

@@ -297,3 +297,129 @@ Frozen rule on lenient: keeps 98.8% of full-budget recall, spend 31.1 vs 40.0.
 
 Frozen rule on lenient: keeps 100.0% of full-budget recall, spend 34.4 vs 37.6.
 
+## CLEF TAR 2017, Sonnet 5.5, T=0, 26 topics
+
+| arm | reviews | recall | precision | F1 | included | spend |
+|---|---|---|---|---|---|---|
+| agent | 26 | 0.704 | 0.401 | 0.455 | 42.7 | 30.6 |
+| no-stop | 26 | 0.712 | 0.386 | 0.443 | 45.8 | 40.0 |
+| prompt-only | 26 | 0.724 | 0.370 | 0.436 | 49.5 | 40.0 |
+| lenient | 26 | 0.852 | 0.173 | 0.261 | 105.1 | 40.0 |
+| no-loop | 26 | 0.764 | 0.231 | 0.325 | 63.6 | 40.0 |
+
+| comparison | recall | F1 |
+|---|---|---|
+| no-stop − agent | +0.008 [-0.031, +0.044] 7/3 p=0.344 (n=26) | -0.011 [-0.033, +0.008] 10/12 p=0.832 (n=26) |
+| prompt-only − agent | +0.020 [-0.009, +0.055] 6/4 p=0.754 (n=26) | -0.018 [-0.040, +0.003] 8/14 p=0.286 (n=26) |
+| no-loop − agent | +0.060 [+0.005, +0.117] 14/4 p=0.0309 (n=26) | -0.130 [-0.183, -0.082] 2/23 p=1.94e-05 (n=26) |
+| prompt-only − no-loop | -0.040 [-0.083, +0.009] 3/13 p=0.0213 (n=26) | +0.111 [+0.065, +0.163] 22/3 p=0.000157 (n=26) |
+| lenient − prompt-only | +0.128 [+0.077, +0.182] 16/0 p=3.05e-05 (n=26) | -0.175 [-0.243, -0.111] 2/24 p=1.05e-05 (n=26) |
+| lenient − no-loop | +0.088 [+0.047, +0.131] 12/0 p=0.000488 (n=26) | -0.064 [-0.093, -0.040] 4/22 p=0.000534 (n=26) |
+
+- No-stop run: asked to stop early in 26/26 runs; recall after continuing − at first STOP +0.015 [+0.001, +0.032] 4/0 p=0.125 (n=26).
+- Equal spend, agent − list: recall -0.055 [-0.112, +0.001] 5/13 p=0.0963 (n=26); F1 +0.119 [+0.073, +0.170] 23/2 p=1.94e-05 (n=26).
+- Equal spend, prompt-only − list: recall -0.040 [-0.083, +0.008] 3/13 p=0.0213 (n=26); F1 +0.111 [+0.065, +0.163] 22/3 p=0.000157 (n=26).
+- Equal inclusion count, agent − list: recall +0.092 [+0.026, +0.157] 16/3 p=0.00443 (n=26).
+- Gold shown at equal spend: agent 0.898, list 0.879; list − agent -0.019 [-0.044, +0.005] 3/7 p=0.344 (n=26).
+- Frozen rule on prompt-only: keeps 98.2% of full-budget recall, spend 26.0 vs 40.0; rule − agent's own stop +0.008 [-0.026, +0.045] 6/7 p=1 (n=26).
+
+| arm | found | rejected | never shown |
+|---|---|---|---|
+| agent | 0.704 | 0.195 | 0.102 |
+| no-stop | 0.712 | 0.206 | 0.082 |
+| prompt-only | 0.724 | 0.178 | 0.098 |
+| lenient | 0.852 | 0.076 | 0.072 |
+| no-loop | 0.764 | 0.128 | 0.108 |
+
+## Sonnet 5.5, closed graph, T=0, training split, 35 reviews with all five arms (39 started, 40 planned)
+
+| arm | reviews | recall | precision | F1 | included | spend |
+|---|---|---|---|---|---|---|
+| agent | 35 | 0.547 | 0.407 | 0.430 | 94.3 | 38.0 |
+| no-stop | 35 | 0.551 | 0.403 | 0.428 | 95.9 | 40.0 |
+| prompt-only | 35 | 0.536 | 0.398 | 0.416 | 92.7 | 40.0 |
+| lenient | 35 | 0.626 | 0.254 | 0.331 | 168.3 | 40.0 |
+| no-loop | 35 | 0.580 | 0.282 | 0.353 | 137.3 | 40.0 |
+
+| comparison | recall | F1 |
+|---|---|---|
+| no-stop − agent | +0.004 [+0.001, +0.008] 7/0 p=0.0156 (n=35) | -0.002 [-0.004, +0.001] 5/20 p=0.00408 (n=35) |
+| prompt-only − agent | -0.011 [-0.042, +0.020] 11/19 p=0.2 (n=35) | -0.013 [-0.032, +0.003] 12/21 p=0.163 (n=35) |
+| no-loop − agent | +0.033 [-0.015, +0.079] 20/12 p=0.215 (n=35) | -0.076 [-0.105, -0.050] 6/29 p=0.000117 (n=35) |
+| prompt-only − no-loop | -0.044 [-0.091, +0.002] 12/22 p=0.121 (n=35) | +0.063 [+0.038, +0.089] 28/7 p=0.000508 (n=35) |
+| lenient − prompt-only | +0.090 [+0.055, +0.127] 27/4 p=3.4e-05 (n=35) | -0.085 [-0.118, -0.054] 6/29 p=0.000117 (n=35) |
+| lenient − no-loop | +0.046 [+0.010, +0.083] 21/11 p=0.11 (n=35) | -0.022 [-0.047, +0.000] 10/25 p=0.0167 (n=35) |
+
+- No-stop run: asked to stop early in 34/35 runs; recall after continuing − at first STOP +0.004 [+0.001, +0.008] 7/0 p=0.0156 (n=35).
+- Equal spend, agent − list: recall -0.026 [-0.073, +0.021] 13/20 p=0.296 (n=35); F1 +0.077 [+0.051, +0.105] 28/7 p=0.000508 (n=35).
+- Equal spend, prompt-only − list: recall -0.044 [-0.089, +0.000] 12/22 p=0.121 (n=35); F1 +0.063 [+0.037, +0.088] 28/7 p=0.000508 (n=35).
+- Equal inclusion count, agent − list: recall +0.113 [+0.078, +0.150] 29/5 p=3.86e-05 (n=35).
+- Gold shown at equal spend: agent 0.684, list 0.630; list − agent -0.054 [-0.088, -0.021] 9/19 p=0.0872 (n=35).
+- Frozen rule on prompt-only: keeps 96.4% of full-budget recall, spend 33.4 vs 40.0; rule − agent's own stop -0.030 [-0.063, +0.001] 11/21 p=0.11 (n=35).
+
+| arm | found | rejected | never shown |
+|---|---|---|---|
+| agent | 0.547 | 0.137 | 0.316 |
+| no-stop | 0.551 | 0.139 | 0.309 |
+| prompt-only | 0.536 | 0.157 | 0.307 |
+| lenient | 0.626 | 0.060 | 0.315 |
+| no-loop | 0.580 | 0.057 | 0.363 |
+
+## Sonnet 5.5, closed graph, T=0, held-out + training, 67 reviews
+
+| arm | reviews | recall | precision | F1 | included | spend |
+|---|---|---|---|---|---|---|
+| agent | 67 | 0.566 | 0.420 | 0.443 | 89.1 | 37.9 |
+| no-stop | 67 | 0.569 | 0.416 | 0.442 | 90.7 | 40.0 |
+| prompt-only | 67 | 0.555 | 0.419 | 0.435 | 88.0 | 40.0 |
+| lenient | 67 | 0.650 | 0.261 | 0.340 | 160.9 | 40.0 |
+| no-loop | 67 | 0.610 | 0.289 | 0.362 | 134.9 | 40.0 |
+
+| comparison | recall | F1 |
+|---|---|---|
+| no-stop − agent | +0.003 [+0.001, +0.005] 13/0 p=0.000244 (n=67) | -0.001 [-0.003, +0.000] 10/36 p=0.000156 (n=67) |
+| prompt-only − agent | -0.011 [-0.031, +0.009] 22/33 p=0.177 (n=67) | -0.008 [-0.020, +0.003] 26/39 p=0.136 (n=67) |
+| no-loop − agent | +0.043 [+0.015, +0.073] 41/19 p=0.00622 (n=67) | -0.082 [-0.104, -0.061] 12/55 p=1.03e-07 (n=67) |
+| prompt-only − no-loop | -0.055 [-0.083, -0.025] 20/45 p=0.00263 (n=67) | +0.073 [+0.053, +0.094] 54/13 p=4.47e-07 (n=67) |
+| lenient − prompt-only | +0.096 [+0.070, +0.122] 53/6 p=1.75e-10 (n=67) | -0.095 [-0.121, -0.071] 10/57 p=4.04e-09 (n=67) |
+| lenient − no-loop | +0.041 [+0.018, +0.065] 38/20 p=0.0247 (n=67) | -0.022 [-0.037, -0.008] 19/48 p=0.000522 (n=67) |
+
+- No-stop run: asked to stop early in 65/67 runs; recall after continuing − at first STOP +0.003 [+0.002, +0.005] 13/0 p=0.000244 (n=67).
+- Equal spend, agent − list: recall -0.038 [-0.067, -0.009] 21/41 p=0.0151 (n=67); F1 +0.080 [+0.059, +0.101] 54/13 p=4.47e-07 (n=67).
+- Equal spend, prompt-only − list: recall -0.055 [-0.084, -0.026] 20/45 p=0.00263 (n=67); F1 +0.073 [+0.053, +0.094] 54/13 p=4.47e-07 (n=67).
+- Equal inclusion count, agent − list: recall +0.109 [+0.086, +0.134] 60/5 p=4.87e-13 (n=67).
+- Gold shown at equal spend: agent 0.699, list 0.662; list − agent -0.037 [-0.059, -0.016] 17/36 p=0.0127 (n=67).
+- Frozen rule on prompt-only: keeps 95.9% of full-budget recall, spend 32.6 vs 40.0; rule − agent's own stop -0.034 [-0.056, -0.013] 21/39 p=0.0273 (n=67).
+
+| arm | found | rejected | never shown |
+|---|---|---|---|
+| agent | 0.566 | 0.133 | 0.301 |
+| no-stop | 0.569 | 0.135 | 0.295 |
+| prompt-only | 0.555 | 0.155 | 0.290 |
+| lenient | 0.650 | 0.053 | 0.297 |
+| no-loop | 0.610 | 0.058 | 0.332 |
+
+## Sonnet 5.5 API cost per episode, closed graph
+
+| arm | episodes | API cost per episode (USD) |
+|---|---|---|
+| agent | 71 | 0.268 |
+| no-stop | 70 | 0.284 |
+| prompt-only | 67 | 0.285 |
+| lenient | 67 | 0.262 |
+| no-loop | 67 | 0.160 |
+
+Turns priced from the cached usage record: 13581; estimated from length: 0.
+
+## Sonnet 5.5 API cost per episode, CLEF
+
+| arm | episodes | API cost per episode (USD) |
+|---|---|---|
+| agent | 26 | 0.195 |
+| no-stop | 26 | 0.245 |
+| prompt-only | 26 | 0.244 |
+| lenient | 26 | 0.240 |
+| no-loop | 26 | 0.127 |
+
+Turns priced from the cached usage record: 4804; estimated from length: 0.
+
