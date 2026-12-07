@@ -166,7 +166,7 @@ def fig_anytime(curves_path: Path, out: Path):
     h, l = axes[0][0].get_legend_handles_labels()
     fig.legend(h, l, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.03))
     fig.text(0.5, -0.03, "Haiku 5.5, B=40, T=0.7 x3. An episode that stopped early keeps its final recall. "
-             "The no-stop curve is the agent's own trajectory continued past its STOP.", ha="center", color=MUTED)
+             "The STOP-rejected curve is a separate run that had to continue.", ha="center", color=MUTED)
     fig.tight_layout(rect=(0, 0, 1, 0.9))
     fig.savefig(out, dpi=220, bbox_inches="tight", facecolor=SURFACE)
     plt.close(fig)
