@@ -116,6 +116,7 @@ one script from the run JSONs under the scratch root (`runs/`):
 | `analysis/webfp/ablation_repeats.md` | `scripts/ablation_repeats.py` | same arms, T=0.7 x 3 repeats, closed graph |
 | `analysis/scale/anytime_stopping.md` | `scripts/anytime_stopping.py` | four models, 72 reviews; recall vs. spend |
 | `analysis/scale/stopping_rule.md` | `scripts/stopping_rule.py` | the floor + patience stopping rule |
+| `analysis/scale/final_runs.md` | `scripts/final_runs.py` | Sonnet 5.5 (closed graph and CLEF), temperature-0.7 repeats, lenient inclusion on CLEF |
 | `analysis/scale/tar_stopping.md` | `scripts/tar_stopping.py` | stopping rules from technology-assisted review |
 | `analysis/scale/workshop_checks.md` | `scripts/workshop_checks.py` | rule enforced online; second prompt wording |
 | `analysis/scale/free_checks.md` | `scripts/free_checks.py` | equal spend, rule transfer, LLM cost, Holm over secondary tests |
