@@ -1,0 +1,114 @@
+{
+ "Meijboom_2021__haiku-5.5-nostop-t07__hybrid__b40__r0.json": {
+  "charged_cost": 40,
+  "f1": 0.22222222222222224,
+  "included_count": 62,
+  "precision": 0.1774193548387097,
+  "recall": 0.2972972972972973
+ },
+ "Meijboom_2021__haiku-5.5-nostop-t07__hybrid__b40__r1.json": {
+  "charged_cost": 40,
+  "f1": 0.3214285714285714,
+  "included_count": 75,
+  "precision": 0.24,
+  "recall": 0.4864864864864865
+ },
+ "Meijboom_2021__haiku-5.5-nostop-t07__hybrid__b40__r2.json": {
+  "charged_cost": 39,
+  "f1": 0.3185840707964602,
+  "included_count": 76,
+  "precision": 0.23684210526315788,
+  "recall": 0.4864864864864865
+ },
+ "Meijboom_2021__haiku-5.5-prompt-lenient__hybrid__b40__r0.json": {
+  "charged_cost": 39,
+  "f1": 0.26190476190476186,
+  "included_count": 215,
+  "precision": 0.15348837209302327,
+  "recall": 0.8918918918918919
+ },
+ "Meijboom_2021__haiku-5.5-prompt-rule-t07__hybrid__b40__r0.json": {
+  "charged_cost": 29,
+  "f1": 0.35714285714285715,
+  "included_count": 75,
+  "precision": 0.26666666666666666,
+  "recall": 0.5405405405405406
+ },
+ "Meijboom_2021__haiku-5.5-prompt-rule-t07__hybrid__b40__r1.json": {
+  "charged_cost": 39,
+  "f1": 0.3157894736842105,
+  "included_count": 96,
+  "precision": 0.21875,
+  "recall": 0.5675675675675675
+ },
+ "Meijboom_2021__haiku-5.5-prompt-rule-t07__hybrid__b40__r2.json": {
+  "charged_cost": 39,
+  "f1": 0.29931972789115646,
+  "included_count": 110,
+  "precision": 0.2,
+  "recall": 0.5945945945945946
+ },
+ "Meijboom_2021__haiku-5.5-prompt-t07__hybrid__b40__r0.json": {
+  "charged_cost": 40,
+  "f1": 0.36923076923076925,
+  "included_count": 93,
+  "precision": 0.25806451612903225,
+  "recall": 0.6486486486486487
+ },
+ "Meijboom_2021__haiku-5.5-prompt-t07__hybrid__b40__r1.json": {
+  "charged_cost": 39,
+  "f1": 0.3157894736842105,
+  "included_count": 96,
+  "precision": 0.21875,
+  "recall": 0.5675675675675675
+ },
+ "Meijboom_2021__haiku-5.5-prompt-t07__hybrid__b40__r2.json": {
+  "charged_cost": 39,
+  "f1": 0.29931972789115646,
+  "included_count": 110,
+  "precision": 0.2,
+  "recall": 0.5945945945945946
+ },
+ "Meijboom_2021__haiku-5.5-static-t07__keyword__b40__r0.json": {
+  "charged_cost": 40,
+  "f1": 0.2985074626865672,
+  "included_count": 164,
+  "precision": 0.18292682926829268,
+  "recall": 0.8108108108108109
+ },
+ "Meijboom_2021__haiku-5.5-static-t07__keyword__b40__r1.json": {
+  "charged_cost": 40,
+  "f1": 0.29473684210526313,
+  "included_count": 153,
+  "precision": 0.1830065359477124,
+  "recall": 0.7567567567567568
+ },
+ "Meijboom_2021__haiku-5.5-static-t07__keyword__b40__r2.json": {
+  "charged_cost": 40,
+  "f1": 0.28837209302325584,
+  "included_count": 178,
+  "precision": 0.17415730337078653,
+  "recall": 0.8378378378378378
+ },
+ "Meijboom_2021__haiku-5.5-t07__hybrid__b40__r0.json": {
+  "charged_cost": 29,
+  "f1": 0.21428571428571427,
+  "included_count": 47,
+  "precision": 0.19148936170212766,
+  "recall": 0.24324324324324326
+ },
+ "Meijboom_2021__haiku-5.5-t07__hybrid__b40__r1.json": {
+  "charged_cost": 9,
+  "f1": 0.37931034482758624,
+  "included_count": 21,
+  "precision": 0.5238095238095238,
+  "recall": 0.2972972972972973
+ },
+ "Meijboom_2021__haiku-5.5-t07__hybrid__b40__r2.json": {
+  "charged_cost": 17,
+  "f1": 0.3835616438356164,
+  "included_count": 36,
+  "precision": 0.3888888888888889,
+  "recall": 0.3783783783783784
+ }
+}

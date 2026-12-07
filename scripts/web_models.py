@@ -38,6 +38,10 @@ def main():
           "Live OpenAlex, original web environment, B=40, T=0, transfer 24 + eval 8.", ""]
     for tag in MODELS:
         arms = {a: load(tag, *spec) for a, spec in ARMS.items()}
+        if any(len(d) < 32 for d in arms.values()):  # partial arms cover different reviews
+            md += [f"## {tag}", "", "Incomplete (" + ", ".join(f"{a} {len(d)}/32" for a, d in arms.items())
+                   + "): not analysed.", ""]
+            continue
         md += [f"## {tag}", "", "| arm | reviews | recall | F1 | spend |", "|---|---|---|---|---|"]
         for a, d in arms.items():
             if d:

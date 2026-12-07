@@ -1,12 +1,12 @@
 # Agents That Quit Early: Budgeted Literature Search
 
-Code, data tools and results for the CS329Z final report *Agents That Quit Early: Stopping, Not
-Query Choice, Limits LLM Literature-Search Agents* ([PDF](docs/final/report/main.pdf)).
+Code, data tools and results for the CS329Z final report *Agents That Quit Early: How Stopping
+Limits LLM Literature-Search Agents* ([PDF](docs/final/report/main.pdf)).
 
 An LLM agent gets a systematic review's question, its eligibility criteria and a budget of paid
 tool calls (search, citation expansion, reading), and must find the studies the review included.
 The report compares the agent with a no-loop baseline, in which the same LLM writes its queries
-once, and shows that the agent loses recall mostly because it stops early and includes too little.
+once, and measures how much of the agent's recall gap comes from stopping early, strict inclusion and coverage.
 
 The dependency-free core includes:
 
@@ -45,7 +45,28 @@ litsearch demo build --trace runs/fixture.json --output runs/fixture.html
 Open `runs/fixture.html` in any browser. It does not load a server, CDN, model, or
 external JavaScript.
 
-### Run the LLM agent on one example
+### Replay the paper's comparison on one real review (no API key)
+
+```bash
+python scripts/run_example.py
+```
+
+This runs every closed-graph arm of the report (agent, STOP rejected, "use full budget" prompt, stopping
+rule, "when in doubt, include", no-loop query list) on `Meijboom_2021`, one of the evaluation reviews, with a
+budget of 40 calls. The environment, retriever and agents run for real; only Claude Haiku 5.5's replies
+come from a recording (`examples/eval_review/llm_cache.jsonl`). It takes seconds, prints recall,
+precision, F1, inclusions and spend per arm, and checks that all 16 episodes equal the runs behind the
+report. Expected recall: agent .306, prompt .604, no-loop list .802.
+
+This review was picked because it is small and shows the stopping effect clearly; effects averaged over
+all reviews are smaller (see the report). To call the model instead of replaying, with an OpenRouter key and a $0.50 cap:
+
+```bash
+export MODEL_API_KEY=...
+python scripts/run_example.py --live
+```
+
+### Run the LLM agent on the toy fixture
 
 Any OpenAI-compatible endpoint works. With OpenRouter (one fixture episode costs well under $0.01):
 
@@ -99,6 +120,8 @@ one script from the run JSONs under the scratch root (`runs/`):
 | `analysis/scale/workshop_checks.md` | `scripts/workshop_checks.py` | rule enforced online; second prompt wording |
 | `analysis/scale/free_checks.md` | `scripts/free_checks.py` | equal spend, rule transfer, LLM cost, Holm over secondary tests |
 | `analysis/scale/lenient_check.md` | `scripts/lenient_check.py` | "when in doubt, include" |
+| `analysis/scale/failure_modes.md` | `scripts/failure_modes.py` | where missed studies go; coverage at equal spend |
+| `analysis/scale/web_models.md` | `scripts/web_models.py` | live-web replication with DeepSeek |
 | `analysis/scale/clef_models.md` | `scripts/clef_models.py` | second benchmark: CLEF TAR 2017 |
 
 The tables are committed. Recomputing them needs the run JSONs, which are too large to ship.
@@ -255,7 +278,8 @@ src/litsearch/       environment, retrieval, agents, metrics, data, CLI
 tests/               unit, leakage, contract, and end-to-end fixture tests
 configs/             matrix and optional training examples
 farmshare/           Slurm batch entrypoints
-scripts/             local matrix helper
+scripts/             analyses, config generators, the example replay
+examples/            one real evaluation review with recorded model replies
 ```
 
 ## Reproducibility checklist

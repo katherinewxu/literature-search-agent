@@ -18,17 +18,12 @@ Automated citation searching over OpenAlex reaches a median recall of 35.8\% on 
 \citep{rajit2025citation}. Small studies report that LLM systems also surface eligible studies the original
 authors missed \citep{cao2025ottosr,carrier2026aisr}.
 
-\textbf{Stopping and recall estimation.}
-Technology-assisted review estimates recall to decide when to stop screening a ranked list: knee and target
-rules \citep{cormack2016engineering}, hypergeometric tests \citep{callaghan2020stopping}, sampling-based
-estimators and certified intervals \citep{li2020stop,lewis2021certifying}, and point-process models
-\citep{stevenson2023pointprocess}; \citet{callaghan2024robust} argue such rules need careful evaluation. These
-assume a fixed collection and human labels; we apply them to an agent's own search traces.
-
-\textbf{Stopping in search agents.}
-Technology-assisted review treats \emph{when to stop} as a problem separate from \emph{what to retrieve}
-\citep{cormack2016engineering,callaghan2020stopping,lewis2021certifying,stevenson2023pointprocess}, and
-interactive IR models searchers' stopping rules explicitly \citep{maxwell2015searching,pirolli1999foraging}.
+\textbf{Stopping.}
+Technology-assisted review (TAR) treats \emph{when to stop} as a problem separate from \emph{what to retrieve}:
+knee and target rules \citep{cormack2016engineering}, hypergeometric tests \citep{callaghan2020stopping},
+sampling-based estimators and certified intervals \citep{li2020stop,lewis2021certifying}, and point-process models
+\citep{stevenson2023pointprocess}, all needing careful evaluation \citep{callaghan2024robust}. Interactive IR
+models searchers' stopping rules \citep{maxwell2015searching,pirolli1999foraging}.
 LLM search agents fold this decision into the policy: the model itself emits STOP. Agents have been reported
 to stop early or to plateau when given more tool calls \citep{yen2025lost,liu2025budgetaware}, and their
 stopping is decoupled from their own evidence judgments \citep{zhang2026judged}. Forcing a model to continue
@@ -37,7 +32,7 @@ instead of terminating improves reasoning \citep[budget forcing;][]{muennighoff2
 controlled \citep{xia2024agentless,kapoor2024agents}, and LLM-written Boolean queries trade recall for
 precision \citep{wang2025reassessing}. Those reports observe early stopping; we isolate and measure it. What is new
 here is (i) a budget-matched no-loop control written by the same LLM, (ii) a same-trajectory counterfactual
-that continues the agent's own run past its STOP, so the recall it gives up is measured rather than inferred,
+that continues a run past its STOP, so the recall it gives up is measured rather than inferred,
 (iii) a probe showing that a model's estimate of its own recall at STOP carries little signal, and (iv)
 evidence that simple environment-enforced rules, TAR's or ours, recover what the model leaves behind.
 
