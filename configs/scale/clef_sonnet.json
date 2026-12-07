@@ -1,0 +1,129 @@
+{
+  "data_dir": "/scratch/users/kwx04/literature-search-agent/data/clef-tar-2017",
+  "split": "clef",
+  "index_scope": "pool",
+  "seed": 329,
+  "budgets": [
+    40
+  ],
+  "output_dir": "/scratch/users/kwx04/literature-search-agent/runs/clef-sonnet",
+  "agents": [
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "price_per_mtok": [
+        2.0,
+        10.0
+      ],
+      "temperature": 0.0,
+      "base_url": "https://openrouter.ai/api/v1",
+      "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
+      "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
+      "spend_cap_usd": 165.0,
+      "max_tokens": 1500,
+      "budgets": [
+        40
+      ],
+      "repeats": 1,
+      "name": "llm",
+      "modes": [
+        "hybrid"
+      ],
+      "label": "sonnet-5.5"
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "price_per_mtok": [
+        2.0,
+        10.0
+      ],
+      "temperature": 0.0,
+      "base_url": "https://openrouter.ai/api/v1",
+      "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
+      "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
+      "spend_cap_usd": 165.0,
+      "max_tokens": 1500,
+      "budgets": [
+        40
+      ],
+      "repeats": 1,
+      "name": "llm",
+      "modes": [
+        "hybrid"
+      ],
+      "label": "sonnet-5.5-nostop",
+      "no_stop": true,
+      "max_refusals": 2
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "price_per_mtok": [
+        2.0,
+        10.0
+      ],
+      "temperature": 0.0,
+      "base_url": "https://openrouter.ai/api/v1",
+      "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
+      "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
+      "spend_cap_usd": 165.0,
+      "max_tokens": 1500,
+      "budgets": [
+        40
+      ],
+      "repeats": 1,
+      "name": "llm",
+      "modes": [
+        "hybrid"
+      ],
+      "label": "sonnet-5.5-prompt",
+      "system_suffix": "\n\nBUDGET RULE: you must use your full budget. Do not choose stop while any budget remains; if results dry up, try new queries (synonyms, populations, interventions, outcomes, study designs) or expand the citations of included papers."
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "price_per_mtok": [
+        2.0,
+        10.0
+      ],
+      "temperature": 0.0,
+      "base_url": "https://openrouter.ai/api/v1",
+      "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
+      "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
+      "spend_cap_usd": 165.0,
+      "max_tokens": 1500,
+      "budgets": [
+        40
+      ],
+      "repeats": 1,
+      "name": "static_query",
+      "label": "sonnet-5.5-static",
+      "screen": true,
+      "n_queries": 8,
+      "modes": [
+        "keyword"
+      ]
+    },
+    {
+      "model": "anthropic/claude-sonnet-5.5",
+      "price_per_mtok": [
+        2.0,
+        10.0
+      ],
+      "temperature": 0.0,
+      "base_url": "https://openrouter.ai/api/v1",
+      "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
+      "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
+      "spend_cap_usd": 165.0,
+      "max_tokens": 1500,
+      "budgets": [
+        40
+      ],
+      "repeats": 1,
+      "name": "llm",
+      "modes": [
+        "hybrid"
+      ],
+      "label": "sonnet-5.5-prompt-lenient",
+      "system_suffix": "\n\nBUDGET RULE: you must use your full budget. Do not choose stop while any budget remains; if results dry up, try new queries (synonyms, populations, interventions, outcomes, study designs) or expand the citations of included papers.\n\nINCLUSION RULE: when in doubt, include. A missed eligible study costs much more than an ineligible one, which human screeners remove later. Include every paper whose title could plausibly meet the criteria; exclude only papers that clearly do not."
+    }
+  ],
+  "_note": "Stopping ablation for 3 more model families on transfer, T=0 x1."
+}

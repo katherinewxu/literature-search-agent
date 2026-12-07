@@ -5,6 +5,7 @@
   t07_{split}         : DeepSeek, GPT-6 Luna, Qwen3-32B, four arms at T=0.7 x2 (run-to-run variance).
   clef_lenient        : the prompt-only + "include when in doubt" arm on CLEF TAR for all four models
                         (the stopping rule is applied offline; online enforcement equals truncation).
+  clef_sonnet, sonnet_train40 : Sonnet 5.5, the same five arms on CLEF TAR and on the 40 training-split reviews.
 Every config caps the shared spend ledger at SPEND_CAP.
 """
 import copy
@@ -32,8 +33,7 @@ def lenient(a):
     return b
 
 
-for split in ("transfer", "eval"):
-    base = json.loads(Path(f"configs/scale/{split}_models.json").read_text())
+def sonnet_arms(base):
     ds = [a for a in base["agents"] if a["label"].startswith("deepseek-v4.1-flash")]
     agents = []
     for a in ds:
@@ -43,6 +43,12 @@ for split in ("transfer", "eval"):
         b["label"] = a["label"].replace("deepseek-v4.1-flash", "sonnet-5.5")
         agents.append(b)
     agents.append(lenient(next(a for a in agents if a["label"] == "sonnet-5.5-prompt")))
+    return agents
+
+
+for split in ("transfer", "eval"):
+    base = json.loads(Path(f"configs/scale/{split}_models.json").read_text())
+    agents = sonnet_arms(base)
     write(f"sonnet_{split}", {**base, "agents": agents, "output_dir": f"{S}/runs/scale-{split}-sonnet"})
 
     agents = []
@@ -56,3 +62,6 @@ for split in ("transfer", "eval"):
 clef = json.loads(Path("configs/scale/clef_models.json").read_text())
 agents = [lenient(a) for a in clef["agents"] if a["label"].endswith("-prompt")]
 write("clef_lenient", {**clef, "agents": agents, "output_dir": f"{S}/runs/clef-lenient"})
+write("clef_sonnet", {**clef, "agents": sonnet_arms(clef), "output_dir": f"{S}/runs/clef-sonnet"})
+train = json.loads(Path("configs/scale/train40_models.json").read_text())
+write("sonnet_train40", {**train, "agents": sonnet_arms(train), "output_dir": f"{S}/runs/scale-train40-sonnet"})
