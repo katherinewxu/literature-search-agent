@@ -1,0 +1,52 @@
+{
+  "data_dir": "/scratch/users/kwx04/literature-search-agent/data/synergy-v3",
+  "reviews": [
+    "Appenzeller-Herzog_2019",
+    "Bos_2018",
+    "Brouwer_2019",
+    "Donners_2021",
+    "Hall_2011",
+    "Leenaars_2019",
+    "Meijboom_2021",
+    "Muthu_2020"
+  ],
+  "index_scope": "pool",
+  "seed": 329,
+  "budgets": [
+    40
+  ],
+  "output_dir": "/scratch/users/kwx04/literature-search-agent/runs/scale-eval-listfirst",
+  "agents": [
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "price_per_mtok": [
+        0.1,
+        0.5
+      ],
+      "temperature": 0.7,
+      "base_url": "https://openrouter.ai/api/v1",
+      "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
+      "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
+      "spend_cap_usd": 170.0,
+      "max_tokens": 1500,
+      "extra_body": {
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "name": "list_first",
+      "label": "haiku-5.5-listfirst-lenient-t07",
+      "n_queries": 8,
+      "modes": [
+        "hybrid"
+      ],
+      "budgets": [
+        40
+      ],
+      "repeats": 3,
+      "rounds": 2,
+      "agent_suffix": "\n\nBUDGET RULE: you must use your full budget. Do not choose stop while any budget remains; if results dry up, try new queries (synonyms, populations, interventions, outcomes, study designs) or expand the citations of included papers.\n\nINCLUSION RULE: when in doubt, include. A missed eligible study costs much more than an ineligible one, which human screeners remove later. Include every paper whose title could plausibly meet the criteria; exclude only papers that clearly do not."
+    }
+  ],
+  "_note": "Stopping ablation robustness, closed graph, B=40: agent / no-stop / prompt-only ('use your full budget') / no-loop at T=0.7 x3 repeats, plus prompt-only at T=0."
+}

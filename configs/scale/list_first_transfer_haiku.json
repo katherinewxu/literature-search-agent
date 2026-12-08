@@ -1,0 +1,43 @@
+{
+  "data_dir": "/scratch/users/kwx04/literature-search-agent/data/synergy-ext-transfer-v2",
+  "split": "transfer",
+  "index_scope": "pool",
+  "seed": 329,
+  "budgets": [
+    40
+  ],
+  "output_dir": "/scratch/users/kwx04/literature-search-agent/runs/scale-transfer-listfirst",
+  "agents": [
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "price_per_mtok": [
+        0.1,
+        0.5
+      ],
+      "temperature": 0.7,
+      "base_url": "https://openrouter.ai/api/v1",
+      "cache_dir": "/scratch/users/kwx04/literature-search-agent/cache/llm",
+      "spend_ledger": "/scratch/users/kwx04/literature-search-agent/spend/openrouter.jsonl",
+      "spend_cap_usd": 170.0,
+      "max_tokens": 1500,
+      "extra_body": {
+        "reasoning": {
+          "enabled": false
+        }
+      },
+      "name": "list_first",
+      "label": "haiku-5.5-listfirst-t07",
+      "n_queries": 8,
+      "modes": [
+        "hybrid"
+      ],
+      "budgets": [
+        40
+      ],
+      "repeats": 3,
+      "rounds": 2,
+      "agent_suffix": "\n\nBUDGET RULE: you must use your full budget. Do not choose stop while any budget remains; if results dry up, try new queries (synonyms, populations, interventions, outcomes, study designs) or expand the citations of included papers."
+    }
+  ],
+  "_note": "Stopping ablation robustness, closed graph, B=40: agent / no-stop / prompt-only ('use your full budget') / no-loop at T=0.7 x3 repeats, plus prompt-only at T=0."
+}
