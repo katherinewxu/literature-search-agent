@@ -7,7 +7,10 @@ Per run, the first 8 searches of the agent and the list's 8 queries (held-out re
 - result overlap (closed graph): mean pairwise Jaccard similarity of each query's BM25 top 10 over the
   review's full pool, so it measures what the query asks for, not what is left unseen;
 - distinct papers (closed graph): papers in the union of those top-10 lists, per query.
-Runs with fewer than two searches are skipped; both sides use the same number of queries in each pair.
+An exactly repeated query returns the next unseen results (paging), which the list also does after its 8
+queries. So every measure is given twice: on the first 8 searches as issued, and on the first 8 distinct
+queries (case-insensitive), which counts only rewording. "exact repeats" is the share of the first 8
+searches that repeat an earlier query. Runs with fewer than two searches are skipped; both sides use the same number of queries in each pair.
 Paired over reviews, bootstrap CI and sign test; descriptive, outside the Holm family.
 """
 import re
@@ -33,6 +36,14 @@ def words(q):
 
 def jac(a, b):
     return len(a & b) / len(a | b) if a | b else 1.0
+
+
+def distinct(qs):
+    """Queries in order of first use, without case-insensitive exact repeats."""
+    first = {}
+    for q in qs:
+        first.setdefault(" ".join(q.lower().split()), q)
+    return list(first.values())
 
 
 def searches(run):
@@ -80,23 +91,27 @@ def main():
         for d in dirs:
             ag.update(load(d, f"{tag}{t}", "hybrid"))
             nl.update(load(d, f"{tag}-static{t}", "keyword"))
-        A, L = {}, {}
-        for rv, runs in ag.items():
-            lists = [list(dict.fromkeys(searches(x)))[:8] for x in nl.get(rv, [])]
-            pa, pl = [], []
-            for r in runs:
-                q = searches(r)[:8]
-                for x, lq in zip(nl.get(rv, []), lists):
-                    n = min(len(q), len(lq))
-                    if n >= 2:
-                        pa.append(stats(r, q[:n], pool if closed else None))
-                        pl.append(stats(x, lq[:n], pool if closed else None))
-            if pa:
-                A[rv] = tuple(statistics.fmean(v) for v in zip(*pa))
-                L[rv] = tuple(statistics.fmean(v) for v in zip(*pl))
-        for i, label in enumerate(names):
-            m = lambda d: statistics.fmean(v[i] for v in d.values())
-            md.append(f"| {name} | {label} | {len(A)} | {m(A):.3f} | {m(L):.3f} | {fmt_cmp(compare(L, A, i))} |")
+        rep = statistics.fmean(statistics.fmean(1 - len(distinct(q)) / len(q) for q in (searches(r)[:8] for r in runs) if q)
+                               for runs in ag.values() if any(searches(r) for r in runs))
+        md.append(f"| {name} | exact repeats, share of searches | {len(ag)} | {rep:.3f} | 0 | |")
+        for kind, pick in (("as issued", lambda q: q), ("distinct queries", distinct)):
+            A, L = {}, {}
+            for rv, runs in ag.items():
+                pa, pl = [], []
+                for r in runs:
+                    q = pick(searches(r))[:8]
+                    for x in nl.get(rv, []):
+                        lq = distinct(searches(x))[:8]
+                        n = min(len(q), len(lq))
+                        if n >= 2:
+                            pa.append(stats(r, q[:n], pool))
+                            pl.append(stats(x, lq[:n], pool))
+                if pa:
+                    A[rv] = tuple(statistics.fmean(v) for v in zip(*pa))
+                    L[rv] = tuple(statistics.fmean(v) for v in zip(*pl))
+            for i, label in enumerate(names):
+                m = lambda d: statistics.fmean(v[i] for v in d.values())
+                md.append(f"| {name} | {label}, {kind} | {len(A)} | {m(A):.3f} | {m(L):.3f} | {fmt_cmp(compare(L, A, i))} |")
     (out / "query_diversity.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
 
