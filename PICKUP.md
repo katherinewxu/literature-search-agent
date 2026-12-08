@@ -13,7 +13,8 @@ Haiku episodes, 0% DeepSeek), so the cost of stopping is stated only within the 
 `scripts/final_runs.py` -> `analysis/scale/final_runs.md` covers all of it; the report and deck are updated. Main changes: Sonnet 5.5 does not
 quit early (37.8/40 calls), its list still leads on recall (+.055, held-out) because the agent screens strictly, and the frozen rule is worse than
 Sonnet's own stop (-.039). "Three agents tie the list" holds over 72 reviews only; on the 32 held-out, DeepSeek and Luna trail at T=0 and T=0.7.
-Next (Katherine): title decision, rewrite the report in their own voice, remove red notes, authorship/acknowledgments. Deck: claude.ai/artifact/5mbE4yk5yfPfRfHuiZnW9h
+2026-12-08: report title is now "Why Search Agents Lose to a Fixed Query List" (the deck keeps "Agents That Quit Early"); red notes removed, authorship and
+acknowledgments filled in, numbers checked against the analysis tables. Next (Katherine): read it, confirm the AI-use statement, submit by Dec 11. Deck: claude.ai/artifact/5mbE4yk5yfPfRfHuiZnW9h
 
 ## Latest status (2026-11-30 00:40 UTC): workshop follow-ups
 

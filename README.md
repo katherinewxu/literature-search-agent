@@ -1,7 +1,7 @@
-# Agents That Quit Early: Budgeted Literature Search
+# Why Search Agents Lose to a Fixed Query List
 
-Code, data tools and results for the CS329Z final report *Agents That Quit Early: How Stopping
-Limits LLM Literature-Search Agents* ([PDF](docs/final/report/main.pdf)).
+Code, data tools and results for the CS329Z final report *Why Search Agents Lose to a
+Fixed Query List* ([PDF](docs/final/report/main.pdf)).
 
 An LLM agent gets a systematic review's question, its eligibility criteria and a budget of paid
 tool calls (search, citation expansion, reading), and must find the studies the review included.

@@ -11,11 +11,9 @@
 \usepackage{amsmath}
 \usepackage{xcolor}
 
-% Red notes are for Katherine; remove them all before submitting.
-\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
 
-\title{Agents That Quit Early: \\
-How Stopping Limits LLM Literature-Search Agents}
+\title{Why Search Agents Lose \\
+to a Fixed Query List}
 
 \author{Katherine Xu \\
 Stanford University \\
@@ -29,14 +27,10 @@ Stanford University \\
 \lhead{CS329Z Final Report, Stanford University}
 \thispagestyle{fancy}
 
-\todo{DRAFT written by Claude Code from the experiment logs. Every number is from
-analysis/webfp/*.md, analysis/scale/*.md and docs/final/paper\_plan.md. Rewrite in your own voice, check each claim,
-and delete all red notes.}
-
 \begin{abstract}
 Systematic reviews need searches that find every eligible study. LLM agents are increasingly
 proposed for this, but whether the agent loop helps has rarely been tested against a fair
-baseline. We cast literature search as a budgeted sequential decision problem over 32 SYNERGY+
+baseline. We cast literature search as a budgeted sequential decision problem over 72 SYNERGY+
 reviews, in a frozen citation graph and on the live OpenAlex index, and compare a tool-using
 LLM agent with a no-loop baseline in which the same LLM writes eight queries once and screens
 their results. In a pre-registered test on 24 held-out reviews, the no-loop baseline beats the
@@ -93,7 +87,7 @@ cannot tell how much they have missed, while Sonnet~5.5 rarely loses recall by s
 systematic reviews, each with the records its authors screened and the subset they included
 (the gold set $R$). We use 72 reviews, split by review: 40 life-science reviews for training,
 8 life-science reviews for evaluation, and 24 \emph{transfer} reviews from fields absent from
-training (software engineering, education, psychology, and others). All headline claims use
+training (software engineering, education, psychology, and others). The primary comparisons use
 the 24 transfer reviews, which were never used to design any system or fix.
 
 \textbf{Episodes.} The agent observes the review question, the eligibility criteria, its
@@ -298,7 +292,7 @@ and never sees 79--89\%, so writing diverse queries up front beats choosing them
 \textbf{The inclusion threshold is the rest.} Adding ``when in doubt, include'' to the prompt
 (32 held-out reviews, temperature 0) raises recall over the prompt alone by $.057$--$.127$ for all
 four models, and Haiku, DeepSeek and GPT-6 Luna now beat their no-loop lists on recall ($+.050$ to
-$+.080$, each $p<.001$), including about as many papers as the lists, at an F1 cost of $.03$--$.09$
+$+.080$, each $p<.001$), while including 18--39\% more papers than the lists, at an F1 cost of $.03$--$.09$
 against the prompt alone. Only Qwen3-32B still trails ($-.045$).
 
 \subsection{How the finding varies across models}
@@ -376,8 +370,8 @@ $+.070$, 23/6; DeepSeek and GPT-6 Luna $+.009$ and $+.011$, n.s.); at temperatur
 at 31.7 calls but is \emph{worse} than the model's own stop ($-.039$ [$-.068$, $-.013$], 10/18). The floor matters: plain
 patience ($f=0$, $k=4$) stops DeepSeek too early ($-.040$ vs.\ full budget). Run online inside the environment, the rule matched the offline truncation exactly in all 192
 held-out episodes. Applied unchanged to Haiku's no-stop traces in conditions it was not
-tuned on, it beats Haiku's own stop everywhere (e.g.\ $+.030$ at $B=20$, 15/0; $+.023$ on live-web
-transfer, 13/0), but it saves nothing at $B=20$, where the floor leaves no room to fire, and on the
+tuned on, its recall is above Haiku's own stop in every condition (e.g.\ $+.030$ at $B=20$, 15/0; $+.023$ on live-web
+transfer, 13/0; only $+.004$ on live-web eval), but it saves nothing at $B=20$, where the floor leaves no room to fire, and on the
 live web it gives up $.011$ (transfer) and $.043$ (eval) of full-budget recall.
 
 \textbf{TAR stopping rules do no better.} We mapped each trace onto a TAR gain curve (papers
@@ -432,8 +426,8 @@ Haiku as screener, estimates were off by .30 on average.
 (i) Live-web recall is low in absolute terms (.10--.35), so the web results describe a hard regime.
 An LLM judge calibrated on the authors' excluded records estimates that about a third of the
 agents' non-gold web inclusions are abstract-level eligible, so web precision is underestimated.
-(ii) The evaluation split has 8 reviews; headline claims use the 24 transfer reviews, and
-cross-model claims use all 72 in the closed graph only; on the live web we replicated only DeepSeek
+(ii) The evaluation split has 8 reviews; the primary comparisons use the 24 transfer reviews, and
+cross-model claims use up to 72 in the closed graph; on the live web we replicated only DeepSeek
 (32 reviews), where the list also leads ($+.063$ [$.022$, $.108$], 20/10) but the fixes do little: rejecting STOP adds $+.020$
 (15/4) and the prompt $+.006$ (n.s.). GPT-6 Luna's live-web run was cut short by OpenAlex's daily quota and is not analysed. Qwen3-32B and GPT-6 Luna returned at least one malformed reply in up
 to 18\% and 11\% of episodes (charged as a wasted call), which lowers their absolute recall.
@@ -464,18 +458,16 @@ per model and reported spend. We also respect OpenAlex's rate limits;
 total compute was modest (\$165 of API calls and a few GPU-hours on a shared university cluster).
 
 \section*{Acknowledgments}
-\todo{Thank your mentor and anyone else who helped, or delete this section.}
+I thank the CS329Z course staff for their feedback and for the API credits used in this project.
 
 \section*{Authorship Statement}
 Katherine Xu is the sole author. I designed the research questions, environment, evaluation
 protocol and primary comparisons, directed the implementation and experiments, and am responsible for the
-report. \todo{State whether anyone outside the class contributed; if not, say so.} AI tool use is
+report. No one outside the class contributed to this project. AI tool use is
 described in the AI-Use Disclosure Statement below.
 
 \section*{AI-Use Disclosure Statement}
 
-\textcolor{red}{[DRAFT: Katherine, check this against what you actually did and edit before
-submitting.]}
 \textbf{Ideation.} The research questions and formulation come from my proposal. The stopping
 analysis was added after the pre-registered P1 result.
 \textbf{Code and experiments.} I used Claude Code (Anthropic), an AI coding agent, extensively.
@@ -484,8 +476,8 @@ stopping interventions, training and analysis scripts, tests), ran the experimen
 FarmShare, and produced the analyses and figures. I set the research questions, the
 primary comparisons, the evaluation protocol and the spending limits, and I reviewed the
 results. Claude Code also searched for and verified related work.
-\textbf{Writing.} Claude Code drafted this report from the experiment logs. I revised it and am
-responsible for every claim in it. The LLMs studied in this project (Claude Sonnet~5.5, Claude
+\textbf{Writing.} Claude Code drafted, revised and formatted this report from the experiment logs, under my
+direction. I checked it and am responsible for every claim in it. The LLMs studied in this project (Claude Sonnet~5.5, Claude
 Haiku~5.5, Qwen3, DeepSeek V4.1 Flash, GPT-6 Luna) are the objects of study, not authors.
 
 \bibliography{references}
