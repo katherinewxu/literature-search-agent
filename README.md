@@ -86,8 +86,8 @@ litsearch demo build --trace runs/fixture_llm.json --output runs/fixture_llm.htm
 ```
 
 The full evaluation (72 SYNERGY+ reviews) is built and run with the data, matrix and
-FarmShare instructions below. Every reported number, with the run directory it came
-from, is in `docs/RESULTS.md`.
+FarmShare instructions below. The numbers in the final report come from the tables listed under
+"Reproduce the stopping analysis" below; earlier results, with their run directories, are in `docs/RESULTS.md`.
 
 ### Reproduce the live-web results offline
 
