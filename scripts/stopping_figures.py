@@ -17,6 +17,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.ticker import FuncFormatter, MaxNLocator  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 INK, MUTED, GRID, SURFACE = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
@@ -26,7 +27,8 @@ ARM_STYLE = {  # arm -> (label, color, marker); no-loop is the neutral reference
     "prompt-only": ("agent, 'use full budget' prompt", "#1baf7a", "D"),
     "no-loop": ("no-loop query list", MUTED, "^"),
 }
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8})
+SHORT = FuncFormatter(lambda v, _: f"{v:.2f}".replace("0.", "."))
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7.5, "pdf.fonttype": 42})
 
 
 def sections(path: Path) -> dict[str, dict[str, dict[str, float]]]:
@@ -73,13 +75,14 @@ def style(ax):
 
 
 def fig_tradeoff(abl, rep, out: Path):
+    # Drawn at the report's text width (5.5 in) so the type prints at its nominal size.
     panels = [
-        ("Closed graph, transfer (T=0.7, 3 repeats)", find(rep, "Haiku, transfer: T=0.7")[1]),
-        ("Closed graph, eval (T=0.7, 3 repeats)", find(rep, "Haiku, eval: T=0.7")[1]),
-        ("Live web, transfer (T=0)", find(abl, "web transfer, B=40")[1]),
-        ("Live web, eval (T=0)", find(abl, "web eval, B=40")[1]),
+        ("Closed, transfer", find(rep, "Haiku, transfer: T=0.7")[1]),
+        ("Closed, eval", find(rep, "Haiku, eval: T=0.7")[1]),
+        ("Live web, transfer", find(abl, "web transfer, B=40")[1]),
+        ("Live web, eval", find(abl, "web eval, B=40")[1]),
     ]
-    fig, axes = plt.subplots(1, 4, figsize=(10.5, 2.9), facecolor=SURFACE)
+    fig, axes = plt.subplots(1, 4, figsize=(5.5, 1.95), facecolor=SURFACE)
     for ax, (title, arms) in zip(axes, panels):
         style(ax)
         a = arms["agent"]
@@ -91,22 +94,25 @@ def fig_tradeoff(abl, rep, out: Path):
                                             shrinkA=5, shrinkB=5))
         for arm, m in arms.items():
             label, color, marker = ARM_STYLE[arm]
-            ax.scatter(m["recall"], m["f1"], s=46, color=color, marker=marker, zorder=3,
-                       edgecolors=SURFACE, linewidths=1.5, label=label)
+            ax.scatter(m["recall"], m["f1"], s=34, color=color, marker=marker, zorder=3,
+                       edgecolors=SURFACE, linewidths=0.8, label=label)
         xs = [m["recall"] for m in arms.values()]
         ys = [m["f1"] for m in arms.values()]
         px, py = (max(xs) - min(xs)) * 0.25 + 0.01, (max(ys) - min(ys)) * 0.35 + 0.01
         ax.set_xlim(min(xs) - px, max(xs) + px)
         ax.set_ylim(min(ys) - py, max(ys) + py)
-        ax.set_title(title, color=INK, fontsize=8, loc="left")
+        ax.set_title(title, color=INK, fontsize=7.5, loc="left")
+        ax.xaxis.set_major_locator(MaxNLocator(3))
+        ax.yaxis.set_major_locator(MaxNLocator(4))
+        ax.xaxis.set_major_formatter(SHORT)
+        ax.yaxis.set_major_formatter(SHORT)
         ax.set_xlabel("recall", color=MUTED)
     axes[0].set_ylabel("F1", color=MUTED)
     h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.02))
-    fig.text(0.5, -0.02, "Haiku 5.5, B=40, macro averages over reviews. Arrows: change from the agent. Axis ranges differ by panel.",
-             ha="center", color=MUTED)
-    fig.tight_layout(rect=(0, 0, 1, 0.92))
-    fig.savefig(out, dpi=220, bbox_inches="tight", facecolor=SURFACE)
+    fig.legend(h, l, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.03),
+               columnspacing=1.0, handletextpad=0.2)
+    fig.tight_layout(rect=(0, 0, 1, 0.91), w_pad=0.6)
+    fig.savefig(out, dpi=300, bbox_inches="tight", facecolor=SURFACE)
     plt.close(fig)
 
 
@@ -140,7 +146,7 @@ def fig_decomposition(abl, out: Path):
     ax.set_xlim(0, ax.get_xlim()[1] * 1.45)
     ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, frameon=False)
     fig.tight_layout()
-    fig.savefig(out, dpi=220, bbox_inches="tight", facecolor=SURFACE)
+    fig.savefig(out, dpi=300, bbox_inches="tight", facecolor=SURFACE)
     plt.close(fig)
 
 
@@ -148,27 +154,27 @@ def fig_anytime(curves_path: Path, out: Path):
     """Mean recall vs budget spent per arm (an early-stopped episode keeps its final recall)."""
     import json
     curves = json.loads(curves_path.read_text())
-    panels = [(t, curves[k]) for t, k in (("Closed graph, transfer (24 reviews)", "Haiku closed transfer (T=0.7x3)"),
-                                          ("Closed graph, eval (8 reviews)", "Haiku closed eval (T=0.7x3)"),
-                                          ("Closed graph, train split (40 reviews)", "Haiku closed train40 (T=0.7x3)"))
+    panels = [(t, curves[k]) for t, k in (("Transfer (24 reviews)", "Haiku closed transfer (T=0.7x3)"),
+                                          ("Eval (8 reviews)", "Haiku closed eval (T=0.7x3)"),
+                                          ("Training split (40 reviews)", "Haiku closed train40 (T=0.7x3)"))
               if k in curves]
-    fig, axes = plt.subplots(1, len(panels), figsize=(3.4 * len(panels), 2.8), facecolor=SURFACE, squeeze=False)
+    fig, axes = plt.subplots(1, len(panels), figsize=(5.5, 1.95), facecolor=SURFACE, squeeze=False)
     for ax, (title, arms) in zip(axes[0], panels):
         style(ax)
         for arm in ("no-loop", "prompt-only", "no-stop", "agent"):
             if arm in arms:
                 label, color, _ = ARM_STYLE[arm]
-                ax.plot(range(len(arms[arm])), arms[arm], color=color, lw=2, label=label)
-        ax.set_title(title, color=INK, fontsize=8, loc="left")
-        ax.set_xlabel("budget spent (paid actions)", color=MUTED)
+                ax.plot(range(len(arms[arm])), arms[arm], color=color, lw=1.6, label=label)
+        ax.set_title(title, color=INK, fontsize=7.5, loc="left")
+        ax.yaxis.set_major_formatter(SHORT)
+        ax.set_xlabel("paid calls spent", color=MUTED)
         ax.set_xlim(0, 40)
     axes[0][0].set_ylabel("mean recall", color=MUTED)
     h, l = axes[0][0].get_legend_handles_labels()
-    fig.legend(h, l, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.03))
-    fig.text(0.5, -0.03, "Haiku 5.5, B=40, T=0.7 x3. An episode that stopped early keeps its final recall. "
-             "The STOP-rejected curve is a separate run that had to continue.", ha="center", color=MUTED)
-    fig.tight_layout(rect=(0, 0, 1, 0.9))
-    fig.savefig(out, dpi=220, bbox_inches="tight", facecolor=SURFACE)
+    fig.legend(h, l, loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.03),
+               columnspacing=1.0, handletextpad=0.4, handlelength=1.4)
+    fig.tight_layout(rect=(0, 0, 1, 0.91), w_pad=0.8)
+    fig.savefig(out, dpi=300, bbox_inches="tight", facecolor=SURFACE)
     plt.close(fig)
 
 

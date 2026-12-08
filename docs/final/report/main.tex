@@ -21,6 +21,7 @@ Stanford University \\
 \url{https://github.com/katherinewxu/literature-search-agent}}
 
 \iclrfinalcopy
+\usepackage{float}
 \begin{document}
 
 \maketitle
@@ -43,7 +44,8 @@ and live web, at no cost in F1. In the closed graph the prompt raises recall for
 ($+.035$ to $+.105$, 72 reviews) without lowering F1. The stronger Claude Sonnet~5.5 is different: it spends 38 of 40 calls, so
 neither fix helps it, yet its list still leads on recall ($+.055$ $[.025, .086]$, 32 held-out reviews) because the agent
 rejects twice as many of the eligible studies it is shown, while its F1 is higher by $.087$. Telling agents to include when in doubt
-lifts four of five above their lists on recall, at a cost in F1. The cheaper models' estimates of their own recall barely track true recall, and a two-parameter
+lifts four of five above their lists on recall, at a cost in F1. Opening with the list and then handing over to the agent
+beats the prompted agent on recall for all four cheaper models, but at best ties the list. The cheaper models' estimates of their own recall barely track true recall, and a two-parameter
 stopping rule keeps 94--99\% of full-budget recall; it beats Haiku's own stop but not Sonnet's.
 For agent design, the lesson is that \emph{when to stop} and \emph{what to include} should be set and measured separately from
 \emph{what to search}, as technology-assisted review (TAR) has long done.
@@ -73,7 +75,7 @@ OpenAlex index ($\sim$250M works).
 equal budget on held-out reviews.
 (3) A decomposition of that gap into early stopping, strict inclusion and coverage: the first two
 explain it for the stronger agents in the closed graph, while coverage also matters on the live web
-and for weaker models; a one-sentence prompt closes about half of Haiku's gap.
+and for weaker models; a one-sentence prompt closes about half of Haiku's gap. A list-then-agent hybrid recovers the list's recall for two of four models.
 (4) Evidence on how this depends on the model: across five models in the closed graph, the prompt helps the four cheaper ones, which
 cannot tell how much they have missed, while Sonnet~5.5 rarely loses recall by stopping and trails its list through strict inclusion.
 (5) A 1.7B model trained with SFT and GRPO that beats a prompted 32B model.
@@ -145,6 +147,9 @@ trapped (on average 0.2 stops per episode were honoured this way). Screening is 
 \emph{Prompt-only} instead appends one rule to the system prompt: ``you must use your full
 budget. Do not choose stop while any budget remains; if results dry up, try new queries
 \ldots or expand the citations of included papers.''
+\emph{List-first} is a hybrid: the no-loop list runs for 16 searches (its eight queries, two pages each), then the
+prompt-only agent takes over with the list's inclusions and queries in its state and spends the rest of the budget. We
+fixed the handoff point in advance and did not tune it.
 \emph{Stop probe} is a measurement, not an intervention: when the agent first emits
 \texttt{stop}, one extra call replays that turn and asks what percentage of all eligible studies
 it believes it has included, and why it is stopping. The episode is unchanged.
@@ -177,7 +182,7 @@ correction across all 61 exploratory tests we cite, the main stopping effects su
 continue-past-STOP and closed-graph prompt$-$agent difference, and the rule against Haiku's own
 stop), while the live-web prompt effect on transfer, the second wording for GPT-6 Luna and
 Qwen3-32B, and the rule against Qwen3-32B's own stop do not. The coverage analysis, the DeepSeek live-web replication, all closed-graph and CLEF Sonnet runs, the temperature-0.7 repeats of
-the other models, and lenient inclusion on CLEF came later, are not in that family, and are reported as descriptive.
+the other models, lenient inclusion on CLEF, the query-similarity analysis and the list-first system came later, are not in that family, and are reported as descriptive.
 
 \section{Results}
 \label{sec:results}
@@ -229,10 +234,10 @@ agent includes fewer; the error analysis separates papers it never saw from pape
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.84\linewidth]{figures/figS1_stopping_tradeoff.png}
+\includegraphics[width=\linewidth]{figures/figS1_stopping_tradeoff.png}
 \caption{Recall vs.\ F1 for each arm, Haiku~5.5, $B=40$. Closed-graph panels are means of three
 runs at temperature 0.7; live-web panels are single runs at temperature 0. Both fixes move the
-agent toward the no-loop baseline's recall without its loss of F1. Axis ranges differ by panel.}
+agent toward the no-loop baseline's recall. Arrows show the change from the agent; axis ranges differ by panel.}
 \label{fig:tradeoff}
 \end{figure}
 
@@ -260,7 +265,7 @@ Table~\ref{tab:stopping} and Figure~\ref{fig:tradeoff} show what happens when it
 it. Rejecting STOP raises recall by $.062$ [$.042$, $.084$] (21/2) and the ``use full budget''
 prompt by $.082$ [$.056$, $.110$] (21/2), with F1 unchanged (+.017 and +.012, both n.s.). The
 prompt is at least as effective as the harness intervention ($+.021$ recall over no-stop, 15/5):
-the early stop is a default that the model drops when asked, not a limit on what it can do.
+the early stop is a default that the model drops when asked, not a limit on what it can do (Figure~\ref{fig:anytime} shows recall against spend).
 Both fixed agents beat the no-loop baseline on F1 (no-stop $+.057$ [$.029$, $.090$], 22/2).
 Across six settings (Haiku, single runs at temperature 0), rejecting STOP recovers 24--86\% of the gap:
 most at small budget on the evaluation reviews, least on the live web, where the candidate space
@@ -289,21 +294,27 @@ Qwen3-32B ($+.107$ [$.052$, $.164$]), and on the live web more than Haiku's (tra
 $.098$]) and DeepSeek's ($+.055$ [$.014$, $.099$]). There Haiku rejects only 1--4\% of eligible studies
 and never sees 79--89\%, so writing diverse queries up front beats choosing them one at a time.
 
+\textbf{Agents reword one query.} We compared the agent's first eight distinct queries with the list's eight (32
+held-out reviews, closed graph). Haiku's agent stays close to one query: the mean word overlap (Jaccard) between two of its queries is $.41$,
+against $.17$ for the list, and its queries bring up 5.9 different papers each in their top 10, against 8.6 (lower on all 32 reviews).
+DeepSeek (5.1 vs.\ 8.1), GPT-6 Luna (4.9 vs.\ 8.2) and Qwen3-32B (5.2 vs.\ 8.8; over half its searches also repeat an earlier query exactly)
+do the same; Sonnet much less (7.7 vs.\ 8.5). Choosing queries one at a time gives a narrower search than writing them together. Haiku's and DeepSeek's agents
+still match the list's coverage in the closed graph, so there the narrowing is not what costs them recall.
+
 \textbf{The inclusion threshold is the rest.} Adding ``when in doubt, include'' to the prompt
 (32 held-out reviews, temperature 0) raises recall over the prompt alone by $.057$--$.127$ for all
 four models, and Haiku, DeepSeek and GPT-6 Luna now beat their no-loop lists on recall ($+.050$ to
 $+.080$, each $p<.001$), while including 18--39\% more papers than the lists, at an F1 cost of $.03$--$.09$
 against the prompt alone. Only Qwen3-32B still trails ($-.045$).
 
-\subsection{How the finding varies across models}
+\textbf{List first, then agent.} If the list searches broadly and the agent screens precisely, combining them should help.
+It does, but not enough to beat the list (Table~\ref{tab:listfirst}). Opening with the list raises recall over the prompted agent for all four
+models ($+.026$ to $+.068$; all CIs exclude 0, but the sign tests for DeepSeek and GPT-6 Luna are n.s.). Against the list alone it ties on recall for Haiku ($-.001$) and
+GPT-6 Luna ($+.001$), and is lower for DeepSeek ($-.014$, 4/18) and Qwen3-32B ($-.034$, 5/20). Its F1 is clearly higher than the list's only for
+Haiku ($+.034$ [$.025$, $.043$], 29/3). With ``when in doubt, include'' added to the agent phase, it beats the list on recall for Haiku,
+DeepSeek and GPT-6 Luna ($+.037$ to $+.059$), with no F1 loss for Haiku and GPT-6 Luna. This is a better trade-off for some models, not a system that wins on both.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.74\linewidth]{figures/figA1_anytime.png}
-\caption{Mean recall against budget spent, Haiku~5.5, closed graph, $B=40$, three runs at
-temperature 0.7. The gap between the agent and STOP-rejected curves is what stopping costs. On the 40 training-split reviews, the prompt fix was never seen during design.}
-\label{fig:anytime}
-\end{figure}
+\subsection{How the finding varies across models}
 
 \begin{table}[t]
 \centering
@@ -344,13 +355,8 @@ The one-sentence prompt raises recall for these four models, including GPT-6 Lun
 than suppress STOP; it also pushes the agent to keep searching broadly. F1 does not fall for any
 of them. With the prompt, the Haiku, DeepSeek and GPT-6 Luna agents tie their own no-loop lists on
 recall over the 72 reviews, and Haiku and DeepSeek beat them on F1 by $.06$ (66/6 and 56/16); Qwen3-32B
-still trails by $.10$. The tie is fragile: on the 32 held-out reviews alone, DeepSeek and GPT-6 Luna trail their lists
-by $.047$ and $.025$ at temperature 0, and by $.042$ [$.001$, $.085$] and $.048$ [$.021$, $.078$] in two new runs at temperature 0.7.
-The prompt's gain does repeat there ($+.062$, $+.030$ and, for Qwen3-32B, $+.139$; all CIs exclude 0), and mean recall differs
-between the two runs by an SD of at most $.012$ except for Qwen3-32B's agent ($.036$). A second wording with no search tips replicates the gain on the 32
-held-out reviews at temperature 0: recall rises over the agent for all four ($+.038$ to $+.092$, each
-$p<.01$) and stays within $.025$ of the first wording (no difference significant), so the gain
-depends neither on one phrasing nor on the strategy hints.
+still trails by $.10$. The tie is fragile: on the 32 held-out reviews alone, DeepSeek and GPT-6 Luna trail their lists by $.047$ and $.025$. The prompt's gain
+repeats at temperature 0.7 and with a second wording (Appendix~\ref{app:robust}).
 
 \textbf{Models cannot tell how much they missed.} Asked at the moment they stop, models'
 estimated and true recall correlate between $-.33$ and $.42$, with no consistent sign. Qwen3-32B
@@ -368,27 +374,14 @@ over the four models: $f=0.5$, $k=3$. Frozen and applied to the 32 held-out revi
 not worse than their own stop (Haiku $+.076$ [$+.051$, $+.103$], 26/3; Qwen3-32B
 $+.070$, 23/6; DeepSeek and GPT-6 Luna $+.009$ and $+.011$, n.s.); at temperature 0.7 it keeps 94--96\%. For Sonnet, which was not used to tune it, it keeps 95\%
 at 31.7 calls but is \emph{worse} than the model's own stop ($-.039$ [$-.068$, $-.013$], 10/18). The floor matters: plain
-patience ($f=0$, $k=4$) stops DeepSeek too early ($-.040$ vs.\ full budget). Run online inside the environment, the rule matched the offline truncation exactly in all 192
-held-out episodes. Applied unchanged to Haiku's no-stop traces in conditions it was not
-tuned on, its recall is above Haiku's own stop in every condition (e.g.\ $+.030$ at $B=20$, 15/0; $+.023$ on live-web
-transfer, 13/0; only $+.004$ on live-web eval), but it saves nothing at $B=20$, where the floor leaves no room to fire, and on the
-live web it gives up $.011$ (transfer) and $.043$ (eval) of full-budget recall.
+patience ($f=0$, $k=4$) stops DeepSeek too early ($-.040$ vs.\ full budget). Enforced online, the rule gives the same episodes as offline; on the live web and at $B=20$ it helps less (Appendix~\ref{app:robust}).
 
-\textbf{TAR stopping rules do no better.} We mapped each trace onto a TAR gain curve (papers
-shown vs.\ papers included) and applied the knee method \citep{cormack2016engineering}, the
-hypergeometric test \citep{callaghan2020stopping}, a fitted-rate rule in the spirit of
-\citet{stevenson2023pointprocess}, and a run of $h$ papers without an inclusion, each tuned on
-train40 the same way. With published parameters the knee and hypergeometric rules never fire within 40 calls. Tuned,
-they tie our rule on held-out reviews: averaged over models, the knee rule keeps 97.3\% of
-full-budget recall at 34.9 calls, ours 97.1\% at 34.3, and the others 95.0--97.4\% at 34.2--35.9.
-For models that stop early, which simple rule is used matters
+\textbf{TAR stopping rules do no better.} Four rules from the TAR literature, tuned the same way, tie ours on held-out
+reviews (95.0--97.4\% of full-budget recall at 34--36 calls, against 97.1\% at 34.3; Appendix~\ref{app:robust}). For models that stop early, which simple rule is used matters
 much less than taking the decision from the model.
 
 \textbf{A second benchmark: CLEF TAR 2017.} We rebuilt the 30 diagnostic-test-accuracy topics of
-CLEF TAR 2017 \citep{kanoulas2017clef} as closed graphs in OpenAlex: each topic's Boolean-query
-results are its candidates and its content-level relevant studies its gold set. 26 topics keep at
-least three gold studies with abstracts (66\% of candidates and 71\% of gold studies have one);
-CLEF topics carry no eligibility criteria, so all use one generic DTA criterion. All runs are at temperature 0. For these four models the main result mostly does \emph{not} replicate: the
+CLEF TAR 2017 \citep{kanoulas2017clef} as closed graphs; 26 topics are usable (Appendix~\ref{app:robust}). For these four models the main result mostly does \emph{not} replicate: the
 candidates are already a Boolean-query pool, recall is high (.63--.75), and Haiku, DeepSeek and
 GPT-6 Luna's agents tie their no-loop lists (list minus agent $-.030$ to $+.031$, n.s.). Only Qwen3-32B, which
 stops after 14 of 40 calls, trails by $.223$ (20/0). The stopping findings replicate for the models that stop earliest: the prompt
@@ -414,7 +407,7 @@ on held-out reviews the agent's LLM cost per episode is 1.2--2.3 times the no-lo
 \section{Discussion and Limitations}
 
 \textbf{What the agent loop is for.} In our setting the loop buys precision more than coverage: choosing queries from earlier results
-surfaced at most slightly more eligible studies than a fixed list (Sonnet, $+.037$ over 67 reviews), and on the live web it surfaced fewer. In the closed
+surfaced at most slightly more eligible studies than a fixed list (Sonnet, $+.037$ over 67 reviews), and on the live web it surfaced fewer. Agents reword one query where the list spreads out. In the closed
 graph, what limits the stronger agents is the threshold for including a paper and, for Haiku, the decision to stop. This is the problem technology-assisted review has
 studied for a decade \citep{cormack2016engineering,callaghan2020stopping}, now hidden inside the
 policy, where a single prompt sentence moves it. Agent evaluations should report budget spent and
@@ -433,14 +426,15 @@ cross-model claims use up to 72 in the closed graph; on the live web we replicat
 to 18\% and 11\% of episodes (charged as a wasted call), which lowers their absolute recall.
 (iii) Sonnet results are single runs at temperature 0, its live-web result covers only 8 reviews, and its training-split run stopped at 35 of 40 reviews when the spending cap was reached.
 (iv) The no-loop baseline uses keyword search only, while the agent may also expand citations.
-(v) The no-stop nudge was tested in one wording (the prompt in two), and live-web arms are single
+(v) The list-first system was tested only in the closed graph, with one untuned handoff point, on reviews already used to study the other arms.
+(vi) The no-stop nudge was tested in one wording (the prompt in two), and live-web arms are single
 runs at temperature 0.
 
 \section{Conclusion}
 
 A budget-matched, no-loop query list beats a Haiku literature-search agent on recall, and a Sonnet agent too in the closed graph. Haiku stops early and includes too
 little; Sonnet only includes too little. Fixing both lets four of five agents beat their lists on recall, at a cost in precision; on the live web the list also finds more.
-For models that stop early, a one-sentence prompt or a two-parameter rule recovers much of the loss; a model that already spends its budget needs neither. Before crediting the agent loop
+For models that stop early, a one-sentence prompt or a two-parameter rule recovers much of the loss; a model that already spends its budget needs neither. Opening with the list helps the agent but does not beat the list. Before crediting the agent loop
 for search quality, compare it with the same LLM's fixed query list at the same budget, and check
 when it stops.
 
@@ -455,7 +449,7 @@ literature-search agent that stops early silently misses studies, and a systemat
 relies on it could reach a biased conclusion. The models we probed could not judge their own
 recall, so we recommend such agents be used only to assist human screeners, with stopping checked
 per model and reported spend. We also respect OpenAlex's rate limits;
-total compute was modest (\$165 of API calls and a few GPU-hours on a shared university cluster).
+total compute was modest (\$168 of API calls and a few GPU-hours on a shared university cluster).
 
 \section*{Acknowledgments}
 I thank the CS329Z course staff for their feedback and for the API credits used in this project.
@@ -496,7 +490,7 @@ and rejecting its STOP adds only $+.005$ recall (8/0 reviews).
 
 \section{Where missed studies go}
 \label{app:misses}
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}llccccc@{}}
@@ -519,5 +513,67 @@ to the agent as a seed or tool result but not included. The last two columns giv
 no-loop list cut at the agent's own spend. Sources: \texttt{failure\_modes.md} and, for Sonnet, \texttt{final\_runs.md} in \texttt{analysis/scale/}.}
 \label{tab:misses}
 \end{table}
+
+\section{List first, then agent}
+\label{app:listfirst}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+& \multicolumn{2}{c}{agent} & \multicolumn{2}{c}{prompt-only} & \multicolumn{2}{c}{no-loop list} & \multicolumn{2}{c}{list-first} & \multicolumn{2}{c}{list-first, lenient} \\
+model & recall & F1 & recall & F1 & recall & F1 & recall & F1 & recall & F1 \\
+\midrule
+Haiku 5.5 & .473 & .354 & .556 & .357 & .604 & .303 & .603 & .337 & .646 & .301 \\
+DeepSeek V4.1 & .469 & .392 & .502 & .402 & .549 & .360 & .535 & .374 & .586 & .337 \\
+GPT-6 Luna & .453 & .403 & .487 & .403 & .512 & .403 & .514 & .417 & .571 & .408 \\
+Qwen3-32B & .341 & .251 & .414 & .253 & .517 & .258 & .483 & .257 & .494 & .234 \\
+\bottomrule
+\end{tabular}
+\caption{List-first system, closed graph, 32 held-out reviews, $B=40$ (Haiku: three runs at temperature 0.7; others one run at
+temperature 0). Every list-first episode is identical to the no-loop run up to the handoff. The plan was committed before the runs
+(\texttt{docs/final/list\_first\_plan.md}). For comparison, the prompted agent with the same inclusion rule and no list phase has higher recall for Haiku, DeepSeek and
+GPT-6 Luna (.654, .630, .589) and lower F1 (.291, .317, .374). Source: \texttt{analysis/scale/list\_first.md}.}
+\label{tab:listfirst}
+\end{table}
+
+\section{Robustness of the prompt and the stopping rule}
+\label{app:robust}
+\textbf{Prompt.} The tie is fragile: on the 32 held-out reviews alone, DeepSeek and GPT-6 Luna trail their lists
+by $.047$ and $.025$ at temperature 0, and by $.042$ [$.001$, $.085$] and $.048$ [$.021$, $.078$] in two new runs at temperature 0.7.
+The prompt's gain does repeat there ($+.062$, $+.030$ and, for Qwen3-32B, $+.139$; all CIs exclude 0), and mean recall differs
+between the two runs by an SD of at most $.012$ except for Qwen3-32B's agent ($.036$). A second wording with no search tips replicates the gain on the 32
+held-out reviews at temperature 0: recall rises over the agent for all four ($+.038$ to $+.092$, each
+$p<.01$) and stays within $.025$ of the first wording (no difference significant), so the gain
+depends neither on one phrasing nor on the strategy hints.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/figA1_anytime.png}
+\caption{Mean recall against budget spent, Haiku~5.5, closed graph, $B=40$, three runs at
+temperature 0.7. An episode that stops early keeps its final recall. The prompt was written before the training-split reviews were run.}
+\label{fig:anytime}
+\end{figure}
+
+\textbf{Our rule.} Run online inside the environment, the rule matched the offline truncation exactly in all 192
+held-out episodes. Applied unchanged to Haiku's no-stop traces in conditions it was not
+tuned on, its recall is above Haiku's own stop in every condition (e.g.\ $+.030$ at $B=20$, 15/0; $+.023$ on live-web
+transfer, 13/0; only $+.004$ on live-web eval), but it saves nothing at $B=20$, where the floor leaves no room to fire, and on the
+live web it gives up $.011$ (transfer) and $.043$ (eval) of full-budget recall.
+
+\textbf{TAR stopping rules do no better.} We mapped each trace onto a TAR gain curve (papers
+shown vs.\ papers included) and applied the knee method \citep{cormack2016engineering}, the
+hypergeometric test \citep{callaghan2020stopping}, a fitted-rate rule in the spirit of
+\citet{stevenson2023pointprocess}, and a run of $h$ papers without an inclusion, each tuned on
+train40 the same way. With published parameters the knee and hypergeometric rules never fire within 40 calls. Tuned,
+they tie our rule on held-out reviews: averaged over models, the knee rule keeps 97.3\% of
+full-budget recall at 34.9 calls, ours 97.1\% at 34.3, and the others 95.0--97.4\% at 34.2--35.9.
+For models that stop early, which simple rule is used matters
+much less than taking the decision from the model.
+
+\textbf{CLEF TAR 2017 setup.} We rebuilt the topics of CLEF TAR 2017 \citep{kanoulas2017clef} as closed graphs in OpenAlex: each topic's Boolean-query
+results are its candidates and its content-level relevant studies its gold set. 26 topics keep at
+least three gold studies with abstracts (66\% of candidates and 71\% of gold studies have one);
+CLEF topics carry no eligibility criteria, so all use one generic DTA criterion. All runs are at temperature 0.
 
 \end{document}

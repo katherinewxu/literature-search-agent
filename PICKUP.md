@@ -4,7 +4,7 @@
 
 All runs are finished; no job is running. Jobs 2095063 (clef_lenient, sonnet_eval, t07_eval, t07_transfer, sonnet_transfer) and
 2096988 (clef_sonnet 130/130; sonnet_train40 182/200, stopped by the $165 ledger cap, 35 reviews have all five arms).
-Ledger $165.04; the rest of the $200 key is kept for the demo, so do not raise the cap. Exclude nodes `barley-03,barley-04,rye-01,oat-[01-06]`: oat nodes lack the home/scratch mounts.
+Ledger $165.04 after those runs. Exclude nodes `barley-03,barley-04,rye-01,oat-[01-06]`: oat nodes lack the home/scratch mounts.
 Done: `examples/eval_review` (Meijboom_2021, replayed by `scripts/run_example.py`), `analysis/scale/failure_modes.md`,
 `analysis/scale/web_models.md` (DeepSeek complete; GPT-6 Luna dropped, OpenAlex quota).
 Claims corrected from failure_modes: on the live web, and for Luna/Qwen in the closed graph, the list also surfaces more gold at
@@ -13,6 +13,9 @@ Haiku episodes, 0% DeepSeek), so the cost of stopping is stated only within the 
 `scripts/final_runs.py` -> `analysis/scale/final_runs.md` covers all of it; the report and deck are updated. Main changes: Sonnet 5.5 does not
 quit early (37.8/40 calls), its list still leads on recall (+.055, held-out) because the agent screens strictly, and the frozen rule is worse than
 Sonnet's own stop (-.039). "Three agents tie the list" holds over 72 reviews only; on the 32 held-out, DeepSeek and Luna trail at T=0 and T=0.7.
+2026-12-08 (later): list-first system (`src/litsearch/list_first.py`, jobs 2106309 and analysis 2106494, 384 runs) and query-similarity analysis done, both in the
+report. List-first beats the prompted agent on recall for all four cheaper models but only ties the list for Haiku and GPT-6 Luna and trails it for DeepSeek and Qwen3-32B.
+Ledger $167.64, cap $170: no more paid runs. Secondary detail moved to appendix D; main text is 8 pages. The deck still lists list-first as a next step.
 2026-12-08: report title is now "Why Search Agents Lose to a Fixed Query List" (the deck keeps "Agents That Quit Early"); red notes removed, authorship and
 acknowledgments filled in, numbers checked against the analysis tables. Next (Katherine): read it, confirm the AI-use statement, submit by Dec 11. Deck: claude.ai/artifact/5mbE4yk5yfPfRfHuiZnW9h
 

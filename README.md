@@ -121,6 +121,8 @@ one script from the run JSONs under the scratch root (`runs/`):
 | `analysis/scale/workshop_checks.md` | `scripts/workshop_checks.py` | rule enforced online; second prompt wording |
 | `analysis/scale/free_checks.md` | `scripts/free_checks.py` | equal spend, rule transfer, LLM cost, Holm over secondary tests |
 | `analysis/scale/lenient_check.md` | `scripts/lenient_check.py` | "when in doubt, include" |
+| `analysis/scale/query_diversity.md` | `scripts/query_diversity.py` | does the agent reword one query? query similarity, agent vs list |
+| `analysis/scale/list_first.md` | `scripts/list_first_analysis.py` | list first, then agent (plan: `docs/final/list_first_plan.md`) |
 | `analysis/scale/failure_modes.md` | `scripts/failure_modes.py` | where missed studies go; coverage at equal spend |
 | `analysis/scale/web_models.md` | `scripts/web_models.py` | live-web replication with DeepSeek |
 | `analysis/scale/clef_models.md` | `scripts/clef_models.py` | second benchmark: CLEF TAR 2017 |
