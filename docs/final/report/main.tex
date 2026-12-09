@@ -110,7 +110,7 @@ replay and compact records of every episode are released.
 \textbf{Leakage control.} The review paper, every paper citing it, and every paper published
 after its search are hidden. Gold labels are used only by the scorer. A closed-book probe found
 that removing every gold paper any model could name from memory changes no system's recall by
-more than .02.
+more than .021.
 
 \textbf{Metrics.} Recall $|S\cap R|/|R|$ of the included set $S$ is primary; we also report
 precision and F1, the number of inclusions, and budget spent. Averages are macro over reviews.
@@ -143,7 +143,7 @@ include-all variant (no screening) gives the recall ceiling of its queries.
 with budget left, the environment rejects it, appends ``stop rejected: $N$ budget left; keep
 searching\ldots'' to the history, and asks again on the same state. After two consecutive
 refusals within one decision the stop is honoured, so a model with nothing left to try is not
-trapped (on average 0.2 stops per episode were honoured this way). Screening is unchanged.
+trapped (0 to 0.25 stops per episode were honoured this way, depending on the setting). Screening is unchanged.
 \emph{Prompt-only} instead appends one rule to the system prompt: ``you must use your full
 budget. Do not choose stop while any budget remains; if results dry up, try new queries
 \ldots or expand the citations of included papers.''
@@ -382,7 +382,7 @@ much less than taking the decision from the model.
 
 \textbf{A second benchmark: CLEF TAR 2017.} We rebuilt the 30 diagnostic-test-accuracy topics of
 CLEF TAR 2017 \citep{kanoulas2017clef} as closed graphs; 26 topics are usable (Appendix~\ref{app:robust}). For these four models the main result mostly does \emph{not} replicate: the
-candidates are already a Boolean-query pool, recall is high (.63--.75), and Haiku, DeepSeek and
+candidates are already a Boolean-query pool, recall is high (.63--.75 for every arm but Qwen3-32B's agent), and Haiku, DeepSeek and
 GPT-6 Luna's agents tie their no-loop lists (list minus agent $-.030$ to $+.031$, n.s.). Only Qwen3-32B, which
 stops after 14 of 40 calls, trails by $.223$ (20/0). The stopping findings replicate for the models that stop earliest: the prompt
 raises recall for Haiku ($+.054$ [$.012$, $.098$]) and Qwen3-32B ($+.212$, 20/1) but not clearly for DeepSeek or GPT-6 Luna
