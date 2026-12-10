@@ -78,7 +78,7 @@ explain it for the stronger agents in the closed graph, while coverage also matt
 and for weaker models; a one-sentence prompt closes about half of Haiku's gap. A list-then-agent hybrid recovers the list's recall for two of four models.
 (4) Evidence on how this depends on the model: across five models in the closed graph, the prompt helps the four cheaper ones, which
 cannot tell how much they have missed, while Sonnet~5.5 rarely loses recall by stopping and trails its list through strict inclusion.
-(5) A 1.7B model trained with SFT and GRPO that beats a prompted 32B model.
+(5) A 1.7B model trained with supervised fine-tuning (SFT) and then reinforcement learning (GRPO) that beats a prompted 32B model.
 
 \input{related_work_body.tex}
 
@@ -90,7 +90,8 @@ systematic reviews, each with the records its authors screened and the subset th
 (the gold set $R$). We use 72 reviews, split by review: 40 life-science reviews for training,
 8 life-science reviews for evaluation, and 24 \emph{transfer} reviews from fields absent from
 training (software engineering, education, psychology, and others). The primary comparisons use
-the 24 transfer reviews, which were never used to design any system or fix.
+the 24 transfer reviews, which were never used to design any system or fix. The transfer and
+evaluation reviews together form the 32 \emph{held-out} reviews.
 
 \textbf{Episodes.} The agent observes the review question, the eligibility criteria, its
 remaining budget, the latest tool result, recently seen papers, and its include/exclude sets.
@@ -113,7 +114,8 @@ that removing every gold paper any model could name from memory changes no syste
 more than .021.
 
 \textbf{Metrics.} Recall $|S\cap R|/|R|$ of the included set $S$ is primary; we also report
-precision and F1, the number of inclusions, and budget spent. Averages are macro over reviews.
+precision $|S\cap R|/|S|$, F1 (the harmonic mean of the two), the number of inclusions, and budget spent.
+\emph{Coverage} is the share of $R$ a system was shown, whether or not it included it. Averages are macro over reviews (each review counts equally).
 
 \section{Methods}
 \label{sec:systems}
@@ -131,7 +133,7 @@ measures search effort, and an episode needs about one LLM call per unit of budg
 rebuilt from the state each turn} instead of growing a chat history, which keeps its length bounded and
 makes every turn replayable from a response cache. \emph{Malformed replies and invalid actions cost one
 call}, so a model cannot gain by failing. \emph{Stopping interventions are wrappers} around an unchanged
-agent, so arms differ only in who decides when to stop.
+agent, so arms (the system variants we compare) differ only in who decides when to stop.
 
 \textbf{No-loop baseline.} The same LLM writes eight diverse keyword queries in a single call,
 from the question and criteria only, before seeing any result. The budget is spent issuing
@@ -147,6 +149,7 @@ trapped (0 to 0.25 stops per episode were honoured this way, depending on the se
 \emph{Prompt-only} instead appends one rule to the system prompt: ``you must use your full
 budget. Do not choose stop while any budget remains; if results dry up, try new queries
 \ldots or expand the citations of included papers.''
+\emph{Lenient} adds ``when in doubt, include'' to the prompt-only agent's screening instructions.
 \emph{List-first} is a hybrid: the no-loop list runs for 16 searches (its eight queries, two pages each), then the
 prompt-only agent takes over with the list's inclusions and queries in its state and spends the rest of the budget. We
 fixed the handoff point in advance and did not tune it.
@@ -154,20 +157,20 @@ fixed the handoff point in advance and did not tune it.
 \texttt{stop}, one extra call replays that turn and asks what percentage of all eligible studies
 it believes it has included, and why it is stopping. The episode is unchanged.
 
-\textbf{Non-LLM baselines.} BM25 \citep{robertson2009bm25} and SPECTER2
-\citep{singh2023scirepeval} rankings that include everything the budget pays for, and a
-scripted snowballing agent \citep{wohlin2014snowballing}.
+\textbf{Non-LLM baselines.} BM25 keyword ranking \citep{robertson2009bm25} and SPECTER2
+scientific-paper embedding ranking \citep{singh2023scirepeval}, each including everything the budget pays for, and a
+scripted snowballing agent that follows references and citers of the seed papers \citep{wohlin2014snowballing}.
 
-\textbf{Trained model.} Qwen3-1.7B with LoRA \citep{hu2022lora}. SFT on the better half of
+\textbf{Trained model.} Qwen3-1.7B with LoRA adapters \citep{hu2022lora}, a parameter-efficient fine-tuning method. SFT on the better half of
 Haiku trajectories on the 40 training reviews (2{,}702 turns), then GRPO
-\citep{shao2024deepseekmath} from the SFT adapter with groups of 8 rollouts and reward
+\citep{shao2024deepseekmath}, a reinforcement-learning method that scores each rollout against others for the same prompt, from the SFT adapter with groups of 8 rollouts and reward
 $r=\mathrm{recall}-0.1\cdot(1-\mathrm{precision})$, served with vLLM \citep{kwon2023vllm}.
 
 \section{Evaluation Protocol}
 \label{sec:protocol}
 
 We fixed four primary comparisons, all recall at $B=40$ on the 24 transfer reviews,
-Holm-corrected as one family, in a plan committed to the repository
+Holm-corrected for multiple comparisons as one family, in a plan committed to the repository
 (\texttt{docs/final/paper\_plan.md}) before the no-loop baseline and the trained model's live-web
 runs existed. P2--P4 had already been run when the family was fixed, so only P1 is pre-registered
 in the strict sense; we keep all four in the family so the correction is conservative:
@@ -177,7 +180,7 @@ in the strict sense; we keep all four in the family so the correction is conserv
 \textbf{P4} live-web environment v2 vs.\ original (Section~\ref{sec:results}).
 Every other comparison is exploratory. Comparisons are paired over reviews: we report the mean
 difference with a 95\% bootstrap CI over reviews and an exact sign test, with the count of
-reviews that went up and down. We report raw $p$-values for exploratory tests; under Holm
+reviews that went up and down; n.s.\ means not significant at $p<.05$. We report raw $p$-values for exploratory tests; under Holm
 correction across all 61 exploratory tests we cite, the main stopping effects survive (every
 continue-past-STOP and closed-graph prompt$-$agent difference, and the rule against Haiku's own
 stop), while the live-web prompt effect on transfer, the second wording for GPT-6 Luna and
