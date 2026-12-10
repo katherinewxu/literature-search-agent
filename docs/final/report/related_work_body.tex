@@ -11,7 +11,7 @@ finds LLM agents trail keyword retrieval. None of these charges for tool calls o
 eligibility criteria, and none checks whether its gold set is complete.
 
 \textbf{LLMs in systematic-review production.}
-LLMs write Boolean queries that favour precision over recall \citep{wang2023chatgptboolean}, screen titles and
+LLMs write Boolean queries that favour precision over recall \citep{wang2023chatgptboolean,wang2025reassessing}, screen titles and
 abstracts \citep{guo2024screening,khraisha2024gpt4}, in some studies with calibrated thresholds \citep{wang2024zeroshot}, and run
 end-to-end pipelines scored against the review's included studies \citep{wang2025trialmind,cao2025ottosr}.
 Automated citation searching over OpenAlex and Semantic Scholar reaches a median recall of 35.8\% on 27 reviews
@@ -28,13 +28,9 @@ LLM search agents fold this decision into the policy: the model itself emits STO
 to stop early or to plateau when given more tool calls \citep{yen2025lost,liu2025budgetaware}, and their
 stopping is decoupled from their own evidence judgments \citep{zhang2026judged}. Forcing a model to continue
 instead of terminating improves reasoning \citep[budget forcing;][]{muennighoff2025s1} and web agents
-\citep{shen2025thinking}. Separately, simple fixed pipelines often match agentic systems once cost is
-controlled \citep{xia2024agentless,kapoor2024agents}, and LLM-written Boolean queries trade recall for
-precision \citep{wang2025reassessing}. Those reports observe early stopping; we isolate and measure it. What is new
-here is (i) a budget-matched no-loop control written by the same LLM, (ii) a same-trajectory counterfactual
-that continues a run past its STOP, so the recall it gives up is measured rather than inferred,
-(iii) a probe showing that a model's estimate of its own recall at STOP carries little signal, and (iv)
-evidence that simple environment-enforced rules, TAR's or ours, recover what the model leaves behind.
+\citep{shen2025thinking}. Those reports observe early stopping; we measure it, with (i) a budget-matched no-loop control written by
+the same LLM, (ii) a counterfactual that continues a run past its STOP, (iii) a probe of the model's own recall
+estimate at STOP, and (iv) environment-enforced stopping rules, TAR's and ours.
 
 \textbf{Incomplete relevance judgments.}
 Pooled test collections miss relevant documents \citep{zobel1998reliable,buckley2007bias}. Systematic-review
