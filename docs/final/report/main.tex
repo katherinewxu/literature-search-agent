@@ -444,7 +444,10 @@ frozen snapshot) and returns a list of paper IDs. It cannot write, purchase or c
 every episode runs under a hard call and dollar budget enforced by the environment, not the model.
 The data are public bibliographic metadata (OpenAlex, CC0) and published systematic-review
 inclusion lists (SYNERGY, CC-BY); no personal data beyond author names in public metadata is
-processed, and gold labels are kept inside the evaluator. The main risk is over-trust: a
+processed, and gold labels are kept inside the evaluator. The episode records we release contain
+only public bibliographic data, queries and model decisions. The intended application is helping review
+teams and librarians draft and audit searches, including keeping living reviews up to date; the
+evaluation method applies to any search agent whose coverage matters. The main risk is over-trust: a
 literature-search agent that stops early silently misses studies, and a systematic review that
 relies on it could reach a biased conclusion. The models we probed could not judge their own
 recall, so we recommend such agents be used only to assist human screeners, with stopping checked
